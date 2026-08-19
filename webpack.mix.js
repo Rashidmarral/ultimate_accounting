@@ -17,6 +17,34 @@ const rtlcss = require('rtlcss');
 mix.setPublicPath('public').mergeManifest();
 
 /*
+ * public/js/vendor.js (already committed, not part of this build) loads its
+ * own jQuery and attaches plugins to it (select2, datepicker, daterangepicker,
+ * popover, tooltip, DataTables buttons, ...) via the window.jQuery/$ globals.
+ * Without this, app.js's own `require('jquery')` bundles a second, plugin-less
+ * jQuery instance and overwrites those globals, silently breaking every
+ * jQuery-plugin-based widget on the page. Externalizing jquery makes app.js
+ * reuse the same instance vendor.js already set up instead.
+ */
+mix.webpackConfig({
+    externals: {
+        jquery: 'jQuery',
+    },
+});
+
+/*
+ * NOTE for whoever next touches resources/js/app.js: building it with this
+ * config currently produces a ~2.85MB minified bundle, vs. the ~100KB
+ * public/js/app.js already committed in the repo. That's because
+ * resources/js/bootstrap.js pulls in tinymce, highcharts and jkanban in
+ * full — the original build likely externalized/lazy-loaded those rather
+ * than inlining them into the main bundle. Until that's sorted out, don't
+ * blindly `npm run production` and commit the result — it'll 30x the JS
+ * payload on every page load. This design-focused pass only rebuilt CSS
+ * (app.css/vendor.css/tailwind/app.css/rtl.css); public/js/app.js was left
+ * as originally committed.
+ */
+
+/*
  * Tailwind is built separately via the Tailwind CLI (see the "tailwind"
  * npm script) rather than through mix.postCss() — laravel-mix 4's bundled
  * postcss-loader is pinned to PostCSS 7, which is incompatible with
