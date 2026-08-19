@@ -16,13 +16,16 @@ const rtlcss = require('rtlcss');
 
 mix.setPublicPath('public').mergeManifest();
 
+/*
+ * Tailwind is built separately via the Tailwind CLI (see the "tailwind"
+ * npm script) rather than through mix.postCss() — laravel-mix 4's bundled
+ * postcss-loader is pinned to PostCSS 7, which is incompatible with
+ * Tailwind 3 (requires PostCSS 8). Running the Tailwind CLI directly avoids
+ * that conflict entirely.
+ */
+
 mix.js('resources/js/app.js', 'public/js/app.js')
-    .vue({ version: 2 })
     .sass('resources/sass/app.scss', 'public/css/app.css')
-    .postCss('resources/css/app.css', 'public/css/tailwind', [
-        require('tailwindcss'),
-        require('autoprefixer'),
-    ])
     .styles(
         [
             'resources/plugins/bootstrap/css/bootstrap.min.css',

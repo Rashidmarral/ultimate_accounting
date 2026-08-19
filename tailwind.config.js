@@ -9,7 +9,7 @@ module.exports = {
         './Modules/**/Resources/assets/**/*.js',
         './app/**/*.php',
     ],
-    darkMode: false,
+    darkMode: 'media',
     theme: {
         extend: {},
     },
