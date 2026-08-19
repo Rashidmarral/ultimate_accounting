@@ -1,0 +1,71 @@
+const mix = require('laravel-mix');
+require('laravel-mix-merge-manifest');
+const fs = require('fs');
+const rtlcss = require('rtlcss');
+
+/*
+ * NOTE: This root build config was reconstructed for the repo — the original
+ * package.json / webpack.mix.js were not part of the upload. The per-module
+ * webpack.mix.js files (Modules/*) were used as the reference pattern for
+ * conventions (laravel-mix + laravel-mix-merge-manifest). The public/css/
+ * bundle boundaries (app.css vs vendor.css) are a best-effort split based on
+ * what resources/sass/app.scss imports vs. the third-party CSS shipped under
+ * resources/plugins — verify visually against your original site and adjust
+ * the file lists below if anything looks different.
+ */
+
+mix.setPublicPath('public').mergeManifest();
+
+mix.js('resources/js/app.js', 'public/js/app.js')
+    .vue({ version: 2 })
+    .sass('resources/sass/app.scss', 'public/css/app.css')
+    .postCss('resources/css/app.css', 'public/css/tailwind', [
+        require('tailwindcss'),
+        require('autoprefixer'),
+    ])
+    .styles(
+        [
+            'resources/plugins/bootstrap/css/bootstrap.min.css',
+            'resources/plugins/AdminLTE/css/AdminLTE.min.css',
+            'resources/plugins/AdminLTE/css/skins/_all-skins.min.css',
+            'resources/plugins/AdminLTE/plugins/select2/select2.min.css',
+            'resources/plugins/AdminLTE/plugins/DataTables/datatables.min.css',
+            'resources/plugins/AdminLTE/plugins/daterangepicker/daterangepicker.css',
+            'resources/plugins/AdminLTE/plugins/timepicker/bootstrap-timepicker.min.css',
+            'resources/plugins/AdminLTE/plugins/datepicker/bootstrap-datepicker.min.css',
+            'resources/plugins/AdminLTE/plugins/jvectormap/jquery-jvectormap-1.2.2.css',
+            'resources/plugins/AdminLTE/plugins/pace/pace.min.css',
+            'resources/plugins/AdminLTE/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css',
+            'resources/plugins/bootstrap-colorpicker/bootstrap-colorpicker.min.css',
+            'resources/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css',
+            'resources/plugins/bootstrap-fileinput/fileinput.min.css',
+            'resources/plugins/bootstrap-tour/bootstrap-tour.min.css',
+            'resources/plugins/jquery-ui/jquery-ui.min.css',
+            'resources/plugins/jquery-ui/jquery-ui.theme.min.css',
+            'resources/plugins/jquery.steps/jquery.steps.css',
+            'resources/plugins/gridstack/gridstack.min.css',
+            'resources/plugins/css-toggle-switch/toggle-switch.css',
+            'resources/plugins/dropzone/dropzone.min.css',
+            'resources/plugins/ionicons/css/ionicons.min.css',
+            'resources/plugins/toastr/toastr.min.css',
+            'resources/plugins/jKanban/jKanbanBoard.css',
+            'resources/plugins/fullcalendar/fullcalendar.min.css',
+            'resources/plugins/calculator/calculator.css',
+            'resources/plugins/custom.css',
+        ],
+        'public/css/vendor.css'
+    );
+
+// Best-effort RTL stylesheet, auto-flipped from the compiled app.css since no
+// source rtl.scss shipped with the upload.
+mix.then(() => {
+    const appCssPath = 'public/css/app.css';
+    if (fs.existsSync(appCssPath)) {
+        const css = fs.readFileSync(appCssPath, 'utf8');
+        fs.writeFileSync('public/css/rtl.css', rtlcss.process(css));
+    }
+});
+
+if (mix.inProduction()) {
+    mix.version();
+}
