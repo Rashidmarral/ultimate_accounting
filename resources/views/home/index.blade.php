@@ -71,7 +71,7 @@
                             <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-mt-6 sm:tw-grid-cols-2 xl:tw-grid-cols-4 sm:tw-gap-5">
                             
                                 <div
-                                    class="tw-transition-all tw-duration-200 tw-bg-white tw-shadow-sm hover:tw-shadow-md tw-rounded-xl  tw-ring-1 tw-ring-gray-200">
+                                    class="tw-transition-all tw-duration-200 tw-bg-white tw-shadow-sm hover:tw-shadow-md tw-rounded-xl hover:tw--translate-y-0.5 tw-ring-1 tw-ring-gray-200">
                                     <div class="tw-p-4 sm:tw-p-5">
                                         <div class="tw-flex tw-items-center tw-gap-4">
                                             <div
@@ -93,7 +93,7 @@
                                                     {{ __('home.total_sell') }}
                                                 </p>
                                                 <p
-                                                    class="total_sell tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                    class="total_sell tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                                 </p>
                                             </div>
                                         </div>
@@ -127,7 +127,7 @@
                                                     {{ __('lang_v1.net') }} @show_tooltip(__('lang_v1.net_home_tooltip'))
                                                 </p>
                                                 <p
-                                                    class="net tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                    class="net tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                                 </p>
                                             </div>
                                         </div>
@@ -160,7 +160,7 @@
                                                     {{ __('home.invoice_due') }}
                                                 </p>
                                                 <p
-                                                    class="invoice_due tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                    class="invoice_due tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                                 </p>
                                             </div>
                                         </div>
@@ -195,7 +195,7 @@
                                                     data-content="" data-html="true" data-trigger="hover"></i>
                                                 </p>
                                                 <p
-                                                    class="total_sell_return tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                    class="total_sell_return tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                                 </p>
                                                 {{-- <p class="mb-0 text-muted fs-10 mt-5">{{ __('lang_v1.total_sell_return') }}: <span
                                                         class="total_sr"></span><br>
@@ -243,7 +243,7 @@
                                                 {{ __('home.total_purchase') }}
                                             </p>
                                             <p
-                                                class="total_purchase tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                class="total_purchase tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                             </p>
                                         </div>
                                     </div>
@@ -272,7 +272,7 @@
                                                 {{ __('home.purchase_due') }}
                                             </p>
                                             <p
-                                                class="purchase_due tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                class="purchase_due tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
 
                                             </p>
                                         </div>
@@ -307,7 +307,7 @@
                                                 data-content="" data-html="true" data-trigger="hover"></i>
                                             </p>
                                             <p
-                                                class="total_purchase_return tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                class="total_purchase_return tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
                                             </p>
                                             {{-- <p class="mb-0 text-muted fs-10 mt-5">
                                                 {{ __('lang_v1.total_purchase_return') }}: <span
@@ -347,7 +347,7 @@
                                                 {{ __('lang_v1.expense') }}
                                             </p>
                                             <p
-                                                class="total_expense tw-mt-0.5 tw-text-gray-900 tw-text-xl tw-truncate tw-font-semibold tw-tracking-tight tw-font-mono">
+                                                class="total_expense tw-mt-1 tw-text-gray-900 tw-text-2xl tw-truncate tw-font-bold tw-tracking-tight tw-font-mono tw-tabular-nums">
 
                                             </p>
                                         </div>
