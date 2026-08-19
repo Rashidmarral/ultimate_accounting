@@ -1,350 +1,295 @@
 {{--
-    Modern bilingual (English / Arabic) invoice & quotation template.
+    Modern bilingual (English / Arabic) invoice & quotation template,
+    matching the reference "Dafti"-style layout: minimal whitespace-based
+    design (thin rule lines, no colored boxes), 3-column bilingual letterhead,
+    bilingual info/item tables, bank details + totals, ZATCA verification
+    block, bilingual footer.
 
-    Standard fields (business header, invoice meta, customer, product table,
-    totals, amount in words, footer) are rendered in English + Arabic side
-    by side, using the app's own ar/ translation files so the Arabic stays
-    in sync with the rest of the system. Business-configured custom fields
-    (repair info, shipping custom fields, sell custom fields, etc.) keep
-    their existing single-language labels, since those are free text set
-    per-business and can't be auto-translated.
+    Standard fields use the app's own lang/ar/* translation files (not
+    hardcoded strings) so the Arabic stays in sync with the rest of the
+    system. The business/customer name and address are shown identically on
+    both sides (no automatic translation of free text), except where a
+    Zatca-registered Arabic organization name is available.
 
-    Layout note: this is rendered both inline in the browser (print flow,
-    where the parent page's Bootstrap grid is already loaded) AND standalone
-    through mPDF (the "Download PDF" flow, which has no Bootstrap/Tailwind
-    loaded and very limited float/flex support). To look right in both, this
-    template deliberately avoids the .row/.col-xs-* grid and uses plain
-    two-column <table>s for structure instead — mPDF's most reliable layout
-    primitive.
+    Table-based layout throughout — this renders both inline in the browser
+    (print flow) and standalone through mPDF (Download PDF), which has no
+    Bootstrap/Tailwind loaded and only reliable support for table layouts.
 --}}
 @php
     $ar = fn ($key) => __($key, [], 'ar');
-    $accent = ! empty($receipt_details->highlight_color) && $receipt_details->highlight_color !== '#000000'
-        ? $receipt_details->highlight_color
-        : '#1e3a5f';
+    $zatca = json_decode($receipt_details->zatca_details ?? '{}');
+    $arabic_business_name = $zatca->organization_name ?? $receipt_details->display_name;
+    $is_zatca_cleared = ! empty($receipt_details->zatca_status) && $receipt_details->zatca_status === 'success';
 @endphp
 
 <style>
-    .mb-doc { color: #1f2430; font-family: 'DejaVu Sans', sans-serif; font-size: 12px; }
-    .mb-doc .ar { direction: rtl; unicode-bidi: embed; color: #6b7280; font-size: 10px; display: block; }
-    .mb-doc .en-label { font-size: 10.5px; font-weight: bold; color: #374151; text-transform: uppercase; letter-spacing: 0.03em; }
-    .mb-doc .bi-label { display: block; line-height: 1.35; }
+    .mb-doc { color: #111827; font-family: 'DejaVu Sans', sans-serif; font-size: 11px; }
     .mb-doc table { border-collapse: collapse; width: 100%; }
-    .mb-doc .layout-table td { vertical-align: top; padding: 0; }
-    .mb-doc .card { border: 1px solid #e5e7eb; }
-    .mb-doc .accent-bar { background: {{ $accent }}; height: 5px; margin: 10px 0 12px 0; }
-    .mb-doc .doc-title { font-size: 20px; font-weight: bold; color: {{ $accent }}; text-transform: uppercase; letter-spacing: 0.04em; }
-    .mb-doc .product-table thead th {
-        background: {{ $accent }}; color: #fff; font-size: 10.5px; text-transform: uppercase;
-        letter-spacing: 0.02em; padding: 6px 8px; text-align: left;
+    .mb-doc .rtl { direction: rtl; unicode-bidi: embed; }
+    .mb-doc .right { text-align: right; }
+    .mb-doc .left { text-align: left; }
+    .mb-doc .center { text-align: center; }
+    .mb-doc .top { vertical-align: top; }
+    .mb-doc .bold { font-weight: bold; }
+    .mb-doc .muted { color: #6b7280; }
+    .mb-doc .top-bar { background: #111827; height: 4px; }
+    .mb-doc .rule { border-top: 1px solid #111827; }
+    .mb-doc .rule-thin { border-top: 1px solid #e5e7eb; }
+
+    .mb-doc .company-name { font-size: 14px; font-weight: bold; line-height: 1.4; }
+    .mb-doc .company-sub { font-size: 10px; line-height: 1.55; color: #374151; }
+    .mb-doc .logo { max-height: 80px; max-width: 140px; }
+
+    .mb-doc .doc-title { font-size: 19px; font-weight: bold; text-align: center; padding: 10px 0 8px 0; }
+
+    .mb-doc .info-table td { border-bottom: 1px solid #e5e7eb; padding: 6px 4px; font-size: 11px; }
+    .mb-doc .info-table .lbl-en { width: 16%; font-weight: bold; text-align: left; }
+    .mb-doc .info-table .lbl-ar { width: 16%; font-weight: bold; text-align: right; }
+    .mb-doc .info-table .val { width: 68%; text-align: center; }
+
+    .mb-doc .items th {
+        border-top: 1px solid #111827; border-bottom: 1px solid #111827;
+        font-size: 10px; font-weight: bold; text-align: center; padding: 6px 5px; line-height: 1.35;
     }
-    .mb-doc .product-table tbody td { padding: 6px 8px; border-bottom: 1px solid #eef0f3; font-size: 11.5px; vertical-align: top; }
-    .mb-doc .totals-table td { padding: 4px 8px; font-size: 11.5px; }
-    .mb-doc .totals-table .grand-total td { background: {{ $accent }}; color: #fff; font-weight: bold; font-size: 13px; }
-    .mb-doc .customer-card { background: #f8fafc; border: 1px solid #e5e7eb; padding: 10px 12px; }
-    .mb-doc hr { border: none; border-top: 1px solid #e5e7eb; }
-    .mb-doc .text-right { text-align: right; }
-    .mb-doc .text-center { text-align: center; }
+    .mb-doc .items td { border-bottom: 1px solid #eef0f3; font-size: 11px; padding: 6px 5px; vertical-align: top; }
+    .mb-doc .items .pct { display: block; font-size: 9px; color: #6b7280; }
+
+    .mb-doc .bank-lbl { font-weight: bold; }
+    .mb-doc .totals-table td { padding: 3px 4px; font-size: 11px; }
+    .mb-doc .totals-table .val { text-align: right; width: 90px; }
+    .mb-doc .totals-table .grand td { border-top: 1px solid #111827; font-weight: bold; font-size: 13px; padding-top: 6px; }
+
+    .mb-doc .zatca-badge {
+        display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: bold;
+        padding: 3px 12px; border-radius: 10px;
+    }
+    .mb-doc .qr { width: 108px; height: 108px; }
+    .mb-doc .footer-line { border-top: 1px solid #e5e7eb; font-size: 9.5px; color: #6b7280; text-align: center; padding-top: 6px; }
 </style>
 
 <div class="mb-doc">
-    {{-- ============ HEADER: business info + document title ============ --}}
-    <table class="layout-table">
+    <div class="top-bar"></div>
+
+    {{-- ============ HEADER: bilingual business letterhead ============ --}}
+    <table style="margin-top: 12px;">
         <tr>
-            <td style="width: 55%;">
-                @if(!empty($receipt_details->letter_head))
-                    <img style="max-height: 90px; width: auto;" src="{{$receipt_details->letter_head}}">
-                @elseif(!empty($receipt_details->logo))
-                    <img style="max-height: 90px; width: auto;" src="{{$receipt_details->logo}}">
-                @endif
-
-                @if(!empty($receipt_details->header_text))
-                    <div>{!! $receipt_details->header_text !!}</div>
-                @endif
-
-                @if(!empty($receipt_details->display_name))
-                    <div style="font-size: 15px; font-weight: bold; margin-top: 4px;">{{$receipt_details->display_name}}</div>
-                @endif
+            <td class="top left" style="width: 38%;">
+                <div class="company-name">{{ $receipt_details->display_name }}</div>
                 @if(!empty($receipt_details->address))
-                    <div style="font-size: 11px; color: #4b5563;">{!! $receipt_details->address !!}</div>
+                    <div class="company-sub">{!! $receipt_details->address !!}</div>
                 @endif
                 @if(!empty($receipt_details->contact))
-                    <div style="font-size: 11px; color: #4b5563;">{!! $receipt_details->contact !!}</div>
+                    <div class="company-sub">{!! $receipt_details->contact !!}</div>
                 @endif
                 @if(!empty($receipt_details->website))
-                    <div style="font-size: 11px; color: #4b5563;">{{ $receipt_details->website }}</div>
+                    <div class="company-sub">{{ $receipt_details->website }}</div>
                 @endif
                 @if(!empty($receipt_details->tax_info1))
-                    <div style="font-size: 11px;"><b>{{ $receipt_details->tax_label1 }}</b> {{ $receipt_details->tax_info1 }}</div>
+                    <div class="company-sub">{{ $receipt_details->tax_label1 }} {{ $receipt_details->tax_info1 }}</div>
                 @endif
                 @if(!empty($receipt_details->tax_info2))
-                    <div style="font-size: 11px;"><b>{{ $receipt_details->tax_label2 }}</b> {{ $receipt_details->tax_info2 }}</div>
+                    <div class="company-sub">{{ $receipt_details->tax_label2 }} {{ $receipt_details->tax_info2 }}</div>
                 @endif
             </td>
-            <td style="width: 45%; text-align: right;">
-                <div class="bi-label">
-                    <span class="doc-title">{!! $receipt_details->invoice_heading ?? __('sale.invoice') !!}</span>
-                    <span class="ar" style="font-size: 13px; font-weight: bold;">فاتورة</span>
-                </div>
-                <div style="margin-top: 6px; font-size: 13px; font-weight: bold; color: {{ $accent }};">
-                    @if(!empty($receipt_details->invoice_no_prefix)){!! $receipt_details->invoice_no_prefix !!}@endif
-                    {{$receipt_details->invoice_no}}
-                </div>
-
-                <table style="margin-top: 8px;">
-                    <tr>
-                        <td class="bi-label" style="text-align: right; padding-right: 6px; width: 60%;">
-                            <span class="en-label">{{ __('messages.date') }}</span>
-                            <span class="ar">{{ $ar('messages.date') }}</span>
-                        </td>
-                        <td style="text-align: right; font-size: 11.5px; width: 40%;">{{$receipt_details->invoice_date}}</td>
-                    </tr>
-                    @if(!empty($receipt_details->due_date))
-                    <tr>
-                        <td class="bi-label" style="text-align: right; padding-right: 6px;">
-                            <span class="en-label">{{ __('lang_v1.due_date') }}</span>
-                            <span class="ar">{{ $ar('lang_v1.due_date') }}</span>
-                        </td>
-                        <td style="text-align: right; font-size: 11.5px;">{{$receipt_details->due_date}}</td>
-                    </tr>
-                    @endif
-                </table>
+            <td class="top center" style="width: 24%;">
+                @if(!empty($receipt_details->logo))
+                    <img class="logo" src="{{$receipt_details->logo}}" alt="">
+                @endif
+            </td>
+            <td class="top right rtl" style="width: 38%;">
+                <div class="company-name">{{ $arabic_business_name }}</div>
+                @if(!empty($receipt_details->address))
+                    <div class="company-sub">{!! $receipt_details->address !!}</div>
+                @endif
+                @if(!empty($receipt_details->contact))
+                    <div class="company-sub">{!! $receipt_details->contact !!}</div>
+                @endif
+                @if(!empty($receipt_details->website))
+                    <div class="company-sub">{{ $receipt_details->website }}</div>
+                @endif
+                @if(!empty($receipt_details->tax_info1))
+                    <div class="company-sub rtl">الرقم الضريبي {{ $receipt_details->tax_info1 }}</div>
+                @endif
+                @if(!empty($receipt_details->tax_info2))
+                    <div class="company-sub">السجل التجاري {{ $receipt_details->tax_info2 }}</div>
+                @endif
             </td>
         </tr>
     </table>
 
-    <div class="accent-bar"></div>
+    <table style="margin-top: 8px;"><tr><td class="rule">&nbsp;</td></tr></table>
 
-    {{-- ============ CUSTOMER INFO ============ --}}
-    <table class="layout-table">
+    {{-- ============ DOC TITLE ============ --}}
+    <div class="doc-title">
+        {!! $receipt_details->invoice_heading ?? __('sale.invoice') !!}&nbsp;&nbsp;&nbsp;<span class="rtl">فاتورة ضريبية</span>
+    </div>
+    <table><tr><td class="rule">&nbsp;</td></tr></table>
+
+    {{-- ============ INFO TABLE: bill to / tax number / address / invoice no ============ --}}
+    <table class="info-table" style="margin-top: 4px;">
+        @if(!empty($receipt_details->customer_info))
         <tr>
-            <td style="width: 58%; padding-right: 10px;">
-                @if(!empty($receipt_details->customer_info))
-                    <div class="customer-card">
-                        <div class="bi-label" style="margin-bottom: 4px;">
-                            <span class="en-label">{{ __('contact.customer') }}</span>
-                            <span class="ar">{{ $ar('contact.customer') }}</span>
-                        </div>
-                        <div style="font-size: 12px;">{!! $receipt_details->customer_info !!}</div>
-                        @if(!empty($receipt_details->customer_tax_number))
-                            <div style="font-size: 11px; margin-top: 4px;">
-                                <b>{{ $receipt_details->customer_tax_label }}</b> {{ $receipt_details->customer_tax_number }}
-                            </div>
-                        @endif
-                    </div>
+            <td class="lbl-en">{{ __('contact.customer') }}</td>
+            <td class="val">{!! $receipt_details->customer_info !!}</td>
+            <td class="lbl-ar rtl">{{ $ar('contact.customer') }}</td>
+        </tr>
+        @endif
+        @if(!empty($receipt_details->customer_tax_number))
+        <tr>
+            <td class="lbl-en">{{ $receipt_details->customer_tax_label ?: 'VAT number' }}</td>
+            <td class="val">{{ $receipt_details->customer_tax_number }}</td>
+            <td class="lbl-ar rtl">الرقم الضريبي</td>
+        </tr>
+        @endif
+        <tr>
+            <td class="lbl-en">{{ __('messages.date') }}</td>
+            <td class="val">
+                @if(!empty($receipt_details->invoice_no_prefix)){!! $receipt_details->invoice_no_prefix !!}@endif
+                {{$receipt_details->invoice_no}} | {{$receipt_details->invoice_date}}
+                @if(!empty($receipt_details->due_date))
+                    | {{ __('lang_v1.due_date') }} {{$receipt_details->due_date}}
                 @endif
             </td>
-            <td style="width: 42%;">
-                @includeIf('sale_pos.receipts.partial.common_repair_invoice')
-
-                @if(!empty($receipt_details->sales_person_label))
-                    <div style="font-size: 11px;"><b>{{ $receipt_details->sales_person_label }}</b> {{ $receipt_details->sales_person }}</div>
-                @endif
-                @if(!empty($receipt_details->shipping_custom_field_1_label))
-                    <div style="font-size: 11px;"><b>{!!$receipt_details->shipping_custom_field_1_label!!}:</b> {!!$receipt_details->shipping_custom_field_1_value ?? ''!!}</div>
-                @endif
-                @if(!empty($receipt_details->shipping_custom_field_2_label))
-                    <div style="font-size: 11px;"><b>{!!$receipt_details->shipping_custom_field_2_label!!}:</b> {!!$receipt_details->shipping_custom_field_2_value ?? ''!!}</div>
-                @endif
-                @if(!empty($receipt_details->sell_custom_field_1_value))
-                    <div style="font-size: 11px;"><b>{{ $receipt_details->sell_custom_field_1_label }}:</b> {!!$receipt_details->sell_custom_field_1_value!!}</div>
-                @endif
-            </td>
+            <td class="lbl-ar rtl">{{ $ar('messages.date') }}</td>
         </tr>
     </table>
 
-    {{-- ============ PRODUCT TABLE ============ --}}
-    <table class="product-table" style="margin-top: 14px;">
+    {{-- ============ ITEMS TABLE ============ --}}
+    <table class="items" style="margin-top: 10px;">
         <thead>
             <tr>
-                <th style="width: 40%;">
-                    <span class="bi-label">
-                        {{$receipt_details->table_product_label}}
-                        <span class="ar" style="color: #e5e7eb;">المنتج</span>
-                    </span>
-                </th>
-                <th class="text-right" style="width: 15%;">
-                    <span class="bi-label">
-                        {{$receipt_details->table_qty_label}}
-                        <span class="ar" style="color: #e5e7eb;">{{ $ar('lang_v1.quantity') }}</span>
-                    </span>
-                </th>
-                <th class="text-right" style="width: 15%;">
-                    <span class="bi-label">
-                        {{$receipt_details->table_unit_price_label}}
-                        <span class="ar" style="color: #e5e7eb;">{{ $ar('sale.unit_price') }}</span>
-                    </span>
-                </th>
-                @if(!empty($receipt_details->item_discount_label))
-                <th class="text-right" style="width: 15%;">
-                    <span class="bi-label">
-                        {{$receipt_details->item_discount_label}}
-                        <span class="ar" style="color: #e5e7eb;">{{ $ar('sale.discount') }}</span>
-                    </span>
-                </th>
+                <th style="width: 5%;">#</th>
+                <th class="left" style="width: 33%;">{{$receipt_details->table_product_label}}<br><span class="pct rtl">المنتج</span></th>
+                <th style="width: 10%;">{{$receipt_details->table_qty_label}}<br><span class="pct rtl">الكمية</span></th>
+                <th style="width: 13%;">{{$receipt_details->table_unit_price_label}}<br><span class="pct rtl">{{ $ar('sale.unit_price') }}</span></th>
+                <th style="width: 13%;">{{$receipt_details->table_subtotal_label}}<br><span class="pct rtl">{{ $ar('sale.subtotal') }}</span></th>
+                @if(!empty($receipt_details->tax))
+                <th style="width: 13%;">VAT<br><span class="pct rtl">{{ $ar('sale.tax') }}</span></th>
                 @endif
-                <th class="text-right" style="width: 15%;">
-                    <span class="bi-label">
-                        {{$receipt_details->table_subtotal_label}}
-                        <span class="ar" style="color: #e5e7eb;">{{ $ar('sale.subtotal') }}</span>
-                    </span>
-                </th>
+                <th style="width: 13%;">{{ $receipt_details->total_label ?: 'Total' }}<br><span class="pct rtl">{{ $ar('lang_v1.grand_total') }}</span></th>
             </tr>
         </thead>
         <tbody>
             @forelse($receipt_details->lines as $line)
                 <tr>
-                    <td>
-                        @if(!empty($line['image']))
-                            <img src="{{$line['image']}}" alt="" width="36" style="float: left; margin-right: 6px;">
-                        @endif
+                    <td class="center">{{ $loop->iteration }}</td>
+                    <td class="left">
                         <b>{{$line['name']}}</b> {{$line['product_variation']}} {{$line['variation']}}
                         @if(!empty($line['sub_sku'])), {{$line['sub_sku']}} @endif
-                        @if(!empty($line['brand'])), {{$line['brand']}} @endif
-                        @if(!empty($line['cat_code'])), {{$line['cat_code']}}@endif
                         @if(!empty($line['product_description']))
-                            <br><small style="color: #6b7280;">{!!$line['product_description']!!}</small>
-                        @endif
-                        @if(!empty($line['sell_line_note']))
-                            <br><small style="color: #6b7280;">{!!$line['sell_line_note']!!}</small>
+                            <br><small class="muted">{!!$line['product_description']!!}</small>
                         @endif
                     </td>
-                    <td class="text-right">{{$line['quantity']}} {{$line['units']}}</td>
-                    <td class="text-right">{{$line['unit_price_before_discount']}}</td>
-                    @if(!empty($receipt_details->item_discount_label))
-                        <td class="text-right">
-                            {{$line['total_line_discount'] ?? '0.00'}}
-                            @if(!empty($line['line_discount_percent'])) ({{$line['line_discount_percent']}}%) @endif
-                        </td>
+                    <td class="center">{{$line['quantity']}} {{$line['units']}}</td>
+                    <td class="center">{{$line['unit_price_before_discount']}}</td>
+                    <td class="center">{{$line['line_total_exc_tax'] ?? $line['unit_price_before_discount']}}</td>
+                    @if(!empty($receipt_details->tax))
+                    <td class="center">
+                        @if(!empty($line['tax']))@format_currency($line['tax'] * $line['quantity'])@endif
+                    </td>
                     @endif
-                    <td class="text-right"><b>{{$line['line_total']}}</b></td>
+                    <td class="center bold">{{$line['line_total']}}</td>
                 </tr>
             @empty
-                <tr><td colspan="5">&nbsp;</td></tr>
+                <tr><td colspan="7">&nbsp;</td></tr>
             @endforelse
         </tbody>
     </table>
 
-    {{-- ============ TOTALS + AMOUNT IN WORDS ============ --}}
-    <table class="layout-table" style="margin-top: 10px;">
+    {{-- ============ BANK DETAILS + TOTALS ============ --}}
+    <table style="margin-top: 12px;">
         <tr>
-            <td style="width: 58%; padding-right: 10px;">
-                @if(!empty($receipt_details->additional_notes))
-                    <div class="bi-label" style="margin-bottom: 6px;">
-                        <span class="en-label">{{ __('sale.sell_note') }}</span>
-                        <span class="ar">{{ $ar('sale.sell_note') }}</span>
-                    </div>
-                    <div style="font-size: 11px; color: #374151;">{!! nl2br($receipt_details->additional_notes) !!}</div>
-                @endif
-
-                @if(!empty($receipt_details->payments))
-                    <table class="totals-table" style="margin-top: 10px;">
-                        @foreach($receipt_details->payments as $payment)
-                            <tr>
-                                <td>{{$payment['method']}}</td>
-                                <td class="text-right">{{$payment['amount']}}</td>
-                                <td class="text-right" style="color: #6b7280;">{{$payment['date']}}</td>
-                            </tr>
-                        @endforeach
-                    </table>
-                @endif
-
-                @if(!empty($receipt_details->total_unformatted))
-                    <div style="margin-top: 10px; font-size: 11px;">
-                        <div class="bi-label">
-                            <span class="en-label">Amount in Words</span>
-                            <span class="ar">المبلغ كتابةً</span>
-                        </div>
-                        <div>{{ ucfirst(app(\App\Utils\Util::class)->numToWord($receipt_details->total_unformatted, 'en')) }}</div>
-                        <div class="ar" style="font-size: 11px; margin-top: 2px;">{{ app(\App\Utils\Util::class)->numToWord($receipt_details->total_unformatted, 'ar') }}</div>
-                    </div>
+            <td class="top" style="width: 55%; padding-right: 14px;">
+                @if(!empty($receipt_details->footer_text))
+                    <div style="font-size: 10.5px;">{!! $receipt_details->footer_text !!}</div>
                 @endif
             </td>
-
-            <td style="width: 42%;">
-                <table class="totals-table card">
+            <td class="top" style="width: 45%;">
+                <table class="totals-table">
                     <tr>
-                        <td class="bi-label"><span class="en-label">{{ $receipt_details->subtotal_label }}</span><span class="ar">{{ $ar('sale.subtotal') }}</span></td>
-                        <td class="text-right">{{$receipt_details->subtotal}}</td>
+                        <td>{{ $receipt_details->subtotal_label }}</td>
+                        <td class="val">{{$receipt_details->subtotal}}</td>
                     </tr>
                     @if(!empty($receipt_details->discount))
                     <tr>
-                        <td class="bi-label"><span class="en-label">{{ $receipt_details->discount_label }}</span><span class="ar">{{ $ar('sale.discount') }}</span></td>
-                        <td class="text-right">(-) {{$receipt_details->discount}}</td>
-                    </tr>
-                    @endif
-                    @if(!empty($receipt_details->shipping_charges))
-                    <tr>
-                        <td class="bi-label"><span class="en-label">{{ $receipt_details->shipping_charges_label }}</span><span class="ar">{{ $ar('sale.shipping') }}</span></td>
-                        <td class="text-right">{{$receipt_details->shipping_charges}}</td>
+                        <td>{{ $receipt_details->discount_label }}</td>
+                        <td class="val">(-) {{$receipt_details->discount}}</td>
                     </tr>
                     @endif
                     @if(!empty($receipt_details->tax))
                     <tr>
-                        <td class="bi-label"><span class="en-label">{{ $receipt_details->tax_label }}</span><span class="ar">{{ $ar('sale.tax') }}</span></td>
-                        <td class="text-right">(+) {{$receipt_details->tax}}</td>
+                        <td>{{ $receipt_details->tax_label }}</td>
+                        <td class="val">{{$receipt_details->tax}}</td>
                     </tr>
                     @endif
-                    @if($receipt_details->round_off_amount > 0)
-                    <tr>
-                        <td class="bi-label"><span class="en-label">{!! $receipt_details->round_off_label !!}</span></td>
-                        <td class="text-right">{{$receipt_details->round_off}}</td>
-                    </tr>
-                    @endif
-                    <tr class="grand-total">
-                        <td class="bi-label"><span class="en-label" style="color:#fff;">{{ $receipt_details->total_label }}</span><span class="ar" style="color:#e5e7eb;">{{ $ar('lang_v1.grand_total') }}</span></td>
-                        <td class="text-right">{{$receipt_details->total}}</td>
+                    <tr class="grand">
+                        <td>{{ $receipt_details->total_label }}</td>
+                        <td class="val">{{$receipt_details->total}}</td>
                     </tr>
                     @if(!empty($receipt_details->total_paid))
                     <tr>
-                        <td class="bi-label"><span class="en-label">{!! $receipt_details->total_paid_label !!}</span><span class="ar">{{ $ar('sale.total_paid') }}</span></td>
-                        <td class="text-right">{{$receipt_details->total_paid}}</td>
+                        <td>{!! $receipt_details->total_paid_label !!}</td>
+                        <td class="val">{{$receipt_details->total_paid}}</td>
                     </tr>
                     @endif
                     @if(!empty($receipt_details->total_due) && !empty($receipt_details->total_due_label))
                     <tr>
-                        <td class="bi-label"><span class="en-label">{!! $receipt_details->total_due_label !!}</span><span class="ar">{{ $ar('report.total_due') }}</span></td>
-                        <td class="text-right">{{$receipt_details->total_due}}</td>
+                        <td>{!! $receipt_details->total_due_label !!}</td>
+                        <td class="val">{{$receipt_details->total_due}}</td>
                     </tr>
                     @endif
                 </table>
-
-                @if(!empty($receipt_details->taxes))
-                    <table class="totals-table card" style="margin-top: 8px;">
-                        <tr><td colspan="2" class="text-center bi-label"><span class="en-label">{{ $receipt_details->tax_summary_label }}</span></td></tr>
-                        @foreach($receipt_details->taxes as $key => $val)
-                            <tr><td>{{$key}}</td><td class="text-right">{{$val}}</td></tr>
-                        @endforeach
-                    </table>
-                @endif
             </td>
         </tr>
     </table>
 
-    {{-- ============ FOOTER: notes + barcode/QR ============ --}}
-    <hr style="margin-top: 14px;">
-    <table class="layout-table">
-        <tr>
-            <td style="width: @if($receipt_details->show_barcode || $receipt_details->show_qr_code) 70% @else 100% @endif; padding-right: 10px;">
-                @if(!empty($receipt_details->footer_text))
-                    <div style="font-size: 10.5px; color: #4b5563;">{!! $receipt_details->footer_text !!}</div>
-                @endif
-                <div style="font-size: 9px; color: #9ca3af; margin-top: 6px;">
-                    This is a computer generated document, no signature required.
-                    <br>
-                    <span class="ar">هذا مستند تم إنشاؤه بواسطة الحاسوب، لا حاجة إلى توقيع.</span>
-                </div>
-            </td>
-            @if($receipt_details->show_barcode || $receipt_details->show_qr_code)
-                <td style="width: 30%;" class="text-center">
-                    @if($receipt_details->show_barcode)
-                        <img src="data:image/png;base64,{{DNS1D::getBarcodePNG($receipt_details->invoice_no, 'C128', 2, 30)}}">
-                    @endif
-                    @if($receipt_details->show_qr_code && !empty($receipt_details->qr_code_text))
-                        <img style="width: 110px; height: 110px; margin-top: 4px;" src="data:image/png;base64,{{DNS2D::getBarcodePNG($receipt_details->qr_code_text, 'QRCODE', 3, 3)}}">
-                    @endif
+    {{-- ============ AMOUNT IN WORDS ============ --}}
+    @if(!empty($receipt_details->total_unformatted))
+        <table style="margin-top: 10px;">
+            <tr>
+                <td style="width: 50%; font-size: 10.5px;">
+                    {{ ucfirst(app(\App\Utils\Util::class)->numToWord($receipt_details->total_unformatted, 'en')) }}
                 </td>
+                <td class="right rtl" style="width: 50%; font-size: 10.5px;">
+                    {{ app(\App\Utils\Util::class)->numToWord($receipt_details->total_unformatted, 'ar') }}
+                </td>
+            </tr>
+        </table>
+    @endif
+
+    @if(!empty($receipt_details->additional_notes))
+        <table style="margin-top: 10px;">
+            <tr>
+                <td>
+                    <div class="bold" style="font-size: 10.5px;">Notes</div>
+                    <div style="font-size: 10.5px;">{!! nl2br($receipt_details->additional_notes) !!}</div>
+                </td>
+            </tr>
+        </table>
+    @endif
+
+    {{-- ============ ZATCA / QR VERIFICATION ============ --}}
+    @if($receipt_details->show_qr_code && !empty($receipt_details->qr_code_text))
+        <table style="margin-top: 16px;">
+            @if($is_zatca_cleared)
+            <tr>
+                <td class="center" style="padding-bottom: 8px;"><span class="zatca-badge">ZATCA Cleared</span></td>
+            </tr>
             @endif
-        </tr>
-    </table>
+            <tr>
+                <td class="center">
+                    <img class="qr" src="data:image/png;base64,{{DNS2D::getBarcodePNG($receipt_details->qr_code_text, 'QRCODE', 3, 3)}}">
+                </td>
+            </tr>
+            <tr>
+                <td class="center muted" style="font-size: 9px; padding-top: 4px;">Scan to verify invoice details</td>
+            </tr>
+        </table>
+    @endif
+
+    {{-- ============ FOOTER ============ --}}
+    <div class="footer-line" style="margin-top: 18px;">
+        {{ $receipt_details->display_name }} — <span class="rtl">{{ $arabic_business_name }}</span>
+        @if(!empty($is_pdf))&nbsp;·&nbsp; Page {PAGENO} of {nbpg}@endif &nbsp;·&nbsp; {{ $receipt_details->invoice_no }}
+    </div>
 </div>

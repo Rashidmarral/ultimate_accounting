@@ -8,4 +8,4 @@
 @php
     $layout = !empty($receipt_details->design) ? 'sale_pos.receipts.' . $receipt_details->design : 'sale_pos.receipts.modern-bilingual';
 @endphp
-@include($layout, ['receipt_details' => $receipt_details])
+@include($layout, ['receipt_details' => $receipt_details, 'is_pdf' => true])

@@ -1953,6 +1953,9 @@ class TransactionUtil extends Util
         $output['design'] = $il->design;
         $output['table_tax_headings'] = ! empty($il->table_tax_headings) ? array_filter(json_decode($il->table_tax_headings), 'strlen') : null;
 
+        $output['zatca_status'] = $transaction->zatca_status;
+        $output['zatca_details'] = $location_details->zatca_details ?? null;
+
         return (object) $output;
     }
 
