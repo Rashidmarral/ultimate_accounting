@@ -41,7 +41,7 @@
               <select name="design" id="design_select" class="form-control">
                 @foreach($designs as $key => $label)
                   
-                  <option value="{{ $key }}" @if($key === $invoice_layout->design) selected @endif  @if(isset($has_number_formatter) && !$has_number_formatter && $key === 'english-arabic') disabled @endif>
+                  <option value="{{ $key }}" @if($key === $invoice_layout->design) selected @endif  @if(isset($has_number_formatter) && !$has_number_formatter && in_array($key, ['english-arabic', 'modern-bilingual'])) disabled @endif>
                     {{ $label }}
                   </option>
                 @endforeach

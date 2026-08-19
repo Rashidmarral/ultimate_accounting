@@ -74,6 +74,7 @@ class BusinessUtil extends Util
         ]);
         //create default invoice layour for new business
         InvoiceLayout::create(['name' => 'Default',
+            'design' => 'modern-bilingual',
             'header_text' => null,
             'invoice_no_prefix' => 'Invoice No.',
             'invoice_heading' => 'Invoice',
