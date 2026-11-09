@@ -43,3 +43,108 @@
 	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
 	background-color: #a8a8a8;
 }
+
+/*
+ * Modernize the legacy Bootstrap 3 / DataTables chrome (export buttons,
+ * table headers, pagination, select2) so it reads consistently with the
+ * Tailwind-based cards it sits inside, instead of looking like a separate
+ * older UI layer.
+ */
+
+.dataTables_wrapper {
+	.dt-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 12px;
+
+		.btn {
+			border: 1px solid #e5e7eb;
+			border-radius: 8px;
+			background: #fff;
+			color: #374151;
+			font-size: 12.5px;
+			font-weight: 500;
+			padding: 6px 12px;
+			box-shadow: none;
+			transition: background-color 0.15s ease, border-color 0.15s ease;
+
+			&:hover, &:focus {
+				background: #f9fafb;
+				border-color: #d1d5db;
+				color: #111827;
+			}
+		}
+	}
+
+	.dataTables_filter input {
+		border-radius: 8px;
+		border: 1px solid #e5e7eb;
+		padding: 6px 10px;
+	}
+
+	.dataTables_length select {
+		border-radius: 8px;
+		border: 1px solid #e5e7eb;
+		padding: 4px 8px;
+	}
+
+	.dataTables_paginate .paginate_button {
+		border-radius: 6px !important;
+		margin-left: 2px;
+		border-color: #e5e7eb !important;
+
+		&.current {
+			background: #f3f4f6 !important;
+			border-color: #e5e7eb !important;
+			color: #111827 !important;
+		}
+	}
+
+	.dataTables_info {
+		color: #6b7280;
+		font-size: 12.5px;
+	}
+}
+
+table.dataTable, table.table {
+	font-size: 13.5px;
+
+	thead th {
+		background: #f9fafb;
+		color: #6b7280;
+		font-weight: 600;
+		text-transform: uppercase;
+		font-size: 11px;
+		letter-spacing: 0.03em;
+		border-bottom: 1px solid #e5e7eb !important;
+	}
+
+	tbody td {
+		border-color: #f1f2f4 !important;
+		vertical-align: middle;
+	}
+
+	&.table-striped tbody tr:nth-of-type(odd) {
+		background-color: #fafafa;
+	}
+
+	tbody tr:hover {
+		background-color: #f5f7fa;
+	}
+}
+
+.select2-container .select2-selection--single {
+	border-radius: 8px !important;
+	border: 1px solid #e5e7eb !important;
+	height: 38px !important;
+
+	.select2-selection__rendered {
+		line-height: 36px !important;
+		color: #374151;
+	}
+
+	.select2-selection__arrow {
+		height: 36px !important;
+	}
+}
