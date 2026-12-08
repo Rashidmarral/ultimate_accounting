@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { LangProvider } from './lang.jsx';
 import Header from './components/Header.jsx';
@@ -11,9 +11,36 @@ import Equipment from './pages/Equipment.jsx';
 import Credentials from './pages/Credentials.jsx';
 import Contact from './pages/Contact.jsx';
 
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+
+function Shell() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) {
+    return <Suspense fallback={<div className="splash" />}><AdminApp /></Suspense>;
+  }
+  return (
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/equipment" element={<Equipment />} />
+          <Route path="/credentials" element={<Credentials />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 function ScrollTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return null;
 }
 
@@ -22,20 +49,7 @@ export default function App() {
     <LangProvider>
       <BrowserRouter>
         <ScrollTop />
-        <Header />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/equipment" element={<Equipment />} />
-            <Route path="/credentials" element={<Credentials />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </main>
-        <Footer />
+        <Shell />
       </BrowserRouter>
     </LangProvider>
   );

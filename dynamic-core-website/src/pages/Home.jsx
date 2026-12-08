@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { home, services, why, ui, process, sectors, projectsPreview } from '../content.js';
-import { photo } from '../gallery.js';
 import Tilt from '../components/Tilt.jsx';
 import VideoBlock from '../components/VideoBlock.jsx';
+import Layers3D from '../components/Layers3D.jsx';
+import Faq from '../components/Faq.jsx';
+import Cube3D from '../components/Cube3D.jsx';
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
@@ -31,7 +33,7 @@ export default function Home() {
         <div className="container split">
           <Reveal className="split-media">
             <div className="ring-frame">
-              <div className="ring-img" style={{ backgroundImage: `url(${photo(17)})` }} />
+              <div className="ring-img" style={{ backgroundImage: `url(${home.aboutImg})` }} />
             </div>
             <div className="float-badge glass"><Vision2030 height={46} light /></div>
           </Reveal>
@@ -88,9 +90,9 @@ export default function Home() {
             <Link to="/projects" className="btn btn-navy">{t(projectsPreview.all)} <Icon name="arrow" size={18} className="flip" /></Link>
           </Reveal>
           <div className="feat-grid">
-            {[17, 12, 2, 16].map((n, i) => (
-              <Reveal key={n} delay={i * 80} className={`feat-item f${i}`}>
-                <Tilt max={5}><Link to="/projects"><img src={photo(n)} alt="" loading="lazy" /></Link></Tilt>
+            {home.featured.map((src, i) => (
+              <Reveal key={i} delay={i * 80} className={`feat-item f${i}`}>
+                <Tilt max={5}><Link to="/projects"><img src={src} alt="" loading="lazy" /></Link></Tilt>
               </Reveal>
             ))}
           </div>
@@ -98,6 +100,8 @@ export default function Home() {
       </section>
 
       <VideoBlock />
+
+      <Layers3D />
 
       <section className="section sectors">
         <div className="container">
@@ -129,7 +133,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Faq />
+
       <section className="cta-band">
+        <Cube3D size={54} className="c1" /><Cube3D size={34} className="c2" />
         <div className="container cta-in">
           <Reveal>
             <h2>{t(home.ctaTitle)}</h2>

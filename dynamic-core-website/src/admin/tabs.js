@@ -1,0 +1,12 @@
+// Which parts of the content each admin tab edits.
+export const TABS = [
+  { id: 'company', label: 'Company & Contact', icon: 'doc', keys: ['company', 'contact'], hint: 'Company numbers, address, phone, email, WhatsApp and social links. Phone / email / WhatsApp show on the website only when filled in.' },
+  { id: 'home', label: 'Home Page', icon: 'road', keys: ['hero', 'home', 'process', 'sectors', 'why', 'layers', 'faq'], hint: 'Hero video, headline, process steps, sectors, "why choose us", road-layers and FAQ.' },
+  { id: 'about', label: 'About Page', icon: 'team', keys: ['about', 'safety'], hint: 'Company story, vision, goals, values and safety commitments.' },
+  { id: 'services', label: 'Services', icon: 'asphalt', keys: ['services'], hint: 'Each service with its photo, title and description.' },
+  { id: 'equipment', label: 'Equipment', icon: 'excavator', keys: ['equipment'], hint: 'Machines with photo and description.' },
+  { id: 'projects', label: 'Projects & Video', icon: 'image', keys: ['projects', 'projectsPreview', 'video'], hint: 'Titles of the projects page and the "see our crews at work" video block.' },
+  { id: 'credentials', label: 'Credentials', icon: 'licence', keys: ['credentials'], hint: 'Registration / licence cards. The "value" field names a company number (crNumber, vatNumber, licenseNumber, shortAddress).' },
+  { id: 'texts', label: 'Menus & Buttons', icon: 'menu', keys: ['ui'], hint: 'Menu labels, buttons and footer text.' },
+  { id: 'branding', label: 'Logo & Branding', icon: 'pin', keys: ['site'], hint: 'Company logo and Vision 2030 logo. Use PNG / WEBP / JPG.' },
+];

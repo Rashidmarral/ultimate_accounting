@@ -26,3 +26,7 @@ The hero 3D logo scene is `src/components/Hero3D.jsx` (three.js, lazy-loaded, fa
 Place the official file at `public/images/vision2030.svg` – it replaces the built-in drawing automatically.
 
 `public/.htaccess` (Apache) and `public/_redirects` (Netlify) are included for page routing.
+
+## Admin panel & backend
+The site now includes a Laravel API and an admin panel at `/admin` that manages all content, the gallery and contact
+messages. See [DEPLOY.md](DEPLOY.md) for installation and deployment.

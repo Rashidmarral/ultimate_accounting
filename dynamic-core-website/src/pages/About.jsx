@@ -4,7 +4,7 @@ import { company } from '../config.js';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Icon from '../components/Icon.jsx';
-import { photo } from '../gallery.js';
+import Safety from '../components/Safety.jsx';
 import Vision2030 from '../components/Vision2030.jsx';
 
 export default function About() {
@@ -26,7 +26,7 @@ export default function About() {
             </ul>
           </Reveal>
           <Reveal delay={120} className="split-media">
-            <div className="ring-frame"><div className="ring-img" style={{ backgroundImage: `url(${photo(10)})` }} /></div>
+            <div className="ring-frame"><div className="ring-img" style={{ backgroundImage: `url(${about.img})` }} /></div>
           </Reveal>
         </div>
       </section>
@@ -60,6 +60,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      <Safety />
 
       <section className="section values">
         <div className="container">

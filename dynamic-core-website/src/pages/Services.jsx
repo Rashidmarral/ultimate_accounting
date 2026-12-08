@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { services, ui, home } from '../content.js';
-import { photo } from '../gallery.js';
+import Layers3D from '../components/Layers3D.jsx';
+import Faq from '../components/Faq.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Icon from '../components/Icon.jsx';
-
-const imgs = [12, 6, 7, 17, 5, 9];
 
 export default function Services() {
   const { t } = useLang();
@@ -18,7 +17,7 @@ export default function Services() {
           {services.items.map((s, i) => (
             <Reveal key={i} className={`svc-row ${i % 2 ? 'alt' : ''}`}>
               <div className="svc-visual">
-                <div className="orb photo" style={{ backgroundImage: `url(${photo(imgs[i])})` }}><span className="orb-ic"><Icon name={s.icon} size={26} /></span></div>
+                <div className="orb photo" style={{ backgroundImage: `url(${s.img})` }}><span className="orb-ic"><Icon name={s.icon} size={26} /></span></div>
                 <span className="svc-bignum">0{i + 1}</span>
               </div>
               <div className="svc-body">
@@ -29,6 +28,8 @@ export default function Services() {
           ))}
         </div>
       </section>
+      <Layers3D />
+      <Faq />
       <section className="cta-band">
         <div className="container cta-in">
           <div><h2>{t(home.ctaTitle)}</h2><p>{t(home.ctaText)}</p></div>

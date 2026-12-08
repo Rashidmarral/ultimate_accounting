@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { ui, } from '../content.js';
 import { company } from '../config.js';
+import { site } from '../content.js';
 import Icon from './Icon.jsx';
 import Vision2030 from './Vision2030.jsx';
 
@@ -34,7 +35,7 @@ export default function Header() {
     <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container header-in">
         <Link to="/" className="brand" aria-label={t(company.name)}>
-          <img src="/images/logo.webp" alt={t(company.name)} />
+          <img src={site.logo} alt={t(company.name)} />
         </Link>
 
         <nav className={`nav ${open ? 'open' : ''}`}>

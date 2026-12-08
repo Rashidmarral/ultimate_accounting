@@ -1,4 +1,7 @@
-// All website copy, English + Arabic.
+// All website copy, English + Arabic. Everything here can be edited from the Admin Panel.
+import { photo } from './gallery.js';
+import { company } from './config.js';
+
 export const ui = {
   nav: {
     home: { en: 'Home', ar: 'الرئيسية' },
@@ -46,6 +49,8 @@ export const home = {
     { value: '100%', label: { en: 'Licensed & Registered', ar: 'مرخصة ومسجلة' } },
     { value: '2030', label: { en: 'Vision-aligned', ar: 'متوافقة مع الرؤية' } },
   ],
+  aboutImg: photo(17),
+  featured: [photo(17), photo(12), photo(2), photo(16)],
   aboutKicker: { en: 'Who we are', ar: 'من نحن' },
   aboutTitle: { en: 'A contractor built on precision and trust', ar: 'شركة مقاولات قامت على الدقة والثقة' },
   aboutText: {
@@ -66,6 +71,7 @@ export const home = {
 export const about = {
   title: { en: 'About Us', ar: 'عن الشركة' },
   sub: { en: 'Know the team behind the roads', ar: 'تعرّف على الفريق الذي يقف خلف الطرق' },
+  img: photo(10),
   p1: {
     en: 'Dynamic Core Contracting Company is a Saudi limited liability company headquartered in Makkah Al-Mukarramah. We specialise in the construction of roads, streets, sidewalks and road supplies, serving both the public and private sectors with innovative solutions delivered efficiently and with excellence.',
     ar: 'شركة دايناميك كور للمقاولات شركة سعودية ذات مسؤولية محدودة مقرها مكة المكرمة. نتخصص في إنشاء الطرق والشوارع والأرصفة ومستلزمات الطرق، ونخدم القطاعين العام والخاص بحلول مبتكرة تُنفَّذ بكفاءة وتميّز.',
@@ -114,31 +120,37 @@ export const services = {
   items: [
     {
       icon: 'road',
+      img: photo(12),
       t: { en: 'Roads & Highways', ar: 'الطرق والشوارع' },
       d: { en: 'Design-compliant construction of new roads, streets and junctions, from subgrade to final wearing course.', ar: 'إنشاء الطرق والشوارع والتقاطعات الجديدة وفق المواصفات، من الطبقة التأسيسية حتى طبقة السطح النهائية.' },
     },
     {
       icon: 'sidewalk',
+      img: photo(6),
       t: { en: 'Sidewalks & Pavements', ar: 'الأرصفة والممرات' },
       d: { en: 'Pedestrian walkways, kerbs, interlock and paved areas built for durability and accessibility.', ar: 'ممرات المشاة والبردورات والبلاط المتشابك والمساحات المرصوفة بجودة ومتانة وسهولة وصول.' },
     },
     {
       icon: 'cone',
+      img: photo(7),
       t: { en: 'Road Supplies', ar: 'مستلزمات الطرق' },
       d: { en: 'Supply and installation of road safety and finishing materials, signage and road furniture.', ar: 'توريد وتركيب مواد السلامة والتشطيب واللوحات الإرشادية وتجهيزات الطرق.' },
     },
     {
       icon: 'asphalt',
+      img: photo(17),
       t: { en: 'Asphalt Paving', ar: 'أعمال السفلتة' },
       d: { en: 'Professional asphalt laying, compaction and surface treatment for smooth, long-lasting roads.', ar: 'فرش ودمك ومعالجة الأسفلت باحتراف للحصول على طرق ناعمة وطويلة العمر.' },
     },
     {
       icon: 'excavator',
+      img: photo(5),
       t: { en: 'Earthworks & Excavation', ar: 'أعمال الحفر والردم' },
       d: { en: 'Site clearing, excavation, grading and compaction using modern heavy equipment.', ar: 'تجهيز المواقع والحفر والتسوية والدمك باستخدام معدات ثقيلة حديثة.' },
     },
     {
       icon: 'pipe',
+      img: photo(9),
       t: { en: 'Infrastructure Works', ar: 'أعمال البنية التحتية' },
       d: { en: 'Utility corridors, drainage and supporting infrastructure that complete your road project.', ar: 'ممرات الخدمات وتصريف المياه والبنية الداعمة التي تكمل مشروع الطريق.' },
     },
@@ -255,13 +267,13 @@ export const equipment = {
     ar: 'تتيح لنا منظومة سفلتة حديثة وأسطول دعم تنفيذ الحفر والرش والفرش والدمك تحت إدارة واحدة، بتسليمات أقل وتحكم أدق في الجودة والجدول الزمني.',
   },
   items: [
-    { n: 14, pos: '50% 55%', t: { en: 'Vögele Super 1800-2 Paver', ar: 'فرادة أسفلت Vögele Super 1800-2' }, d: { en: 'Tracked asphalt paver for accurate layer thickness and an even, seamless surface.', ar: 'فرادة أسفلت مجنزرة لسمك طبقة دقيق وسطح متجانس بلا وصلات.' } },
-    { n: 16, pos: '30% 50%', t: { en: 'Dynapac Pneumatic Tyre Roller', ar: 'رصّة هوائية Dynapac' }, d: { en: 'Knits and seals the asphalt surface for a tight, durable finish.', ar: 'تغلق سطح الأسفلت وتحكمه للحصول على تشطيب متين.' } },
-    { n: 15, pos: '35% 60%', t: { en: 'Dynapac Tandem Vibratory Roller', ar: 'رصّة ثنائية الاسطوانة Dynapac' }, d: { en: 'Steel-drum compaction to achieve specified density.', ar: 'دمك بالأسطوانة المعدنية لتحقيق الكثافة المطلوبة.' } },
-    { n: 6, pos: '40% 60%', t: { en: 'Bomag Tandem Roller', ar: 'رصّة ثنائية Bomag' }, d: { en: 'Compact roller for narrow strips, edges and tight areas.', ar: 'رصّة مدمجة للمساحات الضيقة والحواف.' } },
-    { n: 7, pos: '50% 50%', t: { en: 'Bitumen Distributor Truck', ar: 'شاحنة رش البيتومين' }, d: { en: 'Even application of prime and tack coats before paving.', ar: 'رش متجانس لطبقتي الرش والالتصاق قبل الفرش.' } },
-    { n: 13, pos: '30% 55%', t: { en: 'Skid-Steer Loader & Lowbed Transport', ar: 'لودر بوب كات ونقل بالشاحنة المسطحة' }, d: { en: 'Bobcat S130 for edges and clean-up, mobilised to site on a lowbed trailer.', ar: 'بوب كات S130 للحواف والتنظيف مع نقل المعدات بالشاحنة المسطحة.' } },
-    { n: 8, pos: '50% 80%', t: { en: 'Heavy Tipper Trucks', ar: 'شاحنات القلاب الثقيلة' }, d: { en: 'Steady asphalt and material supply to the paver.', ar: 'إمداد مستمر بالأسفلت والمواد للفرادة.' } },
+    { img: photo(14), pos: '50% 55%', t: { en: 'Vögele Super 1800-2 Paver', ar: 'فرادة أسفلت Vögele Super 1800-2' }, d: { en: 'Tracked asphalt paver for accurate layer thickness and an even, seamless surface.', ar: 'فرادة أسفلت مجنزرة لسمك طبقة دقيق وسطح متجانس بلا وصلات.' } },
+    { img: photo(16), pos: '30% 50%', t: { en: 'Dynapac Pneumatic Tyre Roller', ar: 'رصّة هوائية Dynapac' }, d: { en: 'Knits and seals the asphalt surface for a tight, durable finish.', ar: 'تغلق سطح الأسفلت وتحكمه للحصول على تشطيب متين.' } },
+    { img: photo(15), pos: '35% 60%', t: { en: 'Dynapac Tandem Vibratory Roller', ar: 'رصّة ثنائية الاسطوانة Dynapac' }, d: { en: 'Steel-drum compaction to achieve specified density.', ar: 'دمك بالأسطوانة المعدنية لتحقيق الكثافة المطلوبة.' } },
+    { img: photo(6), pos: '40% 60%', t: { en: 'Bomag Tandem Roller', ar: 'رصّة ثنائية Bomag' }, d: { en: 'Compact roller for narrow strips, edges and tight areas.', ar: 'رصّة مدمجة للمساحات الضيقة والحواف.' } },
+    { img: photo(7), pos: '50% 50%', t: { en: 'Bitumen Distributor Truck', ar: 'شاحنة رش البيتومين' }, d: { en: 'Even application of prime and tack coats before paving.', ar: 'رش متجانس لطبقتي الرش والالتصاق قبل الفرش.' } },
+    { img: photo(13), pos: '30% 55%', t: { en: 'Skid-Steer Loader & Lowbed Transport', ar: 'لودر بوب كات ونقل بالشاحنة المسطحة' }, d: { en: 'Bobcat S130 for edges and clean-up, mobilised to site on a lowbed trailer.', ar: 'بوب كات S130 للحواف والتنظيف مع نقل المعدات بالشاحنة المسطحة.' } },
+    { img: photo(8), pos: '50% 80%', t: { en: 'Heavy Tipper Trucks', ar: 'شاحنات القلاب الثقيلة' }, d: { en: 'Steady asphalt and material supply to the paver.', ar: 'إمداد مستمر بالأسفلت والمواد للفرادة.' } },
   ],
 };
 
@@ -279,3 +291,89 @@ export const projectsPreview = {
   title: { en: 'Recent Projects', ar: 'أحدث المشاريع' },
   all: { en: 'See the full gallery', ar: 'شاهد المعرض الكامل' },
 };
+
+export const hero = {
+  video: '/video/site-work.mp4',
+  poster: '/video/site-work.jpg',
+  chips: [
+    { en: 'Licensed contractor', ar: 'مقاول مرخّص' },
+    { en: 'Makkah, Saudi Arabia', ar: 'مكة المكرمة، السعودية' },
+    { en: 'Vision 2030 aligned', ar: 'متوافقة مع رؤية 2030' },
+  ],
+};
+
+export const site = {
+  logo: '/images/logo.webp',
+  vision2030: '/images/vision2030.svg',
+};
+
+export const layers = {
+  kicker: { en: 'Road anatomy', ar: 'تركيب الطريق' },
+  title: { en: 'What lies beneath a great road', ar: 'ما يكمن تحت الطريق المتميّز' },
+  text: {
+    en: 'A durable road is built layer by layer. Hover over the stack to explore each layer and what it does.',
+    ar: 'يُبنى الطريق المتين طبقة فوق طبقة. مرّر المؤشر على الطبقات لاستكشاف دور كل منها.',
+  },
+  items: [
+    { color: '#1c1313', t: { en: 'Wearing Course', ar: 'الطبقة السطحية' }, d: { en: 'The smooth top asphalt layer that carries traffic and sheds water.', ar: 'طبقة الأسفلت العليا الناعمة التي تتحمل الحركة وتصرّف المياه.' } },
+    { color: '#3a2a2a', t: { en: 'Binder Course', ar: 'الطبقة الرابطة' }, d: { en: 'Spreads load and bonds the surface to the structure below.', ar: 'توزّع الأحمال وتربط السطح بالطبقات الإنشائية تحتها.' } },
+    { color: '#6b5238', t: { en: 'Base Course', ar: 'الطبقة الأساسية' }, d: { en: 'The main structural layer of crushed aggregate or asphalt.', ar: 'الطبقة الإنشائية الرئيسية من الركام المكسر أو الأسفلت.' } },
+    { color: '#a7834c', t: { en: 'Sub-base', ar: 'طبقة ما تحت الأساس' }, d: { en: 'Compacted granular layer that gives stability and drainage.', ar: 'طبقة حبيبية مدموكة تمنح الثبات والتصريف.' } },
+    { color: '#c9a778', t: { en: 'Subgrade', ar: 'التربة الطبيعية' }, d: { en: 'The prepared natural ground the whole road rests on.', ar: 'التربة الطبيعية المجهّزة التي يرتكز عليها الطريق كله.' } },
+  ],
+};
+
+export const safety = {
+  title: { en: 'Safety, Quality & Environment', ar: 'السلامة والجودة والبيئة' },
+  items: [
+    { icon: 'shield', t: { en: 'Safety on every site', ar: 'السلامة في كل موقع' }, d: { en: 'Safety briefings, PPE for every worker, traffic management and clearly marked work zones.', ar: 'إحاطات سلامة ومعدات وقاية لكل عامل وتنظيم للحركة ومناطق عمل محددة بوضوح.' } },
+    { icon: 'check', t: { en: 'Quality you can measure', ar: 'جودة قابلة للقياس' }, d: { en: 'Material checks, temperature control and compaction testing at each stage.', ar: 'فحص المواد ومراقبة الحرارة واختبارات الدمك في كل مرحلة.' } },
+    { icon: 'globe', t: { en: 'Respect for the environment', ar: 'احترام البيئة' }, d: { en: 'Careful handling of materials, waste and dust to protect neighbours and surroundings.', ar: 'تعامل دقيق مع المواد والمخلفات والغبار لحماية المحيط والجيران.' } },
+  ],
+};
+
+export const faq = {
+  title: { en: 'Frequently Asked Questions', ar: 'الأسئلة الشائعة' },
+  items: [
+    { q: { en: 'What services does Dynamic Core provide?', ar: 'ما الخدمات التي تقدمها دايناميك كور؟' }, a: { en: 'We construct roads, streets and sidewalks, supply road materials, and carry out asphalt paving, earthworks and supporting infrastructure.', ar: 'ننفذ إنشاء الطرق والشوارع والأرصفة وتوريد مواد الطرق وأعمال السفلتة والحفر والبنية التحتية الداعمة.' } },
+    { q: { en: 'Do you work with both government and private clients?', ar: 'هل تعملون مع القطاعين الحكومي والخاص؟' }, a: { en: 'Yes. We serve public and private sector clients, from commercial sites and fuel stations to industrial yards and open-area roads.', ar: 'نعم، نخدم عملاء القطاعين العام والخاص من المواقع التجارية ومحطات الوقود إلى الساحات الصناعية والطرق في المواقع المفتوحة.' } },
+    { q: { en: 'How do I request a quotation?', ar: 'كيف أطلب عرض سعر؟' }, a: { en: 'Use the contact form or call us with your location, area and scope of work. We will arrange a site visit and send a clear quotation.', ar: 'استخدم نموذج التواصل أو اتصل بنا مع تحديد الموقع والمساحة ونطاق العمل، وسنرتب زيارة للموقع ونرسل لك عرض سعر واضحاً.' } },
+    { q: { en: 'How long does a paving project take?', ar: 'كم تستغرق أعمال السفلتة؟' }, a: { en: 'It depends on the area, the condition of the base and the weather. After the site survey we give you a clear programme with milestones.', ar: 'يعتمد ذلك على المساحة وحالة الطبقة التأسيسية والطقس. وبعد مسح الموقع نقدم لك جدولاً زمنياً واضحاً بالمراحل.' } },
+    { q: { en: 'Can you supply the materials as well?', ar: 'هل يمكنكم توريد المواد أيضاً؟' }, a: { en: 'Yes. Road supplies are part of our licensed activity, so we can supply and install materials as part of the contract.', ar: 'نعم، فتوريد مستلزمات الطرق ضمن نشاطنا المرخّص، ويمكننا التوريد والتركيب ضمن العقد.' } },
+    { q: { en: 'Which areas do you serve?', ar: 'ما المناطق التي تخدمونها؟' }, a: { en: 'We are based in Makkah Al-Mukarramah. Contact us to discuss projects in other locations.', ar: 'مقرنا في مكة المكرمة، وتواصل معنا لمناقشة المشاريع في المواقع الأخرى.' } },
+  ],
+};
+
+// One mutable registry of everything editable. Named exports above are references into it,
+// so applyContent() can update them in place and every page re-renders with the new values.
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact };
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+
+// Merge `src` into `target` in place. Arrays keep per-item defaults for fields the saved copy lacks.
+export function deepApply(target, src) {
+  for (const k of Object.keys(src || {})) {
+    const s = src[k];
+    const t = target[k];
+    if (Array.isArray(s) && Array.isArray(t)) {
+      const merged = s.map((item, i) => {
+        if (isObj(item)) { const base = isObj(t[i]) ? clone(t[i]) : isObj(t[0]) ? blank(t[0]) : {}; deepApply(base, item); return base; }
+        return item;
+      });
+      t.splice(0, t.length, ...merged);
+    } else if (isObj(s) && isObj(t)) deepApply(t, s);
+    else if (s !== undefined && s !== null) target[k] = s;
+  }
+}
+
+// Empty copy of an object's shape (used for "Add item" in the admin).
+export function blank(v) {
+  if (Array.isArray(v)) return [];
+  if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)]));
+  return typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : '';
+}
+
+const DEFAULTS = clone(C);
+export const getDefaults = () => clone(DEFAULTS);
+export const applyContent = (remote) => deepApply(C, remote || {});

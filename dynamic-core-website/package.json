@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:deploy": "vite build --outDir backend/public --emptyOutDir false && node scripts/post-build.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

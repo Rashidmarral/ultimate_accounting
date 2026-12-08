@@ -2,6 +2,7 @@
 // To use the OFFICIAL artwork, drop the file at public/images/vision2030.svg (or .png)
 // and it will be used automatically instead of this drawing.
 import { useState } from 'react';
+import { site } from '../content.js';
 
 export default function Vision2030({ height = 56, light = false }) {
   const [useFile, setUseFile] = useState(true);
@@ -10,7 +11,7 @@ export default function Vision2030({ height = 56, light = false }) {
   if (useFile) {
     return (
       <img
-        src="/images/vision2030.svg"
+        src={site.vision2030}
         alt="Saudi Vision 2030 | رؤية السعودية 2030"
         height={height}
         style={{ height, width: 'auto' }}

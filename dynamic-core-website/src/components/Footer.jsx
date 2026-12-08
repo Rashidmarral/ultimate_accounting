@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { ui } from '../content.js';
 import { company } from '../config.js';
+import { site } from '../content.js';
 import Vision2030 from './Vision2030.jsx';
 import Icon from './Icon.jsx';
 
@@ -12,7 +13,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <div className="foot-logo"><img src="/images/logo.webp" alt={t(company.name)} /></div>
+          <div className="foot-logo"><img src={site.logo} alt={t(company.name)} /></div>
           <p className="foot-blurb">{t(ui.footer.blurb)}</p>
           <div className="foot-v2030"><Vision2030 height={56} light /></div>
         </div>

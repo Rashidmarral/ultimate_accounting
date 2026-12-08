@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useLang } from '../lang.jsx';
+import { useSite } from '../content-context.jsx';
+import { api } from '../api.js';
 import { contact } from '../content.js';
 import { company } from '../config.js';
 import PageHero from '../components/PageHero.jsx';
@@ -8,16 +10,29 @@ import Icon from '../components/Icon.jsx';
 
 export default function Contact() {
   const { t } = useLang();
-  const [f, setF] = useState({ name: '', email: '', phone: '', message: '' });
+  const { apiOnline } = useSite();
+  const [f, setF] = useState({ name: '', email: '', phone: '', message: '', website: '' });
+  const [status, setStatus] = useState({ s: 'idle', msg: '' });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const canMail = !!company.email;
   const canWa = !!company.whatsapp;
-  const showForm = canMail || canWa;
+  const showForm = apiOnline || canMail || canWa;
 
   const body = `${f.message}\n\n— ${f.name}\n${f.phone}\n${f.email}`;
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (apiOnline) {
+      setStatus({ s: 'sending', msg: '' });
+      try {
+        await api('/contact', { method: 'POST', json: f });
+        setStatus({ s: 'ok', msg: '' });
+        setF({ name: '', email: '', phone: '', message: '', website: '' });
+      } catch (err) {
+        setStatus({ s: 'err', msg: err.message });
+      }
+      return;
+    }
     if (canMail) window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Website enquiry – ' + f.name)}&body=${encodeURIComponent(body)}`;
     else window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(body)}`, '_blank');
   };
@@ -40,26 +55,29 @@ export default function Contact() {
           {showForm && (
             <Reveal delay={100} className="contact-form">
               <h3>{t(contact.formTitle)}</h3>
-              <form onSubmit={submit}>
-                <input required placeholder={t(contact.name)} value={f.name} onChange={set('name')} />
-                <div className="two">
-                  <input type="email" placeholder={t(contact.email)} value={f.email} onChange={set('email')} />
-                  <input type="tel" placeholder={t(contact.phone)} value={f.phone} onChange={set('phone')} />
-                </div>
-                <textarea required rows="5" placeholder={t(contact.message)} value={f.message} onChange={set('message')} />
-                <button className="btn btn-red" type="submit">{t({ en: 'Send Message', ar: 'إرسال الرسالة' })} <Icon name="arrow" size={18} className="flip" /></button>
-              </form>
+              {status.s === 'ok' ? (
+                <div className="form-ok"><Icon name="check" size={34} /><p>{t({ en: 'Thank you! Your message was sent. We will contact you shortly.', ar: 'شكراً لك! تم إرسال رسالتك وسنتواصل معك قريباً.' })}</p>
+                  <button className="btn btn-navy" onClick={() => setStatus({ s: 'idle', msg: '' })}>{t({ en: 'Send another', ar: 'إرسال رسالة أخرى' })}</button></div>
+              ) : (
+                <form onSubmit={submit}>
+                  <input required placeholder={t(contact.name)} value={f.name} onChange={set('name')} maxLength={150} />
+                  <div className="two">
+                    <input type="email" placeholder={t(contact.email)} value={f.email} onChange={set('email')} />
+                    <input type="tel" placeholder={t(contact.phone)} value={f.phone} onChange={set('phone')} />
+                  </div>
+                  <textarea required rows="5" placeholder={t(contact.message)} value={f.message} onChange={set('message')} maxLength={5000} />
+                  <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
+                  {status.s === 'err' && <p className="form-err">{status.msg}</p>}
+                  <button className="btn btn-red" type="submit" disabled={status.s === 'sending'}>{t({ en: status.s === 'sending' ? 'Sending…' : 'Send Message', ar: status.s === 'sending' ? 'جارٍ الإرسال…' : 'إرسال الرسالة' })} <Icon name="arrow" size={18} className="flip" /></button>
+                </form>
+              )}
             </Reveal>
           )}
         </div>
 
         <div className="container">
           <Reveal className="map">
-            <iframe
-              title="Map"
-              loading="lazy"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=14&output=embed`}
-            />
+            <iframe title="Map" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=14&output=embed`} />
           </Reveal>
         </div>
       </section>
