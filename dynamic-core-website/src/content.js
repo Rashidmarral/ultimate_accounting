@@ -5,6 +5,7 @@ export const ui = {
     about: { en: 'About Us', ar: 'عن الشركة' },
     services: { en: 'Services', ar: 'خدماتنا' },
     projects: { en: 'Projects', ar: 'أعمالنا' },
+    equipment: { en: 'Equipment', ar: 'المعدات' },
     credentials: { en: 'Credentials', ar: 'الشهادات' },
     contact: { en: 'Contact', ar: 'تواصل معنا' },
   },
@@ -163,6 +164,7 @@ export const projects = {
     roads: { en: 'Roads', ar: 'الطرق' },
     sidewalks: { en: 'Sidewalks', ar: 'الأرصفة' },
     equipment: { en: 'Equipment', ar: 'المعدات' },
+    industrial: { en: 'Industrial', ar: 'صناعي' },
     team: { en: 'Team', ar: 'الفريق' },
     other: { en: 'Other', ar: 'أخرى' },
   },
@@ -221,4 +223,59 @@ export const contact = {
   call: { en: 'Call', ar: 'اتصل' },
   mail: { en: 'Email', ar: 'البريد' },
   wa: { en: 'WhatsApp', ar: 'واتساب' },
+};
+
+export const process = {
+  kicker: { en: 'How we work', ar: 'كيف نعمل' },
+  title: { en: 'From Planning to Execution', ar: 'من التخطيط إلى التنفيذ' },
+  steps: [
+    { t: { en: 'Survey & Planning', ar: 'المسح والتخطيط' }, d: { en: 'Site survey, levels, quantities and a clear programme agreed with you.', ar: 'مسح الموقع والمناسيب والكميات وجدول زمني واضح متفق عليه معكم.' } },
+    { t: { en: 'Earthworks & Sub-base', ar: 'الحفر والطبقة التأسيسية' }, d: { en: 'Excavation, grading and compaction to the required formation level.', ar: 'الحفر والتسوية والدمك حتى المنسوب المطلوب.' } },
+    { t: { en: 'Prime & Tack Coat', ar: 'طبقة الرش والالتصاق' }, d: { en: 'Bitumen distributor applies the bonding coat for a durable pavement.', ar: 'شاحنة رش البيتومين تنفذ طبقة الالتصاق لرصف متين.' } },
+    { t: { en: 'Paving & Compaction', ar: 'الفرش والدمك' }, d: { en: 'Paver and roller train lay and compact the asphalt to specification.', ar: 'فرادة ورصّات تفرش وتدمك الأسفلت وفق المواصفات.' } },
+    { t: { en: 'Inspection & Handover', ar: 'الفحص والتسليم' }, d: { en: 'Final checks, clean-up and handover on schedule.', ar: 'فحص نهائي وتنظيف وتسليم في الموعد المحدد.' } },
+  ],
+};
+
+export const sectors = {
+  title: { en: 'Where we work', ar: 'مجالات عملنا' },
+  items: [
+    { t: { en: 'Fuel Stations & Commercial Sites', ar: 'محطات الوقود والمواقع التجارية' }, d: { en: 'Forecourts, access roads and service areas.', ar: 'ساحات المحطات وطرق الوصول ومناطق الخدمة.' } },
+    { t: { en: 'Industrial & Logistics Yards', ar: 'الساحات الصناعية واللوجستية' }, d: { en: 'Heavy-duty surfaces for factories and warehouses.', ar: 'أسطح عالية التحمل للمصانع والمستودعات.' } },
+    { t: { en: 'Roads & Open-Area Tracks', ar: 'الطرق والمسارات في المواقع المفتوحة' }, d: { en: 'Long carriageways and tracks in open terrain.', ar: 'مسارات وطرق طويلة في المناطق المفتوحة.' } },
+    { t: { en: 'Parking & Service Areas', ar: 'المواقف ومناطق الخدمة' }, d: { en: 'Car parks, circulation roads and kerbed surfaces.', ar: 'مواقف السيارات وطرق الحركة والأسطح ذات البردورات.' } },
+  ],
+};
+
+export const equipment = {
+  title: { en: 'Equipment', ar: 'المعدات' },
+  sub: { en: 'The machines that build our roads', ar: 'الآليات التي تبني طرقنا' },
+  intro: {
+    en: 'A modern paving train and support fleet lets us handle earthworks, priming, paving and compaction under one roof – with fewer hand-offs and tighter control of quality and schedule.',
+    ar: 'تتيح لنا منظومة سفلتة حديثة وأسطول دعم تنفيذ الحفر والرش والفرش والدمك تحت إدارة واحدة، بتسليمات أقل وتحكم أدق في الجودة والجدول الزمني.',
+  },
+  items: [
+    { n: 14, pos: '50% 55%', t: { en: 'Vögele Super 1800-2 Paver', ar: 'فرادة أسفلت Vögele Super 1800-2' }, d: { en: 'Tracked asphalt paver for accurate layer thickness and an even, seamless surface.', ar: 'فرادة أسفلت مجنزرة لسمك طبقة دقيق وسطح متجانس بلا وصلات.' } },
+    { n: 16, pos: '30% 50%', t: { en: 'Dynapac Pneumatic Tyre Roller', ar: 'رصّة هوائية Dynapac' }, d: { en: 'Knits and seals the asphalt surface for a tight, durable finish.', ar: 'تغلق سطح الأسفلت وتحكمه للحصول على تشطيب متين.' } },
+    { n: 15, pos: '35% 60%', t: { en: 'Dynapac Tandem Vibratory Roller', ar: 'رصّة ثنائية الاسطوانة Dynapac' }, d: { en: 'Steel-drum compaction to achieve specified density.', ar: 'دمك بالأسطوانة المعدنية لتحقيق الكثافة المطلوبة.' } },
+    { n: 6, pos: '40% 60%', t: { en: 'Bomag Tandem Roller', ar: 'رصّة ثنائية Bomag' }, d: { en: 'Compact roller for narrow strips, edges and tight areas.', ar: 'رصّة مدمجة للمساحات الضيقة والحواف.' } },
+    { n: 7, pos: '50% 50%', t: { en: 'Bitumen Distributor Truck', ar: 'شاحنة رش البيتومين' }, d: { en: 'Even application of prime and tack coats before paving.', ar: 'رش متجانس لطبقتي الرش والالتصاق قبل الفرش.' } },
+    { n: 13, pos: '30% 55%', t: { en: 'Skid-Steer Loader & Lowbed Transport', ar: 'لودر بوب كات ونقل بالشاحنة المسطحة' }, d: { en: 'Bobcat S130 for edges and clean-up, mobilised to site on a lowbed trailer.', ar: 'بوب كات S130 للحواف والتنظيف مع نقل المعدات بالشاحنة المسطحة.' } },
+    { n: 8, pos: '50% 80%', t: { en: 'Heavy Tipper Trucks', ar: 'شاحنات القلاب الثقيلة' }, d: { en: 'Steady asphalt and material supply to the paver.', ar: 'إمداد مستمر بالأسفلت والمواد للفرادة.' } },
+  ],
+};
+
+export const video = {
+  kicker: { en: 'On site', ar: 'في الموقع' },
+  title: { en: 'See our crews at work', ar: 'شاهد فرقنا أثناء العمل' },
+  text: {
+    en: 'A short walk-through of an asphalt paving job at a service station in Makkah – from prepared base to compacted surface.',
+    ar: 'جولة قصيرة في أعمال سفلتة محطة خدمة في مكة المكرمة، من الطبقة المجهّزة حتى السطح المدموك.',
+  },
+};
+
+export const projectsPreview = {
+  kicker: { en: 'Featured work', ar: 'من أعمالنا' },
+  title: { en: 'Recent Projects', ar: 'أحدث المشاريع' },
+  all: { en: 'See the full gallery', ar: 'شاهد المعرض الكامل' },
 };

@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 export default function Vision2030({ height = 56, light = false }) {
   const [useFile, setUseFile] = useState(true);
-  const ink = light ? '#ffffff' : '#0f2a3f';
+  const ink = light ? '#ffffff' : '#231818';
 
   if (useFile) {
     return (

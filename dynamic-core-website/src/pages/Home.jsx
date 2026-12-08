@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
-import { home, services, why, ui } from '../content.js';
+import { home, services, why, ui, process, sectors, projectsPreview } from '../content.js';
+import { photo } from '../gallery.js';
+import Tilt from '../components/Tilt.jsx';
+import VideoBlock from '../components/VideoBlock.jsx';
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
@@ -28,7 +31,7 @@ export default function Home() {
         <div className="container split">
           <Reveal className="split-media">
             <div className="ring-frame">
-              <div className="ring-img art-roads" />
+              <div className="ring-img" style={{ backgroundImage: `url(${photo(17)})` }} />
             </div>
             <div className="float-badge glass"><Vision2030 height={46} light /></div>
           </Reveal>
@@ -46,14 +49,67 @@ export default function Home() {
           <Reveal><SectionTitle data={home.servicesTitle} /></Reveal>
           <div className="svc-grid">
             {services.items.map((s, i) => (
-              <Reveal key={i} delay={i * 70} className="svc-card glass">
+              <Reveal key={i} delay={i * 70}><Tilt className="svc-card glass">
                 <div className="svc-ic"><Icon name={s.icon} size={30} /></div>
+                <h3>{t(s.t)}</h3>
+                <p>{t(s.d)}</p>
+              </Tilt></Reveal>
+            ))}
+          </div>
+          <div className="center-btn"><Link to="/services" className="btn btn-ghost">{t(ui.cta.services)} <Icon name="arrow" size={18} className="flip" /></Link></div>
+        </div>
+      </section>
+
+      <section className="section process">
+        <div className="container">
+          <Reveal className="center-head">
+            <span className="kicker">{t(process.kicker)}</span>
+            <h2 className="plain-h left">{t(process.title)}</h2>
+          </Reveal>
+          <ol className="steps">
+            {process.steps.map((s, i) => (
+              <Reveal as="li" key={i} delay={i * 90} className="step">
+                <span className="step-n">{i + 1}</span>
                 <h3>{t(s.t)}</h3>
                 <p>{t(s.d)}</p>
               </Reveal>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section featured">
+        <div className="container">
+          <Reveal className="feat-head">
+            <div>
+              <span className="kicker">{t(projectsPreview.kicker)}</span>
+              <h2 className="plain-h left">{t(projectsPreview.title)}</h2>
+            </div>
+            <Link to="/projects" className="btn btn-navy">{t(projectsPreview.all)} <Icon name="arrow" size={18} className="flip" /></Link>
+          </Reveal>
+          <div className="feat-grid">
+            {[17, 12, 2, 16].map((n, i) => (
+              <Reveal key={n} delay={i * 80} className={`feat-item f${i}`}>
+                <Tilt max={5}><Link to="/projects"><img src={photo(n)} alt="" loading="lazy" /></Link></Tilt>
+              </Reveal>
+            ))}
           </div>
-          <div className="center-btn"><Link to="/services" className="btn btn-ghost">{t(ui.cta.services)} <Icon name="arrow" size={18} className="flip" /></Link></div>
+        </div>
+      </section>
+
+      <VideoBlock />
+
+      <section className="section sectors">
+        <div className="container">
+          <Reveal><h2 className="plain-h">{t(sectors.title)}</h2></Reveal>
+          <div className="sector-grid">
+            {sectors.items.map((s, i) => (
+              <Reveal key={i} delay={i * 80} className="sector">
+                <b>{t(s.t)}</b>
+                <span>{t(s.d)}</span>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -62,12 +118,12 @@ export default function Home() {
           <Reveal><SectionTitle data={home.whyTitle} light={false} /></Reveal>
           <div className="why-grid">
             {why.map((w, i) => (
-              <Reveal key={i} delay={i * 80} className="why-item">
+              <Reveal key={i} delay={i * 80}><Tilt className="why-item">
                 <span className="why-num">0{i + 1}</span>
                 <div className="why-ic"><Icon name={w.icon} size={28} /></div>
                 <h3>{t(w.t)}</h3>
                 <p>{t(w.d)}</p>
-              </Reveal>
+              </Tilt></Reveal>
             ))}
           </div>
         </div>

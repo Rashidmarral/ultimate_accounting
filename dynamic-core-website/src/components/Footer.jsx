@@ -7,7 +7,7 @@ import Icon from './Icon.jsx';
 
 export default function Footer() {
   const { t } = useLang();
-  const nav = [['/', 'home'], ['/about', 'about'], ['/services', 'services'], ['/projects', 'projects'], ['/credentials', 'credentials'], ['/contact', 'contact']];
+  const nav = [['/', 'home'], ['/about', 'about'], ['/services', 'services'], ['/projects', 'projects'], ['/equipment', 'equipment'], ['/credentials', 'credentials'], ['/contact', 'contact']];
   return (
     <footer className="site-footer">
       <div className="container footer-grid">

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../lang.jsx';
 import { projects } from '../content.js';
 import { gallery } from '../gallery.js';
+import VideoBlock from '../components/VideoBlock.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Icon from '../components/Icon.jsx';
@@ -49,8 +50,8 @@ export default function Projects() {
                 {shown.map((g, i) => (
                   <Reveal key={g.id} delay={(i % 6) * 60} className="m-item">
                     <button onClick={() => setOpen(i)} aria-label={g.name}>
-                      <img src={g.src} alt={g.name} loading="lazy" />
-                      <span className="m-zoom"><Icon name="arrow" size={22} /></span>
+                      <img src={g.src} alt={g.caption ? t(g.caption) : g.name} loading="lazy" />
+                      <span className="m-zoom"><Icon name="arrow" size={22} />{g.caption && <em>{t(g.caption)}</em>}</span>
                     </button>
                   </Reveal>
                 ))}
@@ -60,11 +61,16 @@ export default function Projects() {
         </div>
       </section>
 
+      <VideoBlock />
+
       {open !== null && shown[open] && (
         <div className="lightbox" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
           <button className="lb-close" aria-label="Close"><Icon name="close" /></button>
           <button className="lb-nav prev" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + shown.length) % shown.length); }} aria-label="Previous"><Icon name="arrow" className="flip-rev" /></button>
-          <img src={shown[open].src} alt={shown[open].name} onClick={(e) => e.stopPropagation()} />
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={shown[open].src} alt={shown[open].name} />
+            {shown[open].caption && <figcaption dir="auto">{t(shown[open].caption)}</figcaption>}
+          </figure>
           <button className="lb-nav next" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % shown.length); }} aria-label="Next"><Icon name="arrow" className="flip" /></button>
         </div>
       )}

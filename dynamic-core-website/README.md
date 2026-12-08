@@ -13,7 +13,14 @@ Bilingual (EN / AR, RTL) multi-page site: Home, About, Services, Projects, Crede
 
 ## Add gallery photos
 Drop images into `src/assets/gallery/`. They appear on the Projects page automatically.
-Prefix names to enable filters: `roads-01.jpg`, `sidewalks-02.jpg`, `equipment-03.jpg`, `team-04.jpg`.
+Name them `category-NN-name.jpg` (categories: roads, sidewalks, industrial, equipment, team) to enable filters, e.g. `roads-20-new-street.jpg`.
+Optional bilingual captions: add the file name (without extension) to `src/captions.js`.
+
+## Video
+Replace `public/video/site-work.mp4` and `site-work.jpg` (poster) to change the on-site video.
+
+## 3D
+The hero 3D logo scene is `src/components/Hero3D.jsx` (three.js, lazy-loaded, falls back to the flat logo without WebGL).
 
 ## Official Vision 2030 logo
 Place the official file at `public/images/vision2030.svg` – it replaces the built-in drawing automatically.
