@@ -18,6 +18,9 @@ cd .. && npm install && npm run build:deploy
 Point the web server document root at `backend/public`. Make `backend/storage`, `backend/bootstrap/cache`,
 `backend/public/uploads` and `backend/database` writable. Raise `upload_max_filesize` / `post_max_size` (e.g. 64M) for videos.
 
+## Updating an existing install
+Run `php artisan migrate --force` after pulling (adds quote-request fields) and `npm run build:deploy`.
+
 ## Admin panel
 Open `https://your-domain/admin` and sign in. You can edit every text (English + Arabic), image, video, the logo and
 Vision 2030 logo, company/contact details (phone, email, WhatsApp, social), services, equipment, FAQ, etc.;

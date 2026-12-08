@@ -122,3 +122,8 @@
   .adm-stats, .adm-tiles { grid-template-columns: 1fr; } .bi-row { grid-template-columns: 1fr; }
   .msg-head { grid-template-columns: 1fr; gap: 2px; } .media { grid-template-columns: 1fr; }
 }
+
+.q-badge { background: var(--a-red); color: #fff; font-style: normal; font-size: 0.62rem; padding: 1px 6px; border-radius: 5px; margin-inline-end: 6px; letter-spacing: 0.06em; }
+.q-table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9rem; }
+.q-table th { text-align: start; width: 190px; background: #f7f2ea; padding: 7px 12px; border: 1px solid var(--a-line); vertical-align: top; }
+.q-table td { padding: 7px 12px; border: 1px solid var(--a-line); }

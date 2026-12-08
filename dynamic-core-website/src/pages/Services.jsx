@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { services, ui, home } from '../content.js';
+import RoadScenes from '../components/RoadScenes.jsx';
 import Layers3D from '../components/Layers3D.jsx';
 import Faq from '../components/Faq.jsx';
 import PageHero from '../components/PageHero.jsx';
@@ -28,12 +29,13 @@ export default function Services() {
           ))}
         </div>
       </section>
+      <RoadScenes />
       <Layers3D />
       <Faq />
       <section className="cta-band">
         <div className="container cta-in">
           <div><h2>{t(home.ctaTitle)}</h2><p>{t(home.ctaText)}</p></div>
-          <Link to="/contact" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link>
+          <Link to="/quote" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link>
         </div>
       </section>
     </>

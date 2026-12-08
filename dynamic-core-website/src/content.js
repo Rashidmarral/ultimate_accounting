@@ -10,6 +10,7 @@ export const ui = {
     projects: { en: 'Projects', ar: 'أعمالنا' },
     equipment: { en: 'Equipment', ar: 'المعدات' },
     credentials: { en: 'Credentials', ar: 'الشهادات' },
+    quote: { en: 'Get a Quote', ar: 'عرض سعر' },
     contact: { en: 'Contact', ar: 'تواصل معنا' },
   },
   cta: {
@@ -346,7 +347,128 @@ export const faq = {
 
 // One mutable registry of everything editable. Named exports above are references into it,
 // so applyContent() can update them in place and every page re-renders with the new values.
-export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact };
+export const quote = {
+  title: { en: 'Request a Quote', ar: 'اطلب عرض سعر' },
+  sub: { en: 'Tell us about your project – we reply within one working day with a clear, itemised offer in SAR (VAT 15% shown separately).', ar: 'أخبرنا عن مشروعك – نردّ خلال يوم عمل واحد بعرض سعر واضح ومفصّل بالريال السعودي (مع إظهار ضريبة القيمة المضافة 15% بشكل منفصل).' },
+  steps: [{ en: 'Project', ar: 'المشروع' }, { en: 'Scope & budget', ar: 'النطاق والميزانية' }, { en: 'Your details', ar: 'بياناتك' }],
+  s1: { en: 'What do you need built?', ar: 'ما الذي تريد تنفيذه؟' },
+  s2: { en: 'Size, budget & timing', ar: 'الحجم والميزانية والموعد' },
+  s3: { en: 'How can we reach you?', ar: 'كيف نتواصل معك؟' },
+  labels: {
+    service: { en: 'Service required (select all that apply)', ar: 'الخدمة المطلوبة (اختر ما يناسب)' },
+    ptype: { en: 'Project type', ar: 'نوع المشروع' },
+    city: { en: 'Project city / region', ar: 'مدينة / منطقة المشروع' },
+    location: { en: 'Site location / district / coordinates (optional)', ar: 'موقع المشروع / الحي / الإحداثيات (اختياري)' },
+    qty: { en: 'Approximate size', ar: 'الحجم التقريبي' },
+    unit: { en: 'Unit', ar: 'الوحدة' },
+    budget: { en: 'Estimated budget', ar: 'الميزانية التقديرية' },
+    start: { en: 'Expected start', ar: 'موعد البدء المتوقع' },
+    docs: { en: 'Project readiness', ar: 'جاهزية المشروع' },
+    scope: { en: 'Scope of work', ar: 'نطاق العمل' },
+    name: { en: 'Full name', ar: 'الاسم الكامل' },
+    company: { en: 'Company / entity name (optional)', ar: 'اسم الشركة / الجهة (اختياري)' },
+    phone: { en: 'Mobile number (e.g. 05X XXX XXXX)', ar: 'رقم الجوال (مثال: 05X XXX XXXX)' },
+    email: { en: 'Email (optional)', ar: 'البريد الإلكتروني (اختياري)' },
+    contactm: { en: 'Preferred contact method', ar: 'طريقة التواصل المفضلة' },
+    notes: { en: 'Anything else we should know? (access, working hours, permits, special specifications…)', ar: 'هل هناك ملاحظات أخرى؟ (الوصول، ساعات العمل، التصاريح، مواصفات خاصة…)' },
+  },
+  options: {
+    services: [
+      { en: 'Road construction & new roads', ar: 'إنشاء الطرق والشوارع الجديدة' },
+      { en: 'Asphalt paving & resurfacing', ar: 'سفلتة الطرق وإعادة التأهيل' },
+      { en: 'Sidewalks, curbs & interlock paving', ar: 'الأرصفة والبردورات والإنترلوك' },
+      { en: 'Earthworks, excavation & backfilling', ar: 'أعمال الحفر والردم والتسوية' },
+      { en: 'Infrastructure & utilities (storm, ducts, lighting)', ar: 'البنية التحتية والخدمات (تصريف، مواسير، إنارة)' },
+      { en: 'Parking lots & industrial yards', ar: 'المواقف والساحات الصناعية' },
+      { en: 'Road maintenance & pothole repair', ar: 'صيانة الطرق وإصلاح الحفر' },
+      { en: 'Line marking, signs & safety barriers', ar: 'الدهانات المرورية واللوحات والحواجز' },
+      { en: 'Supply of road materials (asphalt, aggregates, base)', ar: 'توريد مواد الطرق (أسفلت، ركام، طبقات أساس)' },
+    ],
+    ptype: [
+      { en: 'Government / municipal (Balady, Etimad tender)', ar: 'حكومي / بلدي (بلدي، منافسة اعتماد)' },
+      { en: 'Giga-project / Vision 2030 subcontract', ar: 'مشروع كبرى / مقاولة من الباطن لرؤية 2030' },
+      { en: 'Real-estate developer / compound', ar: 'مطوّر عقاري / مجمع سكني' },
+      { en: 'Industrial, logistics or oil & gas site', ar: 'موقع صناعي أو لوجستي أو نفط وغاز' },
+      { en: 'Commercial (mall, hotel, office)', ar: 'تجاري (مول، فندق، مكاتب)' },
+      { en: 'Private villa / farm / rest house', ar: 'فيلا / مزرعة / استراحة خاصة' },
+    ],
+    cities: [
+      { en: 'Riyadh', ar: 'الرياض' },
+      { en: 'Jeddah', ar: 'جدة' },
+      { en: 'Makkah', ar: 'مكة المكرمة' },
+      { en: 'Madinah', ar: 'المدينة المنورة' },
+      { en: 'Dammam / Khobar / Dhahran', ar: 'الدمام / الخبر / الظهران' },
+      { en: 'Jubail / Yanbu (industrial cities)', ar: 'الجبيل / ينبع (المدن الصناعية)' },
+      { en: 'Qassim', ar: 'القصيم' },
+      { en: 'Tabuk / NEOM', ar: 'تبوك / نيوم' },
+      { en: 'Abha / Asir', ar: 'أبها / عسير' },
+      { en: 'Hail', ar: 'حائل' },
+      { en: 'Jazan / Najran', ar: 'جازان / نجران' },
+      { en: 'Other city', ar: 'مدينة أخرى' },
+    ],
+    unit: [
+      { en: 'm² (area)', ar: 'م² (مساحة)' },
+      { en: 'km (road length)', ar: 'كم (طول الطريق)' },
+      { en: 'm (linear metres)', ar: 'م (متر طولي)' },
+      { en: 'Not known yet', ar: 'غير معروف بعد' },
+    ],
+    budget: [
+      { en: 'Under SAR 100,000', ar: 'أقل من 100,000 ريال' },
+      { en: 'SAR 100,000 – 500,000', ar: '100,000 – 500,000 ريال' },
+      { en: 'SAR 500,000 – 2 million', ar: '500,000 – 2 مليون ريال' },
+      { en: 'SAR 2 – 10 million', ar: '2 – 10 مليون ريال' },
+      { en: 'Above SAR 10 million', ar: 'أكثر من 10 مليون ريال' },
+      { en: 'Not sure – please advise', ar: 'غير متأكد – يرجى التوجيه' },
+    ],
+    start: [
+      { en: 'Immediately', ar: 'فوراً' },
+      { en: 'Within 1 month', ar: 'خلال شهر' },
+      { en: '1 – 3 months', ar: 'من 1 إلى 3 أشهر' },
+      { en: '3 – 6 months', ar: 'من 3 إلى 6 أشهر' },
+      { en: 'Planning stage only', ar: 'مرحلة التخطيط فقط' },
+    ],
+    docs: [
+      { en: 'I have drawings / BOQ ready', ar: 'لدي مخططات / جدول كميات' },
+      { en: 'Site visit & measurement needed', ar: 'أحتاج زيارة موقع وحصر كميات' },
+      { en: 'Design / consultant required', ar: 'أحتاج تصميماً / استشارياً' },
+      { en: 'Land is cleared and ready', ar: 'الأرض جاهزة ومسوّاة' },
+    ],
+    scope: [
+      { en: 'Full turnkey (materials + labour + equipment)', ar: 'متكامل (مواد + عمالة + معدات)' },
+      { en: 'Supply & install only', ar: 'توريد وتنفيذ فقط' },
+      { en: 'Equipment & operators rental', ar: 'تأجير معدات مع مشغّلين' },
+      { en: 'Labour only (client supplies materials)', ar: 'عمالة فقط (المواد من العميل)' },
+    ],
+    contactm: [
+      { en: 'Phone call', ar: 'اتصال هاتفي' },
+      { en: 'WhatsApp', ar: 'واتساب' },
+      { en: 'Email', ar: 'بريد إلكتروني' },
+    ],
+  },
+  next: { en: 'Next', ar: 'التالي' }, back: { en: 'Back', ar: 'رجوع' }, submit: { en: 'Send quote request', ar: 'إرسال طلب العرض' },
+  needService: { en: 'Please select at least one service.', ar: 'يرجى اختيار خدمة واحدة على الأقل.' },
+  consent: { en: 'I agree to be contacted about this request.', ar: 'أوافق على التواصل معي بخصوص هذا الطلب.' },
+  okTitle: { en: 'Request received – thank you!', ar: 'تم استلام طلبك – شكراً لك!' },
+  okText: { en: 'Our estimating team will contact you within one working day. For urgent requests please call or WhatsApp us.', ar: 'سيتواصل معك فريق التسعير خلال يوم عمل واحد. للطلبات العاجلة يرجى الاتصال أو مراسلتنا عبر واتساب.' },
+  perks: [
+    { icon: 'clock', t: { en: 'Reply in 1 working day', ar: 'رد خلال يوم عمل' }, d: { en: 'Fast, itemised offers.', ar: 'عروض سريعة ومفصّلة.' } },
+    { icon: 'licence', t: { en: 'Licensed & registered', ar: 'مرخّصة ومسجّلة' }, d: { en: 'Valid CR, VAT and municipal licence.', ar: 'سجل تجاري وضريبي ورخصة بلدية سارية.' } },
+    { icon: 'shield', t: { en: 'Safety first', ar: 'السلامة أولاً' }, d: { en: 'HSE-compliant crews on every site.', ar: 'فرق ملتزمة بالسلامة في كل موقع.' } },
+    { icon: 'check', t: { en: 'SAR pricing, VAT clear', ar: 'أسعار بالريال وضريبة واضحة' }, d: { en: 'No hidden costs.', ar: 'بدون تكاليف مخفية.' } },
+  ],
+};
+
+export const scenes = {
+  title: { en: 'Road Construction in Motion', ar: 'أعمال الطرق أثناء التنفيذ' },
+  sub: { en: 'Watch how a road is built – from the first cut to the final line.', ar: 'شاهد كيف يُبنى الطريق – من أول حفر إلى آخر خط.' },
+  items: [
+    { t: { en: 'Asphalt Paving', ar: 'فرش الأسفلت' }, d: { en: 'The paver lays a smooth, even mat of hot asphalt while trucks feed it and rollers compact behind.', ar: 'تفرش الفرادة طبقة أسفلت ساخنة ناعمة ومتساوية بينما تغذيها الشاحنات وتدمكها الحدلات خلفها.' } },
+    { t: { en: 'Excavation & Earthworks', ar: 'الحفر والتسوية' }, d: { en: 'Excavators cut to level and load tipper trucks – the foundation of every durable road.', ar: 'تحفر الحفارات حتى المنسوب المطلوب وتحمّل القلابات – أساس كل طريق متين.' } },
+    { t: { en: 'Finishing & Line Marking', ar: 'التشطيب والدهانات المرورية' }, d: { en: 'Signs, lighting and crisp lane markings complete a safe road ready for traffic.', ar: 'اللوحات والإنارة وخطوط المسارات الواضحة تكمل طريقاً آمناً جاهزاً للمرور.' } },
+  ],
+};
+
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

@@ -9,6 +9,7 @@ import Services from './pages/Services.jsx';
 import Projects from './pages/Projects.jsx';
 import Equipment from './pages/Equipment.jsx';
 import Credentials from './pages/Credentials.jsx';
+import Quote from './pages/Quote.jsx';
 import Contact from './pages/Contact.jsx';
 
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -29,6 +30,7 @@ function Shell() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/equipment" element={<Equipment />} />
           <Route path="/credentials" element={<Credentials />} />
+          <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />
         </Routes>

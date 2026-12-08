@@ -17,24 +17,22 @@ export default function Contact() {
 
   const canMail = !!company.email;
   const canWa = !!company.whatsapp;
-  const showForm = apiOnline || canMail || canWa;
+  const showForm = true;
 
   const body = `${f.message}\n\n— ${f.name}\n${f.phone}\n${f.email}`;
   const submit = async (e) => {
     e.preventDefault();
-    if (apiOnline) {
-      setStatus({ s: 'sending', msg: '' });
-      try {
-        await api('/contact', { method: 'POST', json: f });
-        setStatus({ s: 'ok', msg: '' });
-        setF({ name: '', email: '', phone: '', message: '', website: '' });
-      } catch (err) {
-        setStatus({ s: 'err', msg: err.message });
-      }
-      return;
+    setStatus({ s: 'sending', msg: '' });
+    try {
+      await api('/contact', { method: 'POST', json: f });
+      setStatus({ s: 'ok', msg: '' });
+      setF({ name: '', email: '', phone: '', message: '', website: '' });
+    } catch (err) {
+      // Backend unreachable → fall back to e-mail / WhatsApp when configured.
+      if (!apiOnline && canMail) { window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Website enquiry – ' + f.name)}&body=${encodeURIComponent(body)}`; setStatus({ s: 'idle', msg: '' }); }
+      else if (!apiOnline && canWa) { window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(body)}`, '_blank'); setStatus({ s: 'idle', msg: '' }); }
+      else setStatus({ s: 'err', msg: err.message });
     }
-    if (canMail) window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Website enquiry – ' + f.name)}&body=${encodeURIComponent(body)}`;
-    else window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(body)}`, '_blank');
   };
 
   return (

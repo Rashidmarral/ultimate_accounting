@@ -19,7 +19,7 @@ export default function Hero() {
           <p className="hero-tag" lang={lang === 'en' ? 'ar' : 'en'}>{lang === 'en' ? home.tagline.ar : home.tagline.en}</p>
           <p className="hero-text">{t(home.heroText)}</p>
           <div className="hero-actions">
-            <Link to="/contact" className="btn btn-red">{t(ui.cta.quote)} <Icon name="arrow" size={18} className="flip" /></Link>
+            <Link to="/quote" className="btn btn-red">{t(ui.cta.quote)} <Icon name="arrow" size={18} className="flip" /></Link>
             <Link to="/projects" className="btn btn-ghost">{t(ui.cta.projects)}</Link>
           </div>
           <ul className="hero-chips">

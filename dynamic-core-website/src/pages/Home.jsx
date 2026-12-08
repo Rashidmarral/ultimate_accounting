@@ -4,6 +4,7 @@ import { home, services, why, ui, process, sectors, projectsPreview } from '../c
 import Tilt from '../components/Tilt.jsx';
 import VideoBlock from '../components/VideoBlock.jsx';
 import Layers3D from '../components/Layers3D.jsx';
+import RoadScenes from '../components/RoadScenes.jsx';
 import Faq from '../components/Faq.jsx';
 import Cube3D from '../components/Cube3D.jsx';
 import Hero from '../components/Hero.jsx';
@@ -99,6 +100,7 @@ export default function Home() {
         </div>
       </section>
 
+      <RoadScenes />
       <VideoBlock />
 
       <Layers3D />
@@ -142,7 +144,7 @@ export default function Home() {
             <h2>{t(home.ctaTitle)}</h2>
             <p>{t(home.ctaText)}</p>
           </Reveal>
-          <Reveal delay={120}><Link to="/contact" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link></Reveal>
+          <Reveal delay={120}><Link to="/quote" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link></Reveal>
         </div>
       </section>
     </>

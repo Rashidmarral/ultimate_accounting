@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 // ── Public
 Route::get('/site', [SiteController::class, 'show']);
 Route::post('/contact', [SiteController::class, 'contact'])->middleware('throttle:6,1');
+Route::post('/quote', [SiteController::class, 'quote'])->middleware('throttle:6,1');
 Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 
 // ── Admin (Bearer token)

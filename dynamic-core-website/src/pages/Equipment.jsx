@@ -32,7 +32,7 @@ export default function Equipment() {
       <section className="cta-band">
         <div className="container cta-in">
           <div><h2>{t(home.ctaTitle)}</h2><p>{t(home.ctaText)}</p></div>
-          <Link to="/contact" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link>
+          <Link to="/quote" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link>
         </div>
       </section>
     </>

@@ -29,13 +29,19 @@ export default function Messages({ onChange }) {
         {(list || []).map((m) => (
           <div key={m.id} className={`msg-item ${m.read_at ? '' : 'unread'} ${open === m.id ? 'open' : ''}`}>
             <button className="msg-head" onClick={() => toggle(m)}>
-              <b>{m.name}</b>
-              <span>{m.message.slice(0, 90)}{m.message.length > 90 ? '…' : ''}</span>
+              <b>{m.type === 'quote' && <em className="q-badge">QUOTE</em>}{m.name}</b>
+              <span>{(m.message || (m.details && Object.values(m.details).flat().join(' · ')) || '').slice(0, 90)}</span>
               <time>{new Date(m.created_at).toLocaleString()}</time>
             </button>
             {open === m.id && (
               <div className="msg-body">
-                <p>{m.message}</p>
+                {m.company && <p><strong>{m.company}</strong></p>}
+                {m.details && (
+                  <table className="q-table"><tbody>
+                    {Object.entries(m.details).map(([k, v]) => <tr key={k}><th>{k}</th><td>{Array.isArray(v) ? v.join(', ') : String(v)}</td></tr>)}
+                  </tbody></table>
+                )}
+                {m.message && <p>{m.message}</p>}
                 <div className="msg-meta">
                   {m.email && <a href={`mailto:${m.email}`}>✉ {m.email}</a>}
                   {m.phone && <a href={`tel:${m.phone}`}>☎ {m.phone}</a>}

@@ -44,7 +44,7 @@ export default function Header() {
               {t(ui.nav[k])}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn-red nav-cta">{t(ui.cta.quote)}</Link>
+          <Link to="/quote" className="btn btn-red nav-cta">{t(ui.cta.quote)}</Link>
         </nav>
 
         <div className="header-tools">
