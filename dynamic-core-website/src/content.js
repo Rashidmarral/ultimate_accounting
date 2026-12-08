@@ -1,0 +1,224 @@
+// All website copy, English + Arabic.
+export const ui = {
+  nav: {
+    home: { en: 'Home', ar: 'الرئيسية' },
+    about: { en: 'About Us', ar: 'عن الشركة' },
+    services: { en: 'Services', ar: 'خدماتنا' },
+    projects: { en: 'Projects', ar: 'أعمالنا' },
+    credentials: { en: 'Credentials', ar: 'الشهادات' },
+    contact: { en: 'Contact', ar: 'تواصل معنا' },
+  },
+  cta: {
+    quote: { en: 'Request a Quote', ar: 'اطلب عرض سعر' },
+    services: { en: 'Our Services', ar: 'خدماتنا' },
+    projects: { en: 'View Projects', ar: 'شاهد أعمالنا' },
+    more: { en: 'Learn more', ar: 'اعرف المزيد' },
+    send: { en: 'Send Message', ar: 'إرسال الرسالة' },
+  },
+  footer: {
+    rights: { en: 'All rights reserved.', ar: 'جميع الحقوق محفوظة.' },
+    links: { en: 'Quick Links', ar: 'روابط سريعة' },
+    reach: { en: 'Reach Us', ar: 'تواصل معنا' },
+    blurb: {
+      en: 'Integrated road and infrastructure contracting – from planning to execution.',
+      ar: 'مقاولات الطرق والبنية التحتية المتكاملة – من التخطيط إلى التنفيذ.',
+    },
+  },
+};
+
+export const home = {
+  tagline: {
+    en: 'Integrated Solutions… From Planning to Execution.',
+    ar: 'الحلول المتكاملة.. من التخطيط إلى التنفيذ.',
+  },
+  heroTitle: {
+    en: 'Building the roads that move the Kingdom forward',
+    ar: 'نبني الطرق التي تدفع المملكة إلى الأمام',
+  },
+  heroText: {
+    en: 'Dynamic Core Contracting is a Makkah-based company specialised in the construction of roads, streets, sidewalks and road supplies – delivered safely, on time and to the highest standard.',
+    ar: 'دايناميك كور للمقاولات شركة مقرها مكة المكرمة، متخصصة في إنشاء الطرق والشوارع والأرصفة ومستلزمات الطرق، بتنفيذ آمن وفي الوقت المحدد وبأعلى معايير الجودة.',
+  },
+  stats: [
+    { value: '2026', label: { en: 'Established', ar: 'سنة التأسيس' } },
+    { value: 'Makkah', label: { en: 'Headquarters', ar: 'المقر الرئيسي' }, ar: 'مكة المكرمة' },
+    { value: '100%', label: { en: 'Licensed & Registered', ar: 'مرخصة ومسجلة' } },
+    { value: '2030', label: { en: 'Vision-aligned', ar: 'متوافقة مع الرؤية' } },
+  ],
+  aboutKicker: { en: 'Who we are', ar: 'من نحن' },
+  aboutTitle: { en: 'A contractor built on precision and trust', ar: 'شركة مقاولات قامت على الدقة والثقة' },
+  aboutText: {
+    en: 'Dynamic Core Contracting Company executes road, street and sidewalk projects for the public and private sectors, combining modern equipment, skilled crews and strict site discipline to deliver durable results.',
+    ar: 'تنفّذ شركة دايناميك كور للمقاولات مشاريع الطرق والشوارع والأرصفة للقطاعين العام والخاص، من خلال معدات حديثة وكوادر ماهرة وانضباط صارم في الموقع لتحقيق نتائج تدوم طويلاً.',
+  },
+  servicesKicker: { en: 'What we do', ar: 'ما نقدمه' },
+  servicesTitle: { en: 'Our Services', ar: 'خدماتنا' },
+  whyKicker: { en: 'Why choose us', ar: 'ما يميزنا' },
+  whyTitle: { en: 'Why Choose Us', ar: 'ما يميزنا' },
+  ctaTitle: { en: "Let's build your next project together", ar: 'لنبنِ مشروعك القادم معاً' },
+  ctaText: {
+    en: 'Tell us about your project and our team will respond with a clear plan, timeline and quotation.',
+    ar: 'أخبرنا عن مشروعك وسيرد عليك فريقنا بخطة واضحة وجدول زمني وعرض سعر.',
+  },
+};
+
+export const about = {
+  title: { en: 'About Us', ar: 'عن الشركة' },
+  sub: { en: 'Know the team behind the roads', ar: 'تعرّف على الفريق الذي يقف خلف الطرق' },
+  p1: {
+    en: 'Dynamic Core Contracting Company is a Saudi limited liability company headquartered in Makkah Al-Mukarramah. We specialise in the construction of roads, streets, sidewalks and road supplies, serving both the public and private sectors with innovative solutions delivered efficiently and with excellence.',
+    ar: 'شركة دايناميك كور للمقاولات شركة سعودية ذات مسؤولية محدودة مقرها مكة المكرمة. نتخصص في إنشاء الطرق والشوارع والأرصفة ومستلزمات الطرق، ونخدم القطاعين العام والخاص بحلول مبتكرة تُنفَّذ بكفاءة وتميّز.',
+  },
+  p2: {
+    en: 'Our approach is simple: plan carefully, execute precisely and hand over on schedule and within budget – with safety and quality at every step.',
+    ar: 'نهجنا بسيط: تخطيط دقيق، وتنفيذ متقن، وتسليم في الموعد المحدد وضمن الميزانية، مع السلامة والجودة في كل مرحلة.',
+  },
+  visionTitle: { en: 'Our Vision', ar: 'رؤيتنا' },
+  vision: {
+    en: 'To be the most customer-focused contractor, offering everything clients need to plan and build with confidence. We strive to understand their needs, deliver the best service and build lasting relationships that drive growth and balance.',
+    ar: 'أن نكون المقاول الأكثر تركيزاً على العملاء، حيث نوفر لهم كل ما يحتاجونه للتخطيط والبناء بثقة. نسعى لفهم احتياجاتهم وتقديم أفضل خدمة وبناء علاقات طويلة الأمد تحقق النمو والتوازن.',
+  },
+  goalsTitle: { en: 'Our Goals', ar: 'أهدافنا' },
+  goals: [
+    {
+      en: 'To become the most successful and influential local contracting company.',
+      ar: 'أن نكون شركة المقاولات المحلية الأكثر نجاحاً وتأثيراً.',
+    },
+    {
+      en: 'To help our clients overcome their challenges with exceptional solutions.',
+      ar: 'مساعدة عملائنا على تجاوز تحدياتهم بحلول استثنائية.',
+    },
+    {
+      en: 'To strengthen our position as a key industry partner for every new client.',
+      ar: 'ترسيخ مكانتنا كشريك رئيسي في القطاع لكل عميل جديد.',
+    },
+  ],
+  v2030Title: { en: 'Aligned with Saudi Vision 2030', ar: 'متوافقون مع رؤية السعودية 2030' },
+  v2030: {
+    en: 'Roads and infrastructure are the backbone of a thriving economy. We proudly contribute to the Kingdom’s national transformation by building the connections that enable growth, mobility and quality of life.',
+    ar: 'تُعدّ الطرق والبنية التحتية العمود الفقري لأي اقتصاد مزدهر. ونفخر بالمساهمة في التحول الوطني للمملكة عبر بناء الروابط التي تدعم النمو والتنقل وجودة الحياة.',
+  },
+  valuesTitle: { en: 'Our Values', ar: 'قيمنا' },
+  values: [
+    { t: { en: 'Safety First', ar: 'السلامة أولاً' }, d: { en: 'Zero-compromise site safety for every worker and passer-by.', ar: 'سلامة بلا تنازل لكل عامل ولكل مارّ بالموقع.' } },
+    { t: { en: 'Quality', ar: 'الجودة' }, d: { en: 'Right materials, right methods, inspected at every stage.', ar: 'المواد الصحيحة والأساليب الصحيحة مع فحص في كل مرحلة.' } },
+    { t: { en: 'Integrity', ar: 'النزاهة' }, d: { en: 'Transparent pricing and honest communication.', ar: 'أسعار شفافة وتواصل صادق.' } },
+    { t: { en: 'Commitment', ar: 'الالتزام' }, d: { en: 'We deliver on time and within budget.', ar: 'نسلّم في الوقت المحدد وضمن الميزانية.' } },
+  ],
+};
+
+export const services = {
+  title: { en: 'Our Services', ar: 'خدماتنا' },
+  sub: { en: 'Complete road and infrastructure solutions', ar: 'حلول متكاملة للطرق والبنية التحتية' },
+  items: [
+    {
+      icon: 'road',
+      t: { en: 'Roads & Highways', ar: 'الطرق والشوارع' },
+      d: { en: 'Design-compliant construction of new roads, streets and junctions, from subgrade to final wearing course.', ar: 'إنشاء الطرق والشوارع والتقاطعات الجديدة وفق المواصفات، من الطبقة التأسيسية حتى طبقة السطح النهائية.' },
+    },
+    {
+      icon: 'sidewalk',
+      t: { en: 'Sidewalks & Pavements', ar: 'الأرصفة والممرات' },
+      d: { en: 'Pedestrian walkways, kerbs, interlock and paved areas built for durability and accessibility.', ar: 'ممرات المشاة والبردورات والبلاط المتشابك والمساحات المرصوفة بجودة ومتانة وسهولة وصول.' },
+    },
+    {
+      icon: 'cone',
+      t: { en: 'Road Supplies', ar: 'مستلزمات الطرق' },
+      d: { en: 'Supply and installation of road safety and finishing materials, signage and road furniture.', ar: 'توريد وتركيب مواد السلامة والتشطيب واللوحات الإرشادية وتجهيزات الطرق.' },
+    },
+    {
+      icon: 'asphalt',
+      t: { en: 'Asphalt Paving', ar: 'أعمال السفلتة' },
+      d: { en: 'Professional asphalt laying, compaction and surface treatment for smooth, long-lasting roads.', ar: 'فرش ودمك ومعالجة الأسفلت باحتراف للحصول على طرق ناعمة وطويلة العمر.' },
+    },
+    {
+      icon: 'excavator',
+      t: { en: 'Earthworks & Excavation', ar: 'أعمال الحفر والردم' },
+      d: { en: 'Site clearing, excavation, grading and compaction using modern heavy equipment.', ar: 'تجهيز المواقع والحفر والتسوية والدمك باستخدام معدات ثقيلة حديثة.' },
+    },
+    {
+      icon: 'pipe',
+      t: { en: 'Infrastructure Works', ar: 'أعمال البنية التحتية' },
+      d: { en: 'Utility corridors, drainage and supporting infrastructure that complete your road project.', ar: 'ممرات الخدمات وتصريف المياه والبنية الداعمة التي تكمل مشروع الطريق.' },
+    },
+  ],
+};
+
+export const why = [
+  { icon: 'shield', t: { en: 'Licensed & Registered', ar: 'مرخصة ومسجلة' }, d: { en: 'Fully registered with the Ministry of Commerce, ZATCA and the Holy Makkah Municipality.', ar: 'مسجلة رسمياً لدى وزارة التجارة وهيئة الزكاة والضريبة والجمارك وأمانة العاصمة المقدسة.' } },
+  { icon: 'clock', t: { en: 'On Time, On Budget', ar: 'في الوقت وضمن الميزانية' }, d: { en: 'Efficient budget management, workforce coordination and on-site organisation.', ar: 'إدارة فعّالة للميزانية وتنسيق العمالة وتنظيم الموقع.' } },
+  { icon: 'gear', t: { en: 'Modern Equipment', ar: 'معدات حديثة' }, d: { en: 'Well-maintained machinery for earthworks, compaction and paving.', ar: 'آليات مُصانة بعناية لأعمال الحفر والدمك والسفلتة.' } },
+  { icon: 'team', t: { en: 'Skilled Teams', ar: 'كوادر ماهرة' }, d: { en: 'Experienced engineers and crews who combine innovation with experience.', ar: 'مهندسون وفرق عمل ذوو خبرة تجمع بين الابتكار والتجربة.' } },
+];
+
+export const projects = {
+  title: { en: 'Our Projects', ar: 'أعمالنا' },
+  sub: { en: 'A look at our work on site', ar: 'نظرة على أعمالنا في المواقع' },
+  empty: {
+    en: 'Project photos are being added soon.',
+    ar: 'سيتم إضافة صور المشاريع قريباً.',
+  },
+  filters: {
+    all: { en: 'All', ar: 'الكل' },
+    roads: { en: 'Roads', ar: 'الطرق' },
+    sidewalks: { en: 'Sidewalks', ar: 'الأرصفة' },
+    equipment: { en: 'Equipment', ar: 'المعدات' },
+    team: { en: 'Team', ar: 'الفريق' },
+    other: { en: 'Other', ar: 'أخرى' },
+  },
+};
+
+export const credentials = {
+  title: { en: 'Credentials & Licences', ar: 'الشهادات والتراخيص' },
+  sub: { en: 'Officially registered. Fully compliant.', ar: 'مسجلة رسمياً. ملتزمة بالكامل.' },
+  items: [
+    {
+      icon: 'doc',
+      issuer: { en: 'Ministry of Commerce', ar: 'وزارة التجارة' },
+      t: { en: 'Commercial Registration', ar: 'السجل التجاري' },
+      key: { en: 'National Number', ar: 'الرقم الوطني الموحد' },
+      value: 'crNumber',
+      meta: { en: 'Status: Active · Issued 01/01/2026', ar: 'الحالة: نشط · صدر في 01/01/2026' },
+    },
+    {
+      icon: 'tax',
+      issuer: { en: 'Zakat, Tax and Customs Authority', ar: 'هيئة الزكاة والضريبة والجمارك' },
+      t: { en: 'VAT Registration', ar: 'شهادة التسجيل في ضريبة القيمة المضافة' },
+      key: { en: 'VAT Number', ar: 'الرقم الضريبي' },
+      value: 'vatNumber',
+      meta: { en: 'Effective 01/01/2026 · Quarterly filing', ar: 'سارية من 01/01/2026 · إقرار ربع سنوي' },
+    },
+    {
+      icon: 'licence',
+      issuer: { en: 'Holy Makkah Municipality · Balady', ar: 'أمانة العاصمة المقدسة · بلدي' },
+      t: { en: 'Commercial Activity Licence', ar: 'رخصة نشاط تجاري' },
+      key: { en: 'Licence Number', ar: 'رقم الرخصة' },
+      value: 'licenseNumber',
+      meta: { en: 'Valid until 17/07/1448 H', ar: 'سارية حتى 17/07/1448 هـ' },
+    },
+    {
+      icon: 'pin',
+      issuer: { en: 'Saudi National Address', ar: 'العنوان الوطني' },
+      t: { en: 'National Address', ar: 'العنوان الوطني' },
+      key: { en: 'Short Address', ar: 'العنوان المختصر' },
+      value: 'shortAddress',
+      meta: { en: 'Makkah · Al Umrah Dist. · 24416', ar: 'مكة المكرمة · حي العمرة · 24416' },
+    },
+  ],
+  activityTitle: { en: 'Licensed Activity', ar: 'النشاط المرخّص' },
+};
+
+export const contact = {
+  title: { en: 'Contact Us', ar: 'تواصل معنا' },
+  sub: { en: "We'd love to hear about your project", ar: 'يسعدنا أن نسمع عن مشروعك' },
+  formTitle: { en: 'Send us a message', ar: 'أرسل لنا رسالة' },
+  name: { en: 'Your name', ar: 'الاسم' },
+  email: { en: 'Email', ar: 'البريد الإلكتروني' },
+  phone: { en: 'Phone', ar: 'رقم الجوال' },
+  message: { en: 'Tell us about your project', ar: 'أخبرنا عن مشروعك' },
+  address: { en: 'Address', ar: 'العنوان' },
+  short: { en: 'National Address', ar: 'العنوان الوطني' },
+  call: { en: 'Call', ar: 'اتصل' },
+  mail: { en: 'Email', ar: 'البريد' },
+  wa: { en: 'WhatsApp', ar: 'واتساب' },
+};

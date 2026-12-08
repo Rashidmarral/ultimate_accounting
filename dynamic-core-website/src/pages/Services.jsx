@@ -1,0 +1,37 @@
+import { Link } from 'react-router-dom';
+import { useLang } from '../lang.jsx';
+import { services, ui, home } from '../content.js';
+import PageHero from '../components/PageHero.jsx';
+import Reveal from '../components/Reveal.jsx';
+import Icon from '../components/Icon.jsx';
+
+export default function Services() {
+  const { t } = useLang();
+  return (
+    <>
+      <PageHero data={services.title} sub={services.sub} />
+      <section className="section">
+        <div className="container svc-rows">
+          {services.items.map((s, i) => (
+            <Reveal key={i} className={`svc-row ${i % 2 ? 'alt' : ''}`}>
+              <div className="svc-visual">
+                <div className="orb"><Icon name={s.icon} size={64} /></div>
+                <span className="svc-bignum">0{i + 1}</span>
+              </div>
+              <div className="svc-body">
+                <h3>{t(s.t)}</h3>
+                <p>{t(s.d)}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <section className="cta-band">
+        <div className="container cta-in">
+          <div><h2>{t(home.ctaTitle)}</h2><p>{t(home.ctaText)}</p></div>
+          <Link to="/contact" className="btn btn-red btn-lg">{t(ui.cta.quote)} <Icon name="arrow" size={20} className="flip" /></Link>
+        </div>
+      </section>
+    </>
+  );
+}

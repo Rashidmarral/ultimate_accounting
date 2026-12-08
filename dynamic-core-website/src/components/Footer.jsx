@@ -1,0 +1,38 @@
+import { Link } from 'react-router-dom';
+import { useLang } from '../lang.jsx';
+import { ui } from '../content.js';
+import { company } from '../config.js';
+import Vision2030 from './Vision2030.jsx';
+import Icon from './Icon.jsx';
+
+export default function Footer() {
+  const { t } = useLang();
+  const nav = [['/', 'home'], ['/about', 'about'], ['/services', 'services'], ['/projects', 'projects'], ['/credentials', 'credentials'], ['/contact', 'contact']];
+  return (
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div>
+          <div className="foot-logo"><img src="/images/logo.webp" alt={t(company.name)} /></div>
+          <p className="foot-blurb">{t(ui.footer.blurb)}</p>
+          <div className="foot-v2030"><Vision2030 height={56} light /></div>
+        </div>
+        <div>
+          <h4>{t(ui.footer.links)}</h4>
+          <ul>{nav.map(([to, k]) => <li key={to}><Link to={to}>{t(ui.nav[k])}</Link></li>)}</ul>
+        </div>
+        <div>
+          <h4>{t(ui.footer.reach)}</h4>
+          <ul className="foot-contact">
+            <li><Icon name="pin" size={18} /><span>{t(company.address)}<br /><b>{company.shortAddress}</b></span></li>
+            {company.phone && <li><Icon name="phone" size={18} /><a href={`tel:${company.phone}`} dir="ltr">{company.phone}</a></li>}
+            {company.email && <li><Icon name="mail" size={18} /><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+            <li><Icon name="doc" size={18} /><span>{t({ en: 'CR', ar: 'السجل التجاري' })}: <bdi dir="ltr">{company.crNumber}</bdi><br />{t({ en: 'VAT', ar: 'الرقم الضريبي' })}: <bdi dir="ltr">{company.vatNumber}</bdi></span></li>
+          </ul>
+        </div>
+      </div>
+      <div className="container foot-bottom">
+        <span>© {new Date().getFullYear()} {t(company.name)}. {t(ui.footer.rights)}</span>
+      </div>
+    </footer>
+  );
+}
