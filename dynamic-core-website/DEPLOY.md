@@ -9,7 +9,8 @@ PHP **8.2+** (extensions: gd, pdo_sqlite or pdo_mysql, mbstring, openssl, filein
 ```bash
 cd backend
 composer install --no-dev --optimize-autoloader
-cp .env.example .env && php artisan key:generate
+cp .env.example .env   # Windows: copy .env.example .env
+php artisan key:generate
 touch database/database.sqlite
 php artisan migrate --force
 php artisan admin:create you@example.com --name="Admin"   # prompts for a password
