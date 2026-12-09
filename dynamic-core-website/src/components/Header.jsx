@@ -39,7 +39,7 @@ export default function Header() {
         </Link>
 
         <nav className={`nav ${open ? 'open' : ''}`}>
-          {links.map(([to, k]) => (
+          {links.filter(([, k]) => t(ui.nav[k])).map(([to, k]) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
               {t(ui.nav[k])}
             </NavLink>
