@@ -877,3 +877,17 @@ body:has(.render-frame) .call-fab { display: none; }
 .stars button.on { color: #c9a24b; } .stars button:hover { transform: scale(1.18); }
 .agree { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; } .agree input { width: auto !important; margin-top: 4px; }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* Header fit: keep every label on one line and tighten spacing on mid-size screens */
+.nav a:not(.btn), .nav-cta { white-space: nowrap; }
+.nav-cta { padding: 10px 22px; font-size: .85rem; font-weight: 700; letter-spacing: .01em; border-radius: 999px; box-shadow: 0 8px 20px -8px rgba(179,38,45,.7); }
+@media (min-width: 901px) and (max-width: 1360px) {
+  .header-in { gap: 14px; }
+  .nav { gap: 0; }
+  .nav a:not(.btn) { padding: 8px 9px; font-size: .84rem; }
+  .nav a:not(.btn)::after { inset-inline: 9px; }
+  .nav-cta { margin-inline-start: 6px; padding: 9px 16px; font-size: .8rem; }
+  .brand img { height: 52px; }
+}
+@media (min-width: 901px) and (max-width: 1120px) { .header-in .v2030, .header-in [class*="vision"] { display: none; } }
+.brand { flex-shrink: 0; } .brand img { width: auto; object-fit: contain; }
