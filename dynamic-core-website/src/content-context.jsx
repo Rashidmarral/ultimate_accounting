@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import Intro from './components/Intro.jsx';
 import { api } from './api.js';
 import { applyContent } from './content.js';
 import { setRemoteGallery } from './gallery.js';
@@ -25,10 +26,16 @@ export function ContentProvider({ children }) {
 
   useEffect(() => { load(); }, [load]);
 
-  if (!state.ready) {
-    return (
-      <div className="splash"><img src={site.logo} alt="" /><span /></div>
-    );
-  }
-  return <Ctx.Provider value={{ apiOnline: state.apiOnline, reload: load }}><div key={state.v} className="app-root">{children}</div></Ctx.Provider>;
+  const [introDone, setIntroDone] = useState(false);
+  const isAdmin = typeof location !== 'undefined' && location.pathname.startsWith('/admin');
+  const showIntro = !isAdmin && !introDone;
+
+  return (
+    <>
+      {state.ready && (
+        <Ctx.Provider value={{ apiOnline: state.apiOnline, reload: load }}><div key={state.v} className="app-root">{children}</div></Ctx.Provider>
+      )}
+      {(!state.ready || showIntro) && <Intro ready={state.ready} skip={isAdmin} onDone={() => setIntroDone(true)} />}
+    </>
+  );
 }

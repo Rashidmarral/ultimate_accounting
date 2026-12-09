@@ -118,43 +118,723 @@ export const about = {
 export const services = {
   title: { en: 'Our Services', ar: 'خدماتنا' },
   sub: { en: 'Complete road and infrastructure solutions', ar: 'حلول متكاملة للطرق والبنية التحتية' },
+  ui: {
+    details: { en: 'View details', ar: 'عرض التفاصيل' },
+    back: { en: 'All services', ar: 'كل الخدمات' },
+    highlights: { en: 'What is included', ar: 'ما يشمله العمل' },
+    how: { en: 'How we deliver it', ar: 'كيف ننفّذه' },
+    photos: { en: 'From our sites', ar: 'من مواقعنا' },
+    other: { en: 'Other services', ar: 'خدمات أخرى' },
+    cta: { en: 'Request a quote for this service', ar: 'اطلب عرض سعر لهذه الخدمة' },
+    wa: { en: 'Ask on WhatsApp', ar: 'اسأل عبر واتساب' },
+  },
   items: [
     {
-      icon: 'road',
+      slug: "roads-highways",
+      icon: "road",
       img: photo(12),
-      t: { en: 'Roads & Highways', ar: 'الطرق والشوارع' },
-      d: { en: 'Design-compliant construction of new roads, streets and junctions, from subgrade to final wearing course.', ar: 'إنشاء الطرق والشوارع والتقاطعات الجديدة وفق المواصفات، من الطبقة التأسيسية حتى طبقة السطح النهائية.' },
+      photos: [
+        photo(12),
+        photo(28),
+        photo(30),
+        photo(17)
+      ],
+      t: {
+        en: "Roads & Highways",
+        ar: "الطرق والشوارع"
+      },
+      d: {
+        en: "Design-compliant construction of new roads, streets and junctions, from subgrade to final wearing course.",
+        ar: "إنشاء الطرق والشوارع والتقاطعات الجديدة وفق المواصفات، من الطبقة التأسيسية حتى طبقة السطح النهائية."
+      },
+      long: {
+        en: "We build new roads, internal streets, access roads and junctions as a complete package – survey and setting-out, earthworks, subbase and base courses, prime and tack coats, asphalt layers, kerbs, drainage crossings and finishing. Every layer is placed to the approved drawings and tested for thickness and compaction before the next one starts.",
+        ar: "ننفّذ الطرق الجديدة والشوارع الداخلية وطرق الوصول والتقاطعات كحزمة متكاملة – مساحة وتوقيع، أعمال ترابية، طبقات التأسيس والأساس، رش البرايم والتاك كوت، طبقات الأسفلت، البردورات، عبّارات التصريف والتشطيب. تُنفَّذ كل طبقة وفق المخططات المعتمدة وتُفحص للسماكة والدمك قبل البدء بالتي تليها."
+      },
+      points: [
+        {
+          en: "New road construction and widening",
+          ar: "إنشاء الطرق الجديدة والتوسعة"
+        },
+        {
+          en: "Junctions, roundabouts and access roads",
+          ar: "التقاطعات والدوارات وطرق الوصول"
+        },
+        {
+          en: "Layer-by-layer quality control and lab testing",
+          ar: "رقابة جودة وفحوصات مخبرية لكل طبقة"
+        },
+        {
+          en: "Traffic management during works",
+          ar: "إدارة حركة المرور أثناء التنفيذ"
+        },
+        {
+          en: "Hand-over with as-built records",
+          ar: "التسليم مع مخططات التنفيذ الفعلي"
+        }
+      ],
+      steps: [
+        {
+          en: "Survey & setting-out",
+          ar: "المساحة والتوقيع"
+        },
+        {
+          en: "Earthworks & subgrade",
+          ar: "الأعمال الترابية والطبقة التأسيسية"
+        },
+        {
+          en: "Subbase / base course",
+          ar: "طبقة التأسيس والأساس"
+        },
+        {
+          en: "Asphalt layers & finishing",
+          ar: "طبقات الأسفلت والتشطيب"
+        }
+      ]
     },
     {
-      icon: 'sidewalk',
+      slug: "asphalt-paving",
+      icon: "asphalt",
+      img: photo(28),
+      photos: [
+        photo(28),
+        photo(29),
+        photo(30),
+        photo(17)
+      ],
+      t: {
+        en: "Asphalt Paving",
+        ar: "أعمال السفلتة"
+      },
+      d: {
+        en: "Professional asphalt laying, compaction and surface treatment for smooth, long-lasting roads.",
+        ar: "فرش ودمك ومعالجة الأسفلت باحتراف للحصول على طرق ناعمة وطويلة العمر."
+      },
+      long: {
+        en: "Our paving train – tracked Vögele paver, tandem vibratory rollers and a pneumatic-tyre roller – lays hot-mix asphalt to the specified thickness and levels. Tack coat is applied first for bonding, the mat is laid continuously to avoid joints, and rolling is timed to reach the required density while the mix is still at working temperature.",
+        ar: "تضم منظومتنا فرادة Vögele مجنزرة ورصّات ثنائية اهتزازية ورصّة هوائية، لفرش الأسفلت الساخن بالسماكة والمناسيب المطلوبة. نبدأ برش طبقة الالتصاق لضمان التماسك، ونفرش الطبقة باستمرار لتقليل الوصلات، ونوقّت الدمك لبلوغ الكثافة المطلوبة والخلطة ما زالت بدرجة حرارة العمل."
+      },
+      points: [
+        {
+          en: "Binder and wearing courses",
+          ar: "الطبقة الرابطة وطبقة السطح"
+        },
+        {
+          en: "Tack coat before every lift",
+          ar: "رش طبقة الالتصاق قبل كل طبقة"
+        },
+        {
+          en: "Tracked paver for even thickness",
+          ar: "فرادة مجنزرة لسماكة متساوية"
+        },
+        {
+          en: "Steel-drum and pneumatic compaction",
+          ar: "دمك بالرصّات المعدنية والهوائية"
+        },
+        {
+          en: "Smooth joints and clean edges",
+          ar: "وصلات ناعمة وحواف نظيفة"
+        }
+      ],
+      steps: [
+        {
+          en: "Tack coat",
+          ar: "رش الالتصاق"
+        },
+        {
+          en: "Laying with the paver",
+          ar: "الفرش بالفرادة"
+        },
+        {
+          en: "Breakdown & intermediate rolling",
+          ar: "الدمك الأولي والمتوسط"
+        },
+        {
+          en: "Finish rolling & testing",
+          ar: "الدمك النهائي والفحص"
+        }
+      ]
+    },
+    {
+      slug: "sidewalks-pavements",
+      icon: "sidewalk",
       img: photo(6),
-      t: { en: 'Sidewalks & Pavements', ar: 'الأرصفة والممرات' },
-      d: { en: 'Pedestrian walkways, kerbs, interlock and paved areas built for durability and accessibility.', ar: 'ممرات المشاة والبردورات والبلاط المتشابك والمساحات المرصوفة بجودة ومتانة وسهولة وصول.' },
+      photos: [
+        photo(6),
+        photo(12),
+        photo(5)
+      ],
+      t: {
+        en: "Sidewalks & Pavements",
+        ar: "الأرصفة والممرات"
+      },
+      d: {
+        en: "Pedestrian walkways, kerbs, interlock and paved areas built for durability and accessibility.",
+        ar: "ممرات المشاة والبردورات والبلاط المتشابك والمساحات المرصوفة بجودة ومتانة وسهولة وصول."
+      },
+      long: {
+        en: "We construct pedestrian walkways, kerbs and gutters, interlocking-paver areas and plazas for streets, compounds and commercial developments. Levels and falls are set so water drains away, and ramps and crossings follow accessibility requirements.",
+        ar: "ننفّذ ممرات المشاة والبردورات والمجاري والمساحات المرصوفة بالإنترلوك والساحات للشوارع والمجمعات والمشاريع التجارية. تُضبط المناسيب والميول لتصريف المياه، وتراعي المنحدرات وعبور المشاة متطلبات سهولة الوصول."
+      },
+      points: [
+        {
+          en: "Precast and cast-in-place kerbs",
+          ar: "بردورات جاهزة وصب في الموقع"
+        },
+        {
+          en: "Interlock and tile paving",
+          ar: "رصف بالإنترلوك والبلاط"
+        },
+        {
+          en: "Accessible ramps and crossings",
+          ar: "منحدرات ومعابر لذوي الاحتياجات"
+        },
+        {
+          en: "Compacted sand and base bedding",
+          ar: "فرشة رمل وطبقة أساس مدموكة"
+        }
+      ],
+      steps: [
+        {
+          en: "Excavation & base",
+          ar: "الحفر وطبقة الأساس"
+        },
+        {
+          en: "Kerb setting",
+          ar: "تركيب البردورات"
+        },
+        {
+          en: "Bedding & paving",
+          ar: "الفرشة والرصف"
+        },
+        {
+          en: "Compaction & jointing",
+          ar: "الدمك والتعبئة"
+        }
+      ]
     },
     {
-      icon: 'cone',
-      img: photo(7),
-      t: { en: 'Road Supplies', ar: 'مستلزمات الطرق' },
-      d: { en: 'Supply and installation of road safety and finishing materials, signage and road furniture.', ar: 'توريد وتركيب مواد السلامة والتشطيب واللوحات الإرشادية وتجهيزات الطرق.' },
-    },
-    {
-      icon: 'asphalt',
-      img: photo(17),
-      t: { en: 'Asphalt Paving', ar: 'أعمال السفلتة' },
-      d: { en: 'Professional asphalt laying, compaction and surface treatment for smooth, long-lasting roads.', ar: 'فرش ودمك ومعالجة الأسفلت باحتراف للحصول على طرق ناعمة وطويلة العمر.' },
-    },
-    {
-      icon: 'excavator',
+      slug: "earthworks",
+      icon: "excavator",
       img: photo(5),
-      t: { en: 'Earthworks & Excavation', ar: 'أعمال الحفر والردم' },
-      d: { en: 'Site clearing, excavation, grading and compaction using modern heavy equipment.', ar: 'تجهيز المواقع والحفر والتسوية والدمك باستخدام معدات ثقيلة حديثة.' },
+      photos: [
+        photo(5),
+        photo(21),
+        photo(22)
+      ],
+      t: {
+        en: "Earthworks & Excavation",
+        ar: "أعمال الحفر والردم"
+      },
+      d: {
+        en: "Site clearing, excavation, grading and compaction using modern heavy equipment.",
+        ar: "تجهيز المواقع والحفر والتسوية والدمك باستخدام معدات ثقيلة حديثة."
+      },
+      long: {
+        en: "Every durable road starts with correct earthworks. We clear and strip sites, excavate to formation level, import and place fill in controlled layers, grade with motor graders and compact with rollers to the density the design requires.",
+        ar: "كل طريق متين يبدأ بأعمال ترابية سليمة. نجهّز المواقع ونزيل الطبقة السطحية ونحفر حتى منسوب التأسيس، ونورّد الردم ونفرشه على طبقات مضبوطة، ونسوّيه بالجريدر وندمكه بالرصّات حتى الكثافة المطلوبة."
+      },
+      points: [
+        {
+          en: "Site clearing and stripping",
+          ar: "تنظيف الموقع وإزالة الطبقة السطحية"
+        },
+        {
+          en: "Cut-and-fill to design levels",
+          ar: "حفر وردم حتى المناسيب التصميمية"
+        },
+        {
+          en: "Motor grader levelling",
+          ar: "تسوية بالجريدر"
+        },
+        {
+          en: "Field density testing",
+          ar: "فحص الكثافة الحقلي"
+        }
+      ],
+      steps: [
+        {
+          en: "Clearing",
+          ar: "التنظيف"
+        },
+        {
+          en: "Excavation / filling",
+          ar: "الحفر / الردم"
+        },
+        {
+          en: "Grading",
+          ar: "التسوية"
+        },
+        {
+          en: "Compaction & test",
+          ar: "الدمك والفحص"
+        }
+      ]
     },
     {
-      icon: 'pipe',
+      slug: "infrastructure",
+      icon: "pipe",
       img: photo(9),
-      t: { en: 'Infrastructure Works', ar: 'أعمال البنية التحتية' },
-      d: { en: 'Utility corridors, drainage and supporting infrastructure that complete your road project.', ar: 'ممرات الخدمات وتصريف المياه والبنية الداعمة التي تكمل مشروع الطريق.' },
+      photos: [
+        photo(9),
+        photo(18),
+        photo(8)
+      ],
+      t: {
+        en: "Infrastructure Works",
+        ar: "أعمال البنية التحتية"
+      },
+      d: {
+        en: "Utility corridors, drainage and supporting infrastructure that complete your road project.",
+        ar: "ممرات الخدمات وتصريف المياه والبنية الداعمة التي تكمل مشروع الطريق."
+      },
+      long: {
+        en: "Roads need what runs beneath and beside them. We excavate and backfill trenches for utility ducts, stormwater pipes and manholes, and coordinate with service authorities so the pavement above is built on properly compacted ground.",
+        ar: "تحتاج الطرق إلى ما يمر أسفلها وبجانبها. نحفر ونردم الخنادق لمواسير الخدمات وتصريف مياه الأمطار والمناهل، وننسّق مع جهات الخدمات ليُبنى الرصف على تربة مدموكة بشكل سليم."
+      },
+      points: [
+        {
+          en: "Utility duct banks and crossings",
+          ar: "مسارات مواسير الخدمات والعبّارات"
+        },
+        {
+          en: "Stormwater drainage and manholes",
+          ar: "تصريف مياه الأمطار والمناهل"
+        },
+        {
+          en: "Trench backfill and reinstatement",
+          ar: "ردم الخنادق وإعادة السفلتة"
+        },
+        {
+          en: "Coordination with service authorities",
+          ar: "التنسيق مع جهات الخدمات"
+        }
+      ],
+      steps: [
+        {
+          en: "Trench setting-out",
+          ar: "توقيع الخنادق"
+        },
+        {
+          en: "Pipe / duct laying",
+          ar: "تمديد المواسير"
+        },
+        {
+          en: "Backfill & compaction",
+          ar: "الردم والدمك"
+        },
+        {
+          en: "Surface reinstatement",
+          ar: "إعادة السطح"
+        }
+      ]
     },
+    {
+      slug: "road-supplies",
+      icon: "cone",
+      img: photo(7),
+      photos: [
+        photo(7),
+        photo(13)
+      ],
+      t: {
+        en: "Road Supplies",
+        ar: "مستلزمات الطرق"
+      },
+      d: {
+        en: "Supply and installation of road safety and finishing materials, signage and road furniture.",
+        ar: "توريد وتركيب مواد السلامة والتشطيب واللوحات الإرشادية وتجهيزات الطرق."
+      },
+      long: {
+        en: "We supply and install the items that make a road safe and complete: traffic cones and barriers, signage, speed humps, reflective studs and finishing materials – for our own projects or as a stand-alone supply.",
+        ar: "نورّد ونركّب كل ما يجعل الطريق آمناً ومكتملاً: المخاريط والحواجز المرورية واللوحات والمطبات والعيون العاكسة ومواد التشطيب – لمشاريعنا أو كتوريد مستقل."
+      },
+      points: [
+        {
+          en: "Barriers, cones and delineators",
+          ar: "حواجز ومخاريط وعواكس"
+        },
+        {
+          en: "Road signs and posts",
+          ar: "لوحات إرشادية وأعمدتها"
+        },
+        {
+          en: "Speed humps and reflective studs",
+          ar: "مطبات وعيون عاكسة"
+        },
+        {
+          en: "Supply-only or supply-and-install",
+          ar: "توريد فقط أو توريد وتركيب"
+        }
+      ],
+      steps: [
+        {
+          en: "Requirement review",
+          ar: "دراسة المتطلبات"
+        },
+        {
+          en: "Material supply",
+          ar: "التوريد"
+        },
+        {
+          en: "Installation",
+          ar: "التركيب"
+        },
+        {
+          en: "Inspection",
+          ar: "الفحص"
+        }
+      ]
+    },
+    {
+      slug: "road-maintenance",
+      icon: "gear",
+      img: photo(29),
+      photos: [
+        photo(29),
+        photo(30),
+        photo(12)
+      ],
+      t: {
+        en: "Road Maintenance & Rehabilitation",
+        ar: "صيانة الطرق وإعادة التأهيل"
+      },
+      d: {
+        en: "Pothole repair, patching, milling and resurfacing that extend the life of existing roads.",
+        ar: "إصلاح الحفر والترقيع والكشط وإعادة التغطية لإطالة عمر الطرق القائمة."
+      },
+      long: {
+        en: "Existing roads deteriorate under heat and heavy traffic. We repair potholes and failed sections, mill damaged surfaces, re-level and resurface – restoring safety and ride quality at a fraction of the cost of rebuilding.",
+        ar: "تتدهور الطرق القائمة بفعل الحرارة والأحمال الثقيلة. نصلح الحفر والمقاطع المتضررة، ونكشط الأسطح التالفة ونعيد تسويتها وتغطيتها – فنعيد الأمان وراحة القيادة بتكلفة أقل بكثير من إعادة الإنشاء."
+      },
+      points: [
+        {
+          en: "Pothole and failed-area repair",
+          ar: "إصلاح الحفر والمقاطع المتضررة"
+        },
+        {
+          en: "Milling and overlay",
+          ar: "الكشط والتغطية بطبقة جديدة"
+        },
+        {
+          en: "Crack sealing",
+          ar: "معالجة التشققات"
+        },
+        {
+          en: "Night / off-peak working on request",
+          ar: "العمل ليلاً أو خارج أوقات الذروة عند الطلب"
+        }
+      ],
+      steps: [
+        {
+          en: "Condition survey",
+          ar: "فحص حالة الطريق"
+        },
+        {
+          en: "Cutting / milling",
+          ar: "القطع / الكشط"
+        },
+        {
+          en: "Patch or overlay",
+          ar: "الترقيع أو التغطية"
+        },
+        {
+          en: "Compaction & reopening",
+          ar: "الدمك وإعادة الفتح"
+        }
+      ]
+    },
+    {
+      slug: "line-marking-safety",
+      icon: "cone",
+      img: photo(30),
+      photos: [
+        photo(30),
+        photo(28)
+      ],
+      t: {
+        en: "Line Marking & Traffic Safety",
+        ar: "الدهانات المرورية والسلامة"
+      },
+      d: {
+        en: "Thermoplastic and paint line marking, arrows, crossings and traffic-safety installations.",
+        ar: "دهانات الخطوط الحرارية والعادية والأسهم وعبور المشاة وتجهيزات السلامة المرورية."
+      },
+      long: {
+        en: "Clear markings turn a new surface into a safe road. We set out and apply lane lines, edge lines, arrows, pedestrian crossings and parking bays to the approved layout, with reflective materials for night visibility.",
+        ar: "الدهانات الواضحة تحوّل السطح الجديد إلى طريق آمن. نوقّع وننفّذ خطوط المسارات والحواف والأسهم وعبور المشاة ومواقف السيارات وفق المخطط المعتمد، بمواد عاكسة لوضوح الرؤية ليلاً."
+      },
+      points: [
+        {
+          en: "Lane, edge and centre lines",
+          ar: "خطوط المسارات والحواف والمنتصف"
+        },
+        {
+          en: "Pedestrian crossings and arrows",
+          ar: "عبور المشاة والأسهم"
+        },
+        {
+          en: "Parking bay marking",
+          ar: "تخطيط مواقف السيارات"
+        },
+        {
+          en: "Reflective materials",
+          ar: "مواد عاكسة"
+        }
+      ],
+      steps: [
+        {
+          en: "Layout & pre-marking",
+          ar: "التخطيط والتعليم المسبق"
+        },
+        {
+          en: "Surface preparation",
+          ar: "تجهيز السطح"
+        },
+        {
+          en: "Application",
+          ar: "التنفيذ"
+        },
+        {
+          en: "Curing & protection",
+          ar: "التجفيف والحماية"
+        }
+      ]
+    },
+    {
+      slug: "parking-yards",
+      icon: "pin",
+      img: photo(18),
+      photos: [
+        photo(18),
+        photo(9),
+        photo(8),
+        photo(4)
+      ],
+      t: {
+        en: "Parking Lots & Industrial Yards",
+        ar: "المواقف والساحات الصناعية"
+      },
+      d: {
+        en: "Heavy-duty paving for warehouses, factories, logistics yards and commercial parking.",
+        ar: "سفلتة للأحمال الثقيلة للمستودعات والمصانع والساحات اللوجستية والمواقف التجارية."
+      },
+      long: {
+        en: "Yards that carry trucks need a stronger pavement than a car park. We design the build-up around your loads, set falls for drainage, and pave and mark large areas efficiently – as seen at the warehouse and factory yards we have completed in Makkah.",
+        ar: "الساحات التي تتحمل الشاحنات تحتاج رصفاً أقوى من مواقف السيارات. نضبط طبقات الرصف حسب أحمالكم ونحدد ميول التصريف وننفّذ المساحات الكبيرة بكفاءة – كما في ساحات المستودعات والمصانع التي أنجزناها في مكة المكرمة."
+      },
+      points: [
+        {
+          en: "Heavy-vehicle pavement build-ups",
+          ar: "طبقات رصف للمركبات الثقيلة"
+        },
+        {
+          en: "Drainage falls and gullies",
+          ar: "ميول ومصارف تصريف"
+        },
+        {
+          en: "Bays, lines and wheel stops",
+          ar: "مواقف وخطوط ومصدّات"
+        },
+        {
+          en: "Fast turnaround on large areas",
+          ar: "سرعة إنجاز للمساحات الكبيرة"
+        }
+      ],
+      steps: [
+        {
+          en: "Area survey",
+          ar: "مسح المساحة"
+        },
+        {
+          en: "Base preparation",
+          ar: "تجهيز الأساس"
+        },
+        {
+          en: "Paving",
+          ar: "الفرش"
+        },
+        {
+          en: "Marking & hand-over",
+          ar: "الدهان والتسليم"
+        }
+      ]
+    },
+    {
+      slug: "base-subbase",
+      icon: "excavator",
+      img: photo(21),
+      photos: [
+        photo(21),
+        photo(22),
+        photo(5)
+      ],
+      t: {
+        en: "Subbase & Base Courses",
+        ar: "طبقات التأسيس والأساس"
+      },
+      d: {
+        en: "Aggregate subbase and base layers, placed, graded and compacted to specification.",
+        ar: "طبقات تأسيس وأساس من الركام تُفرش وتُسوّى وتُدمك وفق المواصفات."
+      },
+      long: {
+        en: "The strength of a road lies in its foundation. We supply, spread, grade and compact aggregate subbase and base courses in controlled layers, testing moisture and density so the asphalt above has a stable platform.",
+        ar: "قوة الطريق في أساسه. نورّد الركام ونفرشه ونسوّيه وندمكه كطبقات تأسيس وأساس مضبوطة، مع فحص الرطوبة والكثافة ليستند الأسفلت إلى قاعدة مستقرة."
+      },
+      points: [
+        {
+          en: "Aggregate supply and spreading",
+          ar: "توريد الركام وفرشه"
+        },
+        {
+          en: "Grader-finished levels",
+          ar: "مناسيب مُنهاة بالجريدر"
+        },
+        {
+          en: "Moisture and density control",
+          ar: "ضبط الرطوبة والكثافة"
+        },
+        {
+          en: "Stabilised bases on request",
+          ar: "طبقات مثبّتة عند الطلب"
+        }
+      ],
+      steps: [
+        {
+          en: "Material approval",
+          ar: "اعتماد المواد"
+        },
+        {
+          en: "Spreading",
+          ar: "الفرش"
+        },
+        {
+          en: "Grading",
+          ar: "التسوية"
+        },
+        {
+          en: "Compaction & test",
+          ar: "الدمك والفحص"
+        }
+      ]
+    },
+    {
+      slug: "surface-treatment",
+      icon: "asphalt",
+      img: photo(14),
+      photos: [
+        photo(14),
+        photo(7),
+        photo(11)
+      ],
+      t: {
+        en: "Prime Coat & Surface Treatment",
+        ar: "الرش البيتوميني ومعالجة الأسطح"
+      },
+      d: {
+        en: "Bitumen prime and tack coats and surface treatments applied with our own distributor truck.",
+        ar: "طبقات الرش والالتصاق البيتومينية ومعالجة الأسطح بشاحنة الرش الخاصة بنا."
+      },
+      long: {
+        en: "Our bitumen distributor applies prime coat on bases and tack coat between asphalt layers at a controlled rate, ensuring layers bond and water cannot penetrate – a small step that makes a big difference to pavement life.",
+        ar: "تقوم شاحنة رش البيتومين لدينا برش طبقة البرايم على الأسس وطبقة الالتصاق بين طبقات الأسفلت بمعدل مضبوط، لضمان تماسك الطبقات ومنع تسرب المياه – خطوة صغيرة تُحدث فرقاً كبيراً في عمر الرصف."
+      },
+      points: [
+        {
+          en: "Prime coat on granular bases",
+          ar: "طبقة البرايم على الأسس الركامية"
+        },
+        {
+          en: "Tack coat between lifts",
+          ar: "طبقة الالتصاق بين الطبقات"
+        },
+        {
+          en: "Controlled application rate",
+          ar: "معدل رش مضبوط"
+        },
+        {
+          en: "Own distributor truck",
+          ar: "شاحنة رش بيتومين خاصة"
+        }
+      ],
+      steps: [
+        {
+          en: "Surface cleaning",
+          ar: "تنظيف السطح"
+        },
+        {
+          en: "Spraying",
+          ar: "الرش"
+        },
+        {
+          en: "Curing",
+          ar: "التشبّع والتجفيف"
+        },
+        {
+          en: "Paving",
+          ar: "الفرش"
+        }
+      ]
+    },
+    {
+      slug: "equipment-rental",
+      icon: "gear",
+      img: photo(13),
+      photos: [
+        photo(13),
+        photo(14),
+        photo(15),
+        photo(16)
+      ],
+      t: {
+        en: "Equipment Hire with Operators",
+        ar: "تأجير المعدات مع مشغّلين"
+      },
+      d: {
+        en: "Pavers, rollers, graders, loaders and tipper trucks available with experienced operators.",
+        ar: "فرادات ورصّات وجريدرات ولودرات وقلابات متاحة مع مشغّلين ذوي خبرة."
+      },
+      long: {
+        en: "Need machines rather than a full contract? Hire our paving and compaction equipment with experienced operators, by the day, week or project, mobilised to your site on our own lowbed.",
+        ar: "هل تحتاج المعدات بدلاً من عقد متكامل؟ استأجر معدات الفرش والدمك لدينا مع مشغّلين ذوي خبرة، يومياً أو أسبوعياً أو للمشروع، مع نقلها إلى موقعكم بالشاحنة المسطحة الخاصة بنا."
+      },
+      points: [
+        {
+          en: "Vögele tracked paver",
+          ar: "فرادة Vögele مجنزرة"
+        },
+        {
+          en: "Tandem and pneumatic rollers",
+          ar: "رصّات ثنائية وهوائية"
+        },
+        {
+          en: "Skid-steer loader and tippers",
+          ar: "لودر صغير وقلابات"
+        },
+        {
+          en: "Transport to site included",
+          ar: "النقل إلى الموقع متضمن"
+        }
+      ],
+      steps: [
+        {
+          en: "Request",
+          ar: "الطلب"
+        },
+        {
+          en: "Quotation",
+          ar: "عرض السعر"
+        },
+        {
+          en: "Mobilisation",
+          ar: "النقل للموقع"
+        },
+        {
+          en: "Operation & support",
+          ar: "التشغيل والدعم"
+        }
+      ]
+    }
   ],
 };
 
@@ -468,7 +1148,26 @@ export const scenes = {
   ],
 };
 
-export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes };
+export const work3d = {
+  title: { en: "Our Work in 3D", ar: "أعمالنا بتقنية ثلاثية الأبعاد" },
+  sub: { en: "Real photos from our Makkah sites – drag, click or let it play.", ar: "صور حقيقية من مواقعنا في مكة – اسحب أو انقر أو دعها تعمل تلقائياً." },
+  live: { en: "ON SITE", ar: "من الموقع" },
+  captions: [
+    { en: "Paving the yard of a new logistics warehouse", ar: "سفلتة ساحة مستودع لوجستي جديد" },
+    { en: "Motor grader and roller on a Makkah road base", ar: "جريدر ورصّة على طبقة أساس طريق في مكة" },
+    { en: "Compaction train at work", ar: "منظومة الدمك أثناء العمل" },
+    { en: "Our crew at the end of a paving shift", ar: "فريقنا في نهاية وردية السفلتة" },
+    { en: "Safety-first teams on every site", ar: "فرق تلتزم بالسلامة في كل موقع" },
+    { en: "The paving crew with the Vögele paver", ar: "فريق السفلتة مع فرادة Vögele" },
+    { en: "Crew and paver on site", ar: "الفريق والفرادة في الموقع" },
+    { en: "Dynamic Core on site", ar: "دايناميك كور في الموقع" },
+    { en: "A smooth, even asphalt mat", ar: "طبقة أسفلت ناعمة ومتساوية" },
+    { en: "Rollers on fresh asphalt", ar: "رصّات على الأسفلت الجديد" },
+    { en: "The full paving train in action", ar: "منظومة السفلتة الكاملة أثناء العمل" },
+  ],
+};
+
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

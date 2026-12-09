@@ -6,7 +6,10 @@ import Layers3D from '../components/Layers3D.jsx';
 import Faq from '../components/Faq.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Tilt from '../components/Tilt.jsx';
 import Icon from '../components/Icon.jsx';
+
+export const svcSlug = (s, i) => s.slug || `service-${i + 1}`;
 
 export default function Services() {
   const { t } = useLang();
@@ -14,17 +17,22 @@ export default function Services() {
     <>
       <PageHero data={services.title} sub={services.sub} />
       <section className="section">
-        <div className="container svc-rows">
+        <div className="container svc-cards">
           {services.items.map((s, i) => (
-            <Reveal key={i} className={`svc-row ${i % 2 ? 'alt' : ''}`}>
-              <div className="svc-visual">
-                <div className="orb photo" style={{ backgroundImage: `url(${s.img})` }}><span className="orb-ic"><Icon name={s.icon} size={26} /></span></div>
-                <span className="svc-bignum">0{i + 1}</span>
-              </div>
-              <div className="svc-body">
-                <h3>{t(s.t)}</h3>
-                <p>{t(s.d)}</p>
-              </div>
+            <Reveal key={i} delay={(i % 3) * 80}>
+              <Tilt max={5} className="svc-tile">
+                <Link to={`/services/${svcSlug(s, i)}`} className="svc-tile-in">
+                  <div className="svc-tile-img" style={{ backgroundImage: `url(${s.img})` }}>
+                    <span className="svc-tile-ic"><Icon name={s.icon} size={26} /></span>
+                    <span className="svc-tile-no">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div className="svc-tile-body">
+                    <h3>{t(s.t)}</h3>
+                    <p>{t(s.d)}</p>
+                    <span className="svc-more">{t(services.ui.details)} <Icon name="arrow" size={16} className="flip" /></span>
+                  </div>
+                </Link>
+              </Tilt>
             </Reveal>
           ))}
         </div>

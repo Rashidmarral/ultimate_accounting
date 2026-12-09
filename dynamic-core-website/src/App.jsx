@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { useRef, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { LangProvider } from './lang.jsx';
 import Header from './components/Header.jsx';
@@ -9,10 +9,22 @@ import Services from './pages/Services.jsx';
 import Projects from './pages/Projects.jsx';
 import Equipment from './pages/Equipment.jsx';
 import Credentials from './pages/Credentials.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
+import WhatsAppFab from './components/WhatsAppFab.jsx';
 import Quote from './pages/Quote.jsx';
 import Contact from './pages/Contact.jsx';
 
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+
+function ScrollBar() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const on = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); if (ref.current) ref.current.style.transform = `scaleX(${p})`; };
+    on(); window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  return <div className="scrollbar" ref={ref} />;
+}
 
 function Shell() {
   const { pathname } = useLocation();
@@ -27,6 +39,7 @@ function Shell() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/equipment" element={<Equipment />} />
           <Route path="/credentials" element={<Credentials />} />
@@ -36,6 +49,8 @@ function Shell() {
         </Routes>
       </main>
       <Footer />
+      <WhatsAppFab />
+      <ScrollBar />
     </>
   );
 }

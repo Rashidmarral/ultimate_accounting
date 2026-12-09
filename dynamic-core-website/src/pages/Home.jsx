@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
 import { home, services, why, ui, process, sectors, projectsPreview } from '../content.js';
+import { svcSlug } from './Services.jsx';
 import Tilt from '../components/Tilt.jsx';
 import VideoBlock from '../components/VideoBlock.jsx';
 import Layers3D from '../components/Layers3D.jsx';
+import Work3D from '../components/Work3D.jsx';
 import RoadScenes from '../components/RoadScenes.jsx';
 import Faq from '../components/Faq.jsx';
 import Cube3D from '../components/Cube3D.jsx';
@@ -51,12 +53,13 @@ export default function Home() {
         <div className="container">
           <Reveal><SectionTitle data={home.servicesTitle} /></Reveal>
           <div className="svc-grid">
-            {services.items.map((s, i) => (
-              <Reveal key={i} delay={i * 70}><Tilt className="svc-card glass">
+            {services.items.slice(0, 6).map((s, i) => (
+              <Reveal key={i} delay={i * 70}><Tilt className="svc-card glass"><Link to={`/services/${svcSlug(s, i)}`} className="svc-card-link">
                 <div className="svc-ic"><Icon name={s.icon} size={30} /></div>
                 <h3>{t(s.t)}</h3>
                 <p>{t(s.d)}</p>
-              </Tilt></Reveal>
+                <span className="svc-more light">{t(services.ui.details)} <Icon name="arrow" size={16} className="flip" /></span>
+              </Link></Tilt></Reveal>
             ))}
           </div>
           <div className="center-btn"><Link to="/services" className="btn btn-ghost">{t(ui.cta.services)} <Icon name="arrow" size={18} className="flip" /></Link></div>
@@ -100,6 +103,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Work3D />
       <RoadScenes />
       <VideoBlock />
 
