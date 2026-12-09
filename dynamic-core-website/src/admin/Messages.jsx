@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api, getToken } from '../api.js';
 
 export default function Messages({ onChange }) {
   const [list, setList] = useState(null);
@@ -18,6 +18,12 @@ export default function Messages({ onChange }) {
     await api(`/admin/messages/${m.id}`, { method: 'DELETE', auth: true });
     sync(list.filter((x) => x.id !== m.id));
   };
+  const dlCv = async (m) => {
+    const r = await fetch(`/api/admin/messages/${m.id}/cv`, { headers: { Authorization: `Bearer ${getToken()}` } });
+    if (!r.ok) { alert('CV not found'); return; }
+    const url = URL.createObjectURL(await r.blob());
+    const a = document.createElement('a'); a.href = url; a.download = `CV-${m.name.replace(/[^\w]+/g, '_')}`; a.click(); URL.revokeObjectURL(url);
+  };
   const toggle = (m) => { setOpen(open === m.id ? null : m.id); if (!m.read_at) mark(m, true); };
 
   return (
@@ -29,7 +35,7 @@ export default function Messages({ onChange }) {
         {(list || []).map((m) => (
           <div key={m.id} className={`msg-item ${m.read_at ? '' : 'unread'} ${open === m.id ? 'open' : ''}`}>
             <button className="msg-head" onClick={() => toggle(m)}>
-              <b>{m.type === 'quote' && <em className="q-badge">QUOTE</em>}{m.name}</b>
+              <b>{m.type === 'quote' && <em className="q-badge">QUOTE</em>}{m.type === 'career' && <em className="q-badge career">CAREER</em>}{m.name}</b>
               <span>{(m.message || (m.details && Object.values(m.details).flat().join(' · ')) || '').slice(0, 90)}</span>
               <time>{new Date(m.created_at).toLocaleString()}</time>
             </button>
@@ -48,6 +54,7 @@ export default function Messages({ onChange }) {
                   {m.phone && <a href={`https://wa.me/${m.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a>}
                 </div>
                 <div className="msg-act">
+                  {m.has_attachment && <button className="adm-btn" onClick={() => dlCv(m)}>⬇ Download CV</button>}
                   <button className="adm-btn" onClick={() => mark(m, !m.read_at)}>{m.read_at ? 'Mark unread' : 'Mark read'}</button>
                   <button className="adm-btn ghost danger" onClick={() => remove(m)}>Delete</button>
                 </div>

@@ -84,4 +84,48 @@ class SiteController extends Controller
         }
         return response()->json(['ok' => true]);
     }
+
+    // Job application (careers page). The CV is stored privately (not in public/) and is only
+    // downloadable by the logged-in admin.
+    public function career(Request $r)
+    {
+        if ($r->filled('website')) {
+            return response()->json(['ok' => true]);
+        }
+        $d = $r->validate([
+            'name' => 'required|string|max:150',
+            'phone' => 'required|string|max:60',
+            'email' => 'nullable|email|max:190',
+            'position' => 'required|string|max:190',
+            'experience' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:100',
+            'message' => 'nullable|string|max:4000',
+            'cv' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+        ]);
+        $path = null;
+        if ($r->hasFile('cv')) {
+            $path = $r->file('cv')->storeAs('cv', \Illuminate\Support\Str::random(32) . '.' . strtolower($r->file('cv')->getClientOriginalExtension()), 'local');
+        }
+        $details = array_filter(['Position' => $d['position'], 'Experience' => $d['experience'] ?? null, 'City' => $d['city'] ?? null, 'CV' => $path ? 'attached' : null]);
+        $msg = Message::create([
+            'type' => 'career',
+            'name' => $d['name'],
+            'email' => $d['email'] ?? null,
+            'phone' => $d['phone'],
+            'message' => $d['message'] ?? '',
+            'details' => $details,
+            'attachment' => $path,
+            'ip' => $r->ip(),
+        ]);
+
+        $to = Setting::getJson('content')['company']['email'] ?? null;
+        if ($to && config('mail.default') !== 'log') {
+            try {
+                Mail::raw("New job application\n\nName: {$msg->name}\nPhone: {$msg->phone}\nEmail: {$msg->email}\nPosition: {$d['position']}\nExperience: " . ($d['experience'] ?? '-') . "\n\n{$msg->message}\n\n(CV: open the admin panel › Messages)", fn ($m) => $m->to($to)->subject('Job application – ' . $msg->name));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+        return response()->json(['ok' => true]);
+    }
 }

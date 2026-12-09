@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 // ── Public
 Route::get('/site', [SiteController::class, 'show']);
 Route::post('/contact', [SiteController::class, 'contact'])->middleware('throttle:6,1');
+Route::post('/careers', [SiteController::class, 'career'])->middleware('throttle:5,1');
 Route::post('/quote', [SiteController::class, 'quote'])->middleware('throttle:6,1');
 Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 
@@ -35,5 +36,6 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::get('/stats', [MessageController::class, 'stats']);
     Route::get('/messages', [MessageController::class, 'index']);
     Route::patch('/messages/{message}', [MessageController::class, 'read']);
+    Route::get('/messages/{message}/cv', [MessageController::class, 'cv']);
     Route::delete('/messages/{message}', [MessageController::class, 'destroy']);
 });

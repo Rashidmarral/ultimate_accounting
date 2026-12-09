@@ -11,6 +11,7 @@ export const ui = {
     equipment: { en: 'Equipment', ar: 'المعدات' },
     credentials: { en: 'Credentials', ar: 'الشهادات' },
     quote: { en: 'Get a Quote', ar: 'عرض سعر' },
+    careers: { en: 'Careers', ar: 'الوظائف' },
     contact: { en: 'Contact', ar: 'تواصل معنا' },
   },
   cta: {
@@ -1483,8 +1484,8 @@ export const legal = {
           ar: "ملفات تعريف الارتباط"
         },
         p: {
-          en: "The site stores only your language choice in your browser. No tracking cookies are used.",
-          ar: "يخزّن الموقع اختيارك للغة فقط في متصفحك. لا تُستخدم ملفات تتبع."
+          en: "The site stores your language choice in your browser. If analytics is enabled, anonymous analytics cookies (for example Google Analytics) are set only after you accept them in the cookie banner. You can change your choice at any time from Cookie settings in the footer.",
+          ar: "يخزّن الموقع اختيارك للغة في متصفحك. وإذا كانت التحليلات مفعّلة فلا تُضبط ملفات التحليلات المجهولة (مثل Google Analytics) إلا بعد موافقتك عليها في شريط الكوكيز، ويمكنك تغيير اختيارك في أي وقت من إعدادات الكوكيز في أسفل الصفحة."
         }
       }
     ]
@@ -1597,6 +1598,7 @@ export const seo = {
     ar: " | دايناميك كور"
   },
   pages: {
+    careers: { title: { en: "Careers", ar: "الوظائف" }, desc: { en: "Join Dynamic Core – open positions and CV submission for road construction professionals in Makkah.", ar: "انضم إلى دايناميك كور – الوظائف الشاغرة وإرسال السيرة الذاتية لمحترفي إنشاء الطرق في مكة المكرمة." } },
     home: {
       title: {
         en: "Home",
@@ -1700,7 +1702,180 @@ export const seo = {
   }
 };
 
-export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d, trust, cases, legal, seo };
+export const tracking = {
+  ga4: "",
+  metaPixel: "",
+  ui: {
+    title: {
+      en: "Cookies & analytics",
+      ar: "ملفات الارتباط والتحليلات"
+    },
+    text: {
+      en: "We use anonymous analytics cookies to understand how the site is used and improve it. They are only set if you accept.",
+      ar: "نستخدم ملفات تحليلات مجهولة لفهم استخدام الموقع وتحسينه. لا تُفعَّل إلا بموافقتك."
+    },
+    accept: {
+      en: "Accept",
+      ar: "موافق"
+    },
+    reject: {
+      en: "Decline",
+      ar: "رفض"
+    },
+    settings: {
+      en: "Cookie settings",
+      ar: "إعدادات الكوكيز"
+    }
+  }
+};
+
+export const careers = {
+  title: {
+    en: "Careers",
+    ar: "الوظائف"
+  },
+  sub: {
+    en: "Build the Kingdom’s roads with us.",
+    ar: "ابنِ طرق المملكة معنا."
+  },
+  intro: {
+    en: "Dynamic Core is growing. We are looking for engineers, foremen, equipment operators and skilled crews who take pride in safe, quality work.",
+    ar: "تنمو دايناميك كور باستمرار، ونبحث عن مهندسين ومشرفين ومشغّلي معدات وفرق ماهرة تعتز بالعمل الآمن والجودة."
+  },
+  whyTitle: {
+    en: "Why work with us",
+    ar: "لماذا تعمل معنا"
+  },
+  why: [
+    {
+      icon: "shield",
+      t: {
+        en: "Safety first",
+        ar: "السلامة أولاً"
+      },
+      d: {
+        en: "Proper PPE, briefings and supervision on every site.",
+        ar: "معدات وقاية وإحاطات وإشراف في كل موقع."
+      }
+    },
+    {
+      icon: "gear",
+      t: {
+        en: "Modern equipment",
+        ar: "معدات حديثة"
+      },
+      d: {
+        en: "Work with Vögele pavers and modern rollers.",
+        ar: "اعمل على فرادات Vögele ورصّات حديثة."
+      }
+    },
+    {
+      icon: "team",
+      t: {
+        en: "Real growth",
+        ar: "نمو حقيقي"
+      },
+      d: {
+        en: "A young company where good people grow quickly.",
+        ar: "شركة ناشئة ينمو فيها أصحاب الكفاءة بسرعة."
+      }
+    },
+    {
+      icon: "pin",
+      t: {
+        en: "Based in Makkah",
+        ar: "مقرنا في مكة"
+      },
+      d: {
+        en: "Projects across Makkah Province.",
+        ar: "مشاريع في أنحاء منطقة مكة المكرمة."
+      }
+    }
+  ],
+  openingsTitle: {
+    en: "Open positions",
+    ar: "الوظائف المتاحة"
+  },
+  openings: [
+    { t: { en: "", ar: "" }, loc: { en: "", ar: "" }, type: { en: "", ar: "" }, d: { en: "", ar: "" }, req: [ { en: "", ar: "" } ] }
+  ],
+  ui: {
+    apply: {
+      en: "Apply now",
+      ar: "قدّم الآن"
+    },
+    formTitle: {
+      en: "Apply or send your CV",
+      ar: "قدّم أو أرسل سيرتك الذاتية"
+    },
+    position: {
+      en: "Position",
+      ar: "الوظيفة"
+    },
+    general: {
+      en: "General application",
+      ar: "طلب عام"
+    },
+    name: {
+      en: "Full name",
+      ar: "الاسم الكامل"
+    },
+    phone: {
+      en: "Mobile number",
+      ar: "رقم الجوال"
+    },
+    email: {
+      en: "Email (optional)",
+      ar: "البريد الإلكتروني (اختياري)"
+    },
+    exp: {
+      en: "Years of experience",
+      ar: "سنوات الخبرة"
+    },
+    city: {
+      en: "Current city",
+      ar: "المدينة الحالية"
+    },
+    cv: {
+      en: "CV (PDF or Word, max 5 MB)",
+      ar: "السيرة الذاتية (PDF أو Word، حتى 5 ميجا)"
+    },
+    msg: {
+      en: "Tell us about yourself",
+      ar: "عرّفنا بنفسك"
+    },
+    send: {
+      en: "Send application",
+      ar: "إرسال الطلب"
+    },
+    okTitle: {
+      en: "Application received – thank you!",
+      ar: "تم استلام طلبك – شكراً لك!"
+    },
+    okText: {
+      en: "Our team will review it and contact you if there is a suitable role.",
+      ar: "سيراجع فريقنا طلبك ويتواصل معك عند توفر وظيفة مناسبة."
+    },
+    none: {
+      en: "There are no open positions right now – but we always welcome strong CVs.",
+      ar: "لا توجد وظائف شاغرة حالياً – لكننا نرحب دائماً بالسير الذاتية المميزة."
+    },
+    hiring: {
+      en: "We are hiring",
+      ar: "نحن نوظّف"
+    },
+    view: {
+      en: "View open positions",
+      ar: "عرض الوظائف"
+    },
+    req: {
+      en: "Requirements",
+      ar: "المتطلبات"
+    }
+  }
+};
+
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d, trust, cases, legal, seo, tracking, careers };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

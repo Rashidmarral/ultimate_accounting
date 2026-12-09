@@ -19,8 +19,17 @@ class MessageController extends Controller
         return response()->json($message);
     }
 
+    public function cv(Message $message)
+    {
+        abort_unless($message->attachment && !str_contains($message->attachment, '..') && \Storage::disk('local')->exists($message->attachment), 404);
+        return \Storage::disk('local')->download($message->attachment, 'CV-' . \Illuminate\Support\Str::slug($message->name) . '.' . pathinfo($message->attachment, PATHINFO_EXTENSION));
+    }
+
     public function destroy(Message $message)
     {
+        if ($message->attachment) {
+            \Storage::disk('local')->delete($message->attachment);
+        }
         $message->delete();
         return response()->json(['ok' => true]);
     }

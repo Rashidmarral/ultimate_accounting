@@ -18,6 +18,8 @@ import NotFound from './pages/NotFound.jsx';
 import CompanyProfile from './pages/CompanyProfile.jsx';
 import Seo from './components/Seo.jsx';
 import Quote from './pages/Quote.jsx';
+import Careers from './pages/Careers.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
 import Contact from './pages/Contact.jsx';
 
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -48,6 +50,7 @@ function Shell() {
     <>
       <a href="#main" className="skip">{t(legal.ui.skip)}</a>
       <Seo />
+      <CookieBanner />
       <Header />
       <main id="main">
         <Routes>
@@ -60,6 +63,7 @@ function Shell() {
           <Route path="/credentials" element={<Credentials />} />
           <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
           <Route path="*" element={<NotFound />} />
