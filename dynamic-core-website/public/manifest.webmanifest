@@ -1,0 +1,12 @@
+{
+  "name": "Dynamic Core Contracting Company",
+  "short_name": "Dynamic Core",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140c0c",
+  "theme_color": "#231818",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
