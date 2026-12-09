@@ -67,3 +67,6 @@ see `static-hosting/` for `.htaccess` / `_redirects`.
 - **Privacy / Terms:** expanded to cover job applications, reviews, retention, security, transfers outside the Kingdom (analytics) and SDAIA complaints under the PDPL. This is a good-faith template, not legal advice: have a Saudi lawyer review it before launch and edit it in admin → *Privacy & Terms*.
 - **Analytics:** create a Google Analytics 4 property, copy the Measurement ID (`G-…`) into admin → *SEO / Google* → Tracking. The dashboard shows whether it is set up.
 - After pulling: `php artisan migrate --force`, then `npm run build:deploy`.
+
+## Using MySQL instead of SQLite
+In `backend/.env` set `DB_CONNECTION=mysql` and uncomment/fill `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (put the password in quotes if it contains `#` or spaces). Create the empty database first, then run `php artisan config:clear`, `php artisan db:show` (must say MySQL) and `php artisan migrate --force`. Data already saved in the SQLite file is not copied over.
