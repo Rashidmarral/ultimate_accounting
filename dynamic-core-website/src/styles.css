@@ -860,3 +860,4 @@ body:has(.prof) { background: #fff; margin: 0; } body:has(.prof) .wa-fab, body:h
 .careers-form select { width: 100%; padding: 15px 18px; border-radius: 12px; border: 1.5px solid #d9ccbb; background: #fff; }
 .file-in { display: grid; gap: 6px; font-size: .88rem; color: #5b616c; }
 .file-in input { padding: 12px !important; }
+.tc-status { margin: 6px 0 4px; color: #e7d9b8; font-weight: 600; max-width: 460px; }

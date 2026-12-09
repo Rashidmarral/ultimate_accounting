@@ -13,7 +13,7 @@ export default function Trust({ only }) {
   const clients = trust.clients.filter((c) => has(c.name) || c.logo);
   const voices = trust.testimonials.filter((v) => has(v.quote));
   const hse = trust.hse.filter((h) => h.value);
-  const showClass = !!(k.grade || k.number);
+  const showClass = !!(k.grade || k.number || has(k.status));
   const show = (n) => !only || only === n;
   if (!(showClass || certs.length || clients.length || voices.length || hse.length)) return null;
 
@@ -29,6 +29,7 @@ export default function Trust({ only }) {
                 <span className="tc-ic"><Icon name="licence" size={30} /></span>
                 <div>
                   <b>{t(U.classification)}</b>
+                  {!k.grade && !k.number && has(k.status) && <p className="tc-status">{t(k.status)}</p>}
                   <div className="tc-grid">
                     {k.grade && <span><small>{t(U.grade)}</small>{k.grade}</span>}
                     {has(k.field) && <span><small>{t(U.field)}</small>{t(k.field)}</span>}

@@ -1219,14 +1219,39 @@ export const trust = {
   },
   classification: {
     grade: "",
+    status: {
+      en: "Application in progress – Ministry of Municipalities and Housing contractor classification",
+      ar: "الطلب قيد المعالجة – تصنيف المقاولين لدى وزارة البلديات والإسكان"
+    },
     field: {
-      en: "",
-      ar: ""
+      en: "Roads & Infrastructure",
+      ar: "الطرق والبنية التحتية"
     },
     number: "",
     expiry: ""
   },
   certs: [
+    {
+      t: { en: "ISO 9001 – Quality Management", ar: "ISO 9001 – إدارة الجودة" },
+      issuer: { en: "", ar: "" },
+      no: "",
+      expiry: "",
+      img: ""
+    },
+    {
+      t: { en: "ISO 14001 – Environmental Management", ar: "ISO 14001 – الإدارة البيئية" },
+      issuer: { en: "", ar: "" },
+      no: "",
+      expiry: "",
+      img: ""
+    },
+    {
+      t: { en: "ISO 45001 – Occupational Health & Safety", ar: "ISO 45001 – الصحة والسلامة المهنية" },
+      issuer: { en: "", ar: "" },
+      no: "",
+      expiry: "",
+      img: ""
+    },
     {
       t: {
         en: "",
