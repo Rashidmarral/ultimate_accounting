@@ -5,6 +5,8 @@ import { svcSlug } from './Services.jsx';
 import Tilt from '../components/Tilt.jsx';
 import VideoBlock from '../components/VideoBlock.jsx';
 import Layers3D from '../components/Layers3D.jsx';
+import Cases from '../components/Cases.jsx';
+import Trust from '../components/Trust.jsx';
 import Work3D from '../components/Work3D.jsx';
 import RoadScenes from '../components/RoadScenes.jsx';
 import Faq from '../components/Faq.jsx';
@@ -103,6 +105,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Cases link />
       <Work3D />
       <RoadScenes />
       <VideoBlock />
@@ -139,6 +142,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Trust />
       <Faq />
 
       <section className="cta-band">

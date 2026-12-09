@@ -1,6 +1,7 @@
 import { useLang } from '../lang.jsx';
 import { credentials } from '../content.js';
 import { company } from '../config.js';
+import Trust from '../components/Trust.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Icon from '../components/Icon.jsx';
@@ -34,6 +35,7 @@ export default function Credentials() {
           </Reveal>
         </div>
       </section>
+      <Trust />
     </>
   );
 }

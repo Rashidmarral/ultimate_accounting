@@ -3,6 +3,7 @@ import { useLang } from '../lang.jsx';
 import { projects } from '../content.js';
 import { gallery } from '../gallery.js';
 import VideoBlock from '../components/VideoBlock.jsx';
+import Cases from '../components/Cases.jsx';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Icon from '../components/Icon.jsx';
@@ -29,6 +30,7 @@ export default function Projects() {
   return (
     <>
       <PageHero data={projects.title} sub={projects.sub} />
+      <Cases />
       <section className="section">
         <div className="container">
           {gallery.length === 0 ? (

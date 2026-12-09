@@ -1,6 +1,7 @@
 import { useRef, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { LangProvider } from './lang.jsx';
+import { LangProvider, useLang } from './lang.jsx';
+import { legal } from './content.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
@@ -11,6 +12,11 @@ import Equipment from './pages/Equipment.jsx';
 import Credentials from './pages/Credentials.jsx';
 import ServiceDetail from './pages/ServiceDetail.jsx';
 import WhatsAppFab from './components/WhatsAppFab.jsx';
+import SceneRender from './pages/SceneRender.jsx';
+import Legal from './pages/Legal.jsx';
+import NotFound from './pages/NotFound.jsx';
+import CompanyProfile from './pages/CompanyProfile.jsx';
+import Seo from './components/Seo.jsx';
 import Quote from './pages/Quote.jsx';
 import Contact from './pages/Contact.jsx';
 
@@ -28,13 +34,22 @@ function ScrollBar() {
 
 function Shell() {
   const { pathname } = useLocation();
+  const { t } = useLang();
+  if (pathname.startsWith('/company-profile')) {
+    return <Routes><Route path="/company-profile" element={<CompanyProfile />} /></Routes>;
+  }
+  if (pathname.startsWith('/scene-render')) {
+    return <Routes><Route path="/scene-render/:n" element={<SceneRender />} /></Routes>;
+  }
   if (pathname.startsWith('/admin')) {
     return <Suspense fallback={<div className="splash" />}><AdminApp /></Suspense>;
   }
   return (
     <>
+      <a href="#main" className="skip">{t(legal.ui.skip)}</a>
+      <Seo />
       <Header />
-      <main>
+      <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -45,7 +60,9 @@ function Shell() {
           <Route path="/credentials" element={<Credentials />} />
           <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Home />} />
+          <Route path="/privacy" element={<Legal kind="privacy" />} />
+          <Route path="/terms" element={<Legal kind="terms" />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

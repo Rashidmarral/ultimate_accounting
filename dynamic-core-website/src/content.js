@@ -986,6 +986,8 @@ export const hero = {
 export const site = {
   logo: '/images/logo.webp',
   vision2030: '/images/vision2030.svg',
+  profileEn: '/docs/Dynamic-Core-Profile-EN.pdf',
+  profileAr: '/docs/Dynamic-Core-Profile-AR.pdf',
 };
 
 export const layers = {
@@ -1142,9 +1144,9 @@ export const scenes = {
   title: { en: 'Road Construction in Motion', ar: 'أعمال الطرق أثناء التنفيذ' },
   sub: { en: 'Watch how a road is built – from the first cut to the final line.', ar: 'شاهد كيف يُبنى الطريق – من أول حفر إلى آخر خط.' },
   items: [
-    { t: { en: 'Asphalt Paving', ar: 'فرش الأسفلت' }, d: { en: 'The paver lays a smooth, even mat of hot asphalt while trucks feed it and rollers compact behind.', ar: 'تفرش الفرادة طبقة أسفلت ساخنة ناعمة ومتساوية بينما تغذيها الشاحنات وتدمكها الحدلات خلفها.' } },
-    { t: { en: 'Excavation & Earthworks', ar: 'الحفر والتسوية' }, d: { en: 'Excavators cut to level and load tipper trucks – the foundation of every durable road.', ar: 'تحفر الحفارات حتى المنسوب المطلوب وتحمّل القلابات – أساس كل طريق متين.' } },
-    { t: { en: 'Finishing & Line Marking', ar: 'التشطيب والدهانات المرورية' }, d: { en: 'Signs, lighting and crisp lane markings complete a safe road ready for traffic.', ar: 'اللوحات والإنارة وخطوط المسارات الواضحة تكمل طريقاً آمناً جاهزاً للمرور.' } },
+    { video: '/video/scene-paving.mp4', t: { en: 'Asphalt Paving', ar: 'فرش الأسفلت' }, d: { en: 'The paver lays a smooth, even mat of hot asphalt while trucks feed it and rollers compact behind.', ar: 'تفرش الفرادة طبقة أسفلت ساخنة ناعمة ومتساوية بينما تغذيها الشاحنات وتدمكها الحدلات خلفها.' } },
+    { video: '/video/scene-excavation.mp4', t: { en: 'Excavation & Earthworks', ar: 'الحفر والتسوية' }, d: { en: 'Excavators cut to level and load tipper trucks – the foundation of every durable road.', ar: 'تحفر الحفارات حتى المنسوب المطلوب وتحمّل القلابات – أساس كل طريق متين.' } },
+    { video: '/video/scene-finishing.mp4', t: { en: 'Finishing & Line Marking', ar: 'التشطيب والدهانات المرورية' }, d: { en: 'Signs, lighting and crisp lane markings complete a safe road ready for traffic.', ar: 'اللوحات والإنارة وخطوط المسارات الواضحة تكمل طريقاً آمناً جاهزاً للمرور.' } },
   ],
 };
 
@@ -1167,7 +1169,538 @@ export const work3d = {
   ],
 };
 
-export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d };
+export const trust = {
+  title: {
+    en: "Trusted. Certified. Accountable.",
+    ar: "موثوقة. معتمدة. مسؤولة."
+  },
+  sub: {
+    en: "Our approvals, certificates, clients and what they say about us.",
+    ar: "اعتماداتنا وشهاداتنا وعملاؤنا وآراؤهم."
+  },
+  ui: {
+    classification: {
+      en: "Contractor Classification",
+      ar: "تصنيف المقاولين"
+    },
+    grade: {
+      en: "Grade",
+      ar: "الدرجة"
+    },
+    field: {
+      en: "Field",
+      ar: "المجال"
+    },
+    number: {
+      en: "Certificate No.",
+      ar: "رقم الشهادة"
+    },
+    expiry: {
+      en: "Valid until",
+      ar: "سارية حتى"
+    },
+    certs: {
+      en: "Certificates & Memberships",
+      ar: "الشهادات والعضويات"
+    },
+    clients: {
+      en: "Clients & Partners",
+      ar: "العملاء والشركاء"
+    },
+    voices: {
+      en: "What clients say",
+      ar: "آراء العملاء"
+    },
+    hse: {
+      en: "Safety performance",
+      ar: "أداء السلامة"
+    }
+  },
+  classification: {
+    grade: "",
+    field: {
+      en: "",
+      ar: ""
+    },
+    number: "",
+    expiry: ""
+  },
+  certs: [
+    {
+      t: {
+        en: "",
+        ar: ""
+      },
+      issuer: {
+        en: "",
+        ar: ""
+      },
+      no: "",
+      expiry: "",
+      img: ""
+    }
+  ],
+  clients: [
+    {
+      name: {
+        en: "",
+        ar: ""
+      },
+      logo: ""
+    }
+  ],
+  testimonials: [
+    {
+      name: "",
+      role: {
+        en: "",
+        ar: ""
+      },
+      quote: {
+        en: "",
+        ar: ""
+      }
+    }
+  ],
+  hse: [
+    {
+      value: "",
+      label: {
+        en: "",
+        ar: ""
+      }
+    }
+  ]
+};
+
+export const cases = {
+  title: {
+    en: "Featured Projects",
+    ar: "مشاريع مختارة"
+  },
+  sub: {
+    en: "Selected works from our sites in Makkah Province.",
+    ar: "أعمال مختارة من مواقعنا في منطقة مكة المكرمة."
+  },
+  ui: {
+    loc: {
+      en: "Location",
+      ar: "الموقع"
+    },
+    scope: {
+      en: "Scope",
+      ar: "نطاق العمل"
+    },
+    more: {
+      en: "All projects",
+      ar: "كل المشاريع"
+    }
+  },
+  items: [
+    {
+      t: {
+        en: "Open-site road & yard paving",
+        ar: "سفلتة طرق وساحات في موقع مفتوح"
+      },
+      loc: {
+        en: "Makkah Province",
+        ar: "منطقة مكة المكرمة"
+      },
+      type: {
+        en: "Roads",
+        ar: "طرق"
+      },
+      d: {
+        en: "A full paving train – motor grader, skid-steer, tracked Vögele paver, tandem and pneumatic rollers – preparing the base and laying asphalt over a large open site.",
+        ar: "منظومة سفلتة متكاملة – جريدر ولودر صغير وفرادة Vögele مجنزرة ورصّات ثنائية وهوائية – لتجهيز الطبقة الأساسية وفرش الأسفلت على موقع مفتوح واسع."
+      },
+      scope: [
+        {
+          en: "Base preparation and grading",
+          ar: "تجهيز وتسوية الطبقة الأساسية"
+        },
+        {
+          en: "Tack coat",
+          ar: "رش طبقة الالتصاق"
+        },
+        {
+          en: "Asphalt laying with tracked paver",
+          ar: "فرش الأسفلت بفرادة مجنزرة"
+        },
+        {
+          en: "Tandem & pneumatic compaction",
+          ar: "دمك بالرصّات الثنائية والهوائية"
+        }
+      ],
+      photos: [
+        photo(28),
+        photo(30),
+        photo(29),
+        photo(21)
+      ]
+    },
+    {
+      t: {
+        en: "Logistics warehouse yard paving",
+        ar: "سفلتة ساحة مستودع لوجستي"
+      },
+      loc: {
+        en: "Makkah",
+        ar: "مكة المكرمة"
+      },
+      type: {
+        en: "Industrial",
+        ar: "صناعي"
+      },
+      d: {
+        en: "Heavy-duty paving of the yard and access areas around a large steel-frame warehouse, delivered with our own paver, rollers and skid-steer.",
+        ar: "سفلتة للأحمال الثقيلة لساحة ومناطق الوصول حول مستودع هيكل معدني كبير، بمعدات الشركة من فرادة ورصّات ولودر صغير."
+      },
+      scope: [
+        {
+          en: "Yard and access-road paving",
+          ar: "سفلتة الساحة وطرق الوصول"
+        },
+        {
+          en: "Heavy-vehicle build-up",
+          ar: "طبقات رصف للمركبات الثقيلة"
+        },
+        {
+          en: "Compaction to specification",
+          ar: "دمك وفق المواصفات"
+        }
+      ],
+      photos: [
+        photo(18),
+        photo(9),
+        photo(8)
+      ]
+    },
+    {
+      t: {
+        en: "Factory yard paving",
+        ar: "سفلتة ساحة مصنع"
+      },
+      loc: {
+        en: "Makkah",
+        ar: "مكة المكرمة"
+      },
+      type: {
+        en: "Industrial",
+        ar: "صناعي"
+      },
+      d: {
+        en: "Paving works inside an operating industrial facility, coordinating pavers and tipper trucks around live site activity.",
+        ar: "أعمال سفلتة داخل منشأة صناعية قائمة، مع تنسيق الفرادات وقلابات التوريد حول حركة العمل في الموقع."
+      },
+      scope: [
+        {
+          en: "Phased working around site traffic",
+          ar: "عمل على مراحل حول حركة الموقع"
+        },
+        {
+          en: "Asphalt supply by tipper trucks",
+          ar: "توريد الأسفلت بشاحنات القلاب"
+        },
+        {
+          en: "Smooth, uniform finish",
+          ar: "سطح ناعم ومتجانس"
+        }
+      ],
+      photos: [
+        photo(4),
+        photo(8),
+        photo(3)
+      ]
+    }
+  ]
+};
+
+export const legal = {
+  privacy: {
+    title: {
+      en: "Privacy Policy",
+      ar: "سياسة الخصوصية"
+    },
+    updated: {
+      en: "Last updated: January 2026",
+      ar: "آخر تحديث: يناير 2026"
+    },
+    sections: [
+      {
+        h: {
+          en: "Who we are",
+          ar: "من نحن"
+        },
+        p: {
+          en: "This website is operated by Dynamic Core Contracting Company, Makkah, Saudi Arabia (CR 7053180563). We act as the controller of the personal data you send us through this website.",
+          ar: "يُدار هذا الموقع بواسطة شركة دايناميك كور للمقاولات، مكة المكرمة، المملكة العربية السعودية (سجل تجاري 7053180563). ونعمل كجهة تحكم في البيانات الشخصية التي ترسلها إلينا عبر هذا الموقع."
+        }
+      },
+      {
+        h: {
+          en: "What we collect",
+          ar: "ما الذي نجمعه"
+        },
+        p: {
+          en: "Only what you choose to give us in the contact and quote forms: your name, company, phone number, email address and the project details or message you write. We do not use advertising trackers.",
+          ar: "فقط ما تختار تقديمه في نماذج التواصل وطلب عرض السعر: الاسم والشركة ورقم الجوال والبريد الإلكتروني وتفاصيل المشروع أو الرسالة. لا نستخدم أي أدوات تتبع إعلانية."
+        }
+      },
+      {
+        h: {
+          en: "How we use it",
+          ar: "كيف نستخدمها"
+        },
+        p: {
+          en: "To respond to your enquiry, prepare quotations and manage the resulting business relationship. We do not sell your data.",
+          ar: "للرد على استفسارك وإعداد عروض الأسعار وإدارة علاقة العمل الناتجة. لا نبيع بياناتك."
+        }
+      },
+      {
+        h: {
+          en: "Storage and sharing",
+          ar: "التخزين والمشاركة"
+        },
+        p: {
+          en: "Your enquiry is stored securely on our website system and may be emailed to our team. We share data only with service providers needed to run the website, or when required by Saudi law.",
+          ar: "تُخزَّن استفساراتك بشكل آمن في نظام الموقع وقد تُرسل بالبريد الإلكتروني إلى فريقنا. لا نشارك البيانات إلا مع مزوّدي الخدمة اللازمين لتشغيل الموقع أو عند اشتراط النظام السعودي ذلك."
+        }
+      },
+      {
+        h: {
+          en: "Your rights",
+          ar: "حقوقك"
+        },
+        p: {
+          en: "Under the Saudi Personal Data Protection Law (PDPL) you may ask to access, correct or delete your data. Contact us using the details on the Contact page.",
+          ar: "بموجب نظام حماية البيانات الشخصية في المملكة يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها. تواصل معنا عبر بيانات صفحة التواصل."
+        }
+      },
+      {
+        h: {
+          en: "Cookies",
+          ar: "ملفات تعريف الارتباط"
+        },
+        p: {
+          en: "The site stores only your language choice in your browser. No tracking cookies are used.",
+          ar: "يخزّن الموقع اختيارك للغة فقط في متصفحك. لا تُستخدم ملفات تتبع."
+        }
+      }
+    ]
+  },
+  terms: {
+    title: {
+      en: "Terms of Use",
+      ar: "شروط الاستخدام"
+    },
+    updated: {
+      en: "Last updated: January 2026",
+      ar: "آخر تحديث: يناير 2026"
+    },
+    sections: [
+      {
+        h: {
+          en: "Use of this website",
+          ar: "استخدام الموقع"
+        },
+        p: {
+          en: "The content of this website is provided for general information about our services. By using it you agree to these terms.",
+          ar: "يُقدَّم محتوى هذا الموقع كمعلومات عامة عن خدماتنا. باستخدامك له فإنك توافق على هذه الشروط."
+        }
+      },
+      {
+        h: {
+          en: "Quotations",
+          ar: "عروض الأسعار"
+        },
+        p: {
+          en: "Submitting a quote request does not create a contract. Any offer we send is valid for the period stated in it and is subject to a site visit, drawings and final scope.",
+          ar: "إرسال طلب عرض سعر لا يُنشئ عقداً. أي عرض نرسله يسري للمدة المذكورة فيه ويخضع لزيارة الموقع والمخططات ونطاق العمل النهائي."
+        }
+      },
+      {
+        h: {
+          en: "Intellectual property",
+          ar: "الملكية الفكرية"
+        },
+        p: {
+          en: "The name, logo, photographs and text are the property of Dynamic Core Contracting Company and may not be reused without written permission.",
+          ar: "الاسم والشعار والصور والنصوص مملوكة لشركة دايناميك كور للمقاولات ولا يجوز إعادة استخدامها دون إذن كتابي."
+        }
+      },
+      {
+        h: {
+          en: "Liability",
+          ar: "المسؤولية"
+        },
+        p: {
+          en: "We take care to keep information accurate but do not guarantee it is complete or error-free. Project specifications are always governed by the signed contract.",
+          ar: "نحرص على دقة المعلومات لكننا لا نضمن اكتمالها أو خلوها من الأخطاء. وتحكم المواصفات دائماً العقود الموقّعة."
+        }
+      },
+      {
+        h: {
+          en: "Governing law",
+          ar: "النظام الواجب التطبيق"
+        },
+        p: {
+          en: "These terms are governed by the laws of the Kingdom of Saudi Arabia.",
+          ar: "تخضع هذه الشروط لأنظمة المملكة العربية السعودية."
+        }
+      }
+    ]
+  },
+  ui: {
+    privacy: {
+      en: "Privacy Policy",
+      ar: "سياسة الخصوصية"
+    },
+    terms: {
+      en: "Terms of Use",
+      ar: "شروط الاستخدام"
+    },
+    agree: {
+      en: "By sending this form you agree to our",
+      ar: "بإرسال هذا النموذج فإنك توافق على"
+    },
+    and: {
+      en: "and",
+      ar: "و"
+    },
+    notfound: {
+      en: "Page not found",
+      ar: "الصفحة غير موجودة"
+    },
+    notfoundText: {
+      en: "The page you are looking for does not exist or has moved.",
+      ar: "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
+    },
+    home: {
+      en: "Back to home",
+      ar: "العودة للرئيسية"
+    },
+    profile: {
+      en: "Download company profile",
+      ar: "تحميل ملف الشركة"
+    },
+    skip: {
+      en: "Skip to content",
+      ar: "تخطي إلى المحتوى"
+    }
+  }
+};
+
+export const seo = {
+  suffix: {
+    en: " | Dynamic Core",
+    ar: " | دايناميك كور"
+  },
+  pages: {
+    home: {
+      title: {
+        en: "Home",
+        ar: "الرئيسية"
+      },
+      desc: {
+        en: "Roads, asphalt paving and infrastructure contractor in Makkah. Own paving fleet, licensed and Vision 2030 aligned.",
+        ar: "مقاول طرق وسفلتة وبنية تحتية في مكة المكرمة. أسطول سفلتة خاص، مرخصة ومتوافقة مع رؤية 2030."
+      }
+    },
+    about: {
+      title: {
+        en: "About Us",
+        ar: "عن الشركة"
+      },
+      desc: {
+        en: "Who we are, our vision, goals, values and safety commitments.",
+        ar: "من نحن ورؤيتنا وأهدافنا وقيمنا والتزاماتنا بالسلامة."
+      }
+    },
+    services: {
+      title: {
+        en: "Services",
+        ar: "خدماتنا"
+      },
+      desc: {
+        en: "Road construction, asphalt paving, earthworks, sidewalks, line marking, maintenance and equipment hire in Makkah and across Saudi Arabia.",
+        ar: "إنشاء الطرق والسفلتة والأعمال الترابية والأرصفة والدهانات المرورية والصيانة وتأجير المعدات في مكة المكرمة وأنحاء المملكة."
+      }
+    },
+    projects: {
+      title: {
+        en: "Projects",
+        ar: "أعمالنا"
+      },
+      desc: {
+        en: "Photos and featured projects from our road and yard paving sites.",
+        ar: "صور ومشاريع مختارة من مواقع سفلتة الطرق والساحات."
+      }
+    },
+    equipment: {
+      title: {
+        en: "Equipment",
+        ar: "المعدات"
+      },
+      desc: {
+        en: "Our fleet: Vögele paver, tandem and pneumatic rollers, bitumen distributor, skid-steer and tipper trucks.",
+        ar: "أسطولنا: فرادة Vögele ورصّات ثنائية وهوائية وشاحنة رش بيتومين ولودر صغير وقلابات."
+      }
+    },
+    credentials: {
+      title: {
+        en: "Credentials",
+        ar: "الشهادات"
+      },
+      desc: {
+        en: "Commercial registration, VAT, municipal licence and national address of Dynamic Core.",
+        ar: "السجل التجاري والضريبة ورخصة البلدية والعنوان الوطني لدايناميك كور."
+      }
+    },
+    quote: {
+      title: {
+        en: "Request a Quote",
+        ar: "اطلب عرض سعر"
+      },
+      desc: {
+        en: "Tell us about your road, paving or infrastructure project and get an itemised quotation in SAR within one working day.",
+        ar: "أخبرنا عن مشروعك للطرق أو السفلتة أو البنية التحتية واحصل على عرض سعر مفصل بالريال خلال يوم عمل."
+      }
+    },
+    contact: {
+      title: {
+        en: "Contact Us",
+        ar: "تواصل معنا"
+      },
+      desc: {
+        en: "Contact Dynamic Core Contracting Company in Makkah – address, phone, WhatsApp and message form.",
+        ar: "تواصل مع شركة دايناميك كور للمقاولات في مكة المكرمة – العنوان والهاتف وواتساب ونموذج الرسالة."
+      }
+    },
+    privacy: {
+      title: {
+        en: "Privacy Policy",
+        ar: "سياسة الخصوصية"
+      },
+      desc: {
+        en: "How Dynamic Core handles the personal data you send through this website.",
+        ar: "كيف تتعامل دايناميك كور مع البيانات الشخصية التي ترسلها عبر الموقع."
+      }
+    },
+    terms: {
+      title: {
+        en: "Terms of Use",
+        ar: "شروط الاستخدام"
+      },
+      desc: {
+        en: "Terms of use of the Dynamic Core website.",
+        ar: "شروط استخدام موقع دايناميك كور."
+      }
+    }
+  }
+};
+
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d, trust, cases, legal, seo };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -1184,6 +1717,7 @@ export function deepApply(target, src) {
       });
       t.splice(0, t.length, ...merged);
     } else if (isObj(s) && isObj(t)) deepApply(t, s);
+    else if (s === null && typeof t === 'string') target[k] = ''; // cleared field
     else if (s !== undefined && s !== null) target[k] = s;
   }
 }

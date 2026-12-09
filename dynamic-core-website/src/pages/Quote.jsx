@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { useLang } from '../lang.jsx';
 import { useSite } from '../content-context.jsx';
 import { api } from '../api.js';
-import { quote as Q } from '../content.js';
+import { Link } from 'react-router-dom';
+import { quote as Q, legal } from '../content.js';
 import { company } from '../config.js';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -134,7 +135,7 @@ export default function Quote() {
                     <label className="q-l">{t(L.notes)}</label>
                     <textarea rows="4" value={f.notes} onChange={set('notes')} maxLength={4000} />
                     <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
-                    <label className="chk"><input type="checkbox" required checked={f.agree} onChange={(e) => setF({ ...f, agree: e.target.checked })} /> {t(Q.consent)}</label>
+                    <label className="chk"><input type="checkbox" required checked={f.agree} onChange={(e) => setF({ ...f, agree: e.target.checked })} /> <span>{t(Q.consent)} <Link to="/privacy">{t(legal.ui.privacy)}</Link></span></label>
                   </div>
                 )}
 

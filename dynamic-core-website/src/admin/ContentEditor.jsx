@@ -9,8 +9,9 @@ import { TABS } from './tabs.js';
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const isBi = (v) => isObj(v) && Object.keys(v).length === 2 && 'en' in v && 'ar' in v && typeof v.en === 'string' && typeof v.ar === 'string';
 const humanize = (k) => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase());
-const MEDIA_KEYS = /^(img|image|poster|video|logo|vision2030|aboutImg|featured)$/i;
-const itemTitle = (it, i) => (isBi(it) ? it.en : isObj(it) ? it.t?.en || it.q?.en || it.title?.en || it.name || it.label?.en || it.value || it.label : null) || `Item ${i + 1}`;
+const MEDIA_KEYS = /^(img|image|poster|video|logo|vision2030|aboutImg|featured|photos|profileEn|profileAr)$/i;
+const str = (x) => (typeof x === 'string' ? x : isBi(x) ? x.en : '');
+const itemTitle = (it, i) => (isBi(it) ? it.en : isObj(it) ? str(it.t) || str(it.q) || str(it.title) || str(it.name) || str(it.label) || str(it.value) || str(it.loc) || str(it.grade) : '') || `Item ${i + 1}`;
 
 function Text({ value, onChange, dir, long, ...rest }) {
   const big = long || (value || '').length > 70 || (value || '').includes('\n');

@@ -169,7 +169,7 @@ function Finishing() {
   );
 }
 
-const SCENES = [Paving, Excavation, Finishing];
+export const SCENES = [Paving, Excavation, Finishing];
 
 export default function RoadScenes() {
   const { t } = useLang();
@@ -188,7 +188,7 @@ export default function RoadScenes() {
         <Reveal><SectionTitle data={scenes.title} sub={scenes.sub} /></Reveal>
         <Reveal delay={100} className="scene-wrap">
           <div className="scene-stage" key={i}>
-            <Scene />
+            {scenes.items[i].video ? <video className="scene-video" src={scenes.items[i].video} autoPlay muted loop playsInline preload="auto" aria-label={t(scenes.items[i].t)} /> : <Scene />}
             <div className="scene-vig" />
             <div className="scene-cap">
               <span className="rec"><i /> LIVE</span>

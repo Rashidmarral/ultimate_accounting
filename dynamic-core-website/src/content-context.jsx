@@ -27,7 +27,7 @@ export function ContentProvider({ children }) {
   useEffect(() => { load(); }, [load]);
 
   const [introDone, setIntroDone] = useState(false);
-  const isAdmin = typeof location !== 'undefined' && location.pathname.startsWith('/admin');
+  const isAdmin = typeof location !== 'undefined' && /^\/(admin|scene-render|company-profile)/.test(location.pathname);
   const showIntro = !isAdmin && !introDone;
 
   return (

@@ -36,5 +36,6 @@ export const company = {
   phone: '',
   whatsapp: '', // digits only, with country code e.g. 966500000000
   email: '',
-  social: { x: '', instagram: '', linkedin: '' },
+  hours: { en: '', ar: '' }, // e.g. Sat–Thu 8:00–17:00 – shown on the Contact page when filled
+  social: { x: '', instagram: '', linkedin: '', facebook: '', snapchat: '', tiktok: '' },
 };

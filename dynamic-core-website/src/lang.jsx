@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 const LangContext = createContext({ lang: 'en', t: (o) => o?.en, toggle: () => {} });
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('dc-lang') || 'en');
+  const [lang, setLang] = useState(() => new URLSearchParams(location.search).get('lang') || localStorage.getItem('dc-lang') || 'en');
 
   useEffect(() => {
     document.documentElement.lang = lang;

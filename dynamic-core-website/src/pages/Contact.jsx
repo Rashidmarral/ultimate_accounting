@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useLang } from '../lang.jsx';
 import { useSite } from '../content-context.jsx';
 import { api } from '../api.js';
-import { contact } from '../content.js';
+import { Link } from 'react-router-dom';
+import { contact, legal } from '../content.js';
 import { company } from '../config.js';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -46,6 +47,7 @@ export default function Contact() {
               <li><span className="ci"><Icon name="doc" size={22} /></span><div><b>{t(contact.short)}</b><p dir="ltr">{company.shortAddress} · {company.buildingNo} · {company.secondaryNo} · {company.postalCode}</p></div></li>
               {company.phone && <li><span className="ci"><Icon name="phone" size={22} /></span><div><b>{t(contact.call)}</b><p><a href={`tel:${company.phone}`} dir="ltr">{company.phone}</a></p></div></li>}
               {company.email && <li><span className="ci"><Icon name="mail" size={22} /></span><div><b>{t(contact.mail)}</b><p><a href={`mailto:${company.email}`}>{company.email}</a></p></div></li>}
+              {(company.hours?.en || company.hours?.ar) && <li><span className="ci"><Icon name="clock" size={22} /></span><div><b>{t({ en: 'Working hours', ar: 'ساعات العمل' })}</b><p>{t(company.hours)}</p></div></li>}
               {canWa && <li><span className="ci"><Icon name="whatsapp" size={22} /></span><div><b>{t(contact.wa)}</b><p><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer" dir="ltr">+{company.whatsapp}</a></p></div></li>}
             </ul>
           </Reveal>
@@ -65,6 +67,7 @@ export default function Contact() {
                   </div>
                   <textarea required rows="5" placeholder={t(contact.message)} value={f.message} onChange={set('message')} maxLength={5000} />
                   <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" name="website" value={f.website} onChange={set('website')} />
+                  <p className="consent">{t(legal.ui.agree)} <Link to="/privacy">{t(legal.ui.privacy)}</Link>.</p>
                   {status.s === 'err' && <p className="form-err">{status.msg}</p>}
                   <button className="btn btn-red" type="submit" disabled={status.s === 'sending'}>{t({ en: status.s === 'sending' ? 'Sending…' : 'Send Message', ar: status.s === 'sending' ? 'جارٍ الإرسال…' : 'إرسال الرسالة' })} <Icon name="arrow" size={18} className="flip" /></button>
                 </form>
