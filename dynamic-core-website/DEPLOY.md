@@ -60,3 +60,10 @@ see `static-hosting/` for `.htaccess` / `_redirects`.
 - **Site:** click-to-call button (when a phone number is set), back-to-top, friendly error screen instead of a blank page, structured data for Google built from your phone/email/social links, print-friendly pages.
 - **Tests:** `cd backend && php artisan test` (runs in memory, never touches your database).
 - After pulling: `php artisan migrate --force`, then `npm run build:deploy`.
+
+## Team roles, client reviews, legal and analytics
+- **Team & roles** (admin → *Team & roles*): `admin` = everything incl. team and backups; `editor` = website content, gallery and inbox; `sales` = inbox only (quotes, messages, CVs). Disabling a user or changing their role signs them out at once. Existing users become `admin` on migration. Create the first admin with `php artisan admin:create you@example.com`.
+- **Client reviews:** clients send feedback at `/review` (linked in the footer). Nothing is shown publicly until an admin/editor opens it in *Messages → Reviews* and presses **Publish as testimonial**; it then appears in "What clients say". Clients and logos are added by hand under *Trust & Certificates*.
+- **Privacy / Terms:** expanded to cover job applications, reviews, retention, security, transfers outside the Kingdom (analytics) and SDAIA complaints under the PDPL. This is a good-faith template, not legal advice: have a Saudi lawyer review it before launch and edit it in admin → *Privacy & Terms*.
+- **Analytics:** create a Google Analytics 4 property, copy the Measurement ID (`G-…`) into admin → *SEO / Google* → Tracking. The dashboard shows whether it is set up.
+- After pulling: `php artisan migrate --force`, then `npm run build:deploy`.

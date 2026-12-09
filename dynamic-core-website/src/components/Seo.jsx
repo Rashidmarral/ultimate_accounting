@@ -5,7 +5,7 @@ import { seo, services } from '../content.js';
 import { company } from '../config.js';
 import { trackPage } from '../consent.js';
 
-const KEY = { '/': 'home', '/about': 'about', '/services': 'services', '/projects': 'projects', '/equipment': 'equipment', '/credentials': 'credentials', '/quote': 'quote', '/contact': 'contact', '/careers': 'careers', '/privacy': 'privacy', '/terms': 'terms' };
+const KEY = { '/': 'home', '/about': 'about', '/services': 'services', '/projects': 'projects', '/equipment': 'equipment', '/credentials': 'credentials', '/quote': 'quote', '/contact': 'contact', '/careers': 'careers', '/review': 'review', '/privacy': 'privacy', '/terms': 'terms' };
 const setMeta = (sel, attr, val) => { let el = document.head.querySelector(sel); if (!el) { el = document.createElement(sel.startsWith('link') ? 'link' : 'meta'); const m = sel.match(/\[(\w+)="([^"]+)"\]/); el.setAttribute(m[1], m[2]); document.head.appendChild(el); } el.setAttribute(attr, val); };
 
 // Per-page <title>, description, canonical and social tags (texts editable in admin → SEO).

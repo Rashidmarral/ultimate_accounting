@@ -872,3 +872,8 @@ body:has(.prof) { background: #fff; margin: 0; } body:has(.prof) .wa-fab, body:h
 @media (max-width: 560px) { .call-fab { inset-inline-end: 17px; bottom: 82px; } }
 @media print { .call-fab, .wa-fab, .cookie, .scrollbar, .site-header, .site-footer { display: none !important; } }
 body:has(.render-frame) .call-fab { display: none; }
+.stars { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; } .stars span { margin-inline-end: 10px; font-weight: 600; color: #5b616c; }
+.stars button { background: none; border: 0; font-size: 2rem; line-height: 1; color: #cfc6b6; cursor: pointer; transition: transform .15s, color .15s; padding: 0 2px; }
+.stars button.on { color: #c9a24b; } .stars button:hover { transform: scale(1.18); }
+.agree { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; } .agree input { width: auto !important; margin-top: 4px; }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }

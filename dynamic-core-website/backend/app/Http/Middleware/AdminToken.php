@@ -17,6 +17,9 @@ class AdminToken
             $user->forceFill(['api_token' => null, 'token_expires_at' => null])->save();
             $user = null;
         }
+        if ($user && !$user->active) {
+            $user = null;
+        }
         if (!$user) {
             return response()->json(['message' => 'Unauthenticated'], 401);
         }

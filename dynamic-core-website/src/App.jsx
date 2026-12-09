@@ -18,6 +18,7 @@ import NotFound from './pages/NotFound.jsx';
 import CompanyProfile from './pages/CompanyProfile.jsx';
 import Seo from './components/Seo.jsx';
 import Quote from './pages/Quote.jsx';
+import Review from './pages/Review.jsx';
 import Careers from './pages/Careers.jsx';
 import CallFab from './components/CallFab.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
@@ -65,6 +66,7 @@ function Shell() {
           <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/review" element={<Review />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
           <Route path="*" element={<NotFound />} />

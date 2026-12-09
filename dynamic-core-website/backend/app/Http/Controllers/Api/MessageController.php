@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
 use App\Models\Message;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -13,7 +14,7 @@ class MessageController extends Controller
     private function filtered(Request $r)
     {
         $q = Message::query();
-        if (in_array($r->query('type'), ['contact', 'quote', 'career'], true)) {
+        if (in_array($r->query('type'), ['contact', 'quote', 'career', 'review'], true)) {
             $q->where('type', $r->query('type'));
         }
         if (in_array($r->query('status'), Message::STATUSES, true)) {
@@ -75,6 +76,24 @@ class MessageController extends Controller
         return response()->json($message);
     }
 
+    // Turns an approved client review into a testimonial on the website (Trust section).
+    public function publishTestimonial(Message $message)
+    {
+        abort_unless($message->type === 'review', 422, 'Only client reviews can be published as testimonials.');
+        abort_if(($message->details['Published'] ?? null) === 'yes', 422, 'This review is already published.');
+        $content = Setting::getJson('content', []);
+        $content = is_array($content) ? $content : [];
+        $list = collect($content['trust']['testimonials'] ?? [])->filter(fn ($t) => !empty($t['quote']['en']) || !empty($t['quote']['ar']))->values()->all();
+        $role = trim(($message->details['Role'] ?? '') . ($message->company ? ($message->details['Role'] ?? '' ? ', ' : '') . $message->company : ''));
+        $list[] = ['quote' => ['en' => $message->message, 'ar' => $message->message], 'name' => $message->name, 'role' => ['en' => $role, 'ar' => $role]];
+        $content['trust']['testimonials'] = $list;
+        Setting::putJson('content', $content);
+        $message->details = ($message->details ?? []) + ['Published' => 'yes'];
+        $message->status = 'won';
+        $message->save();
+        return response()->json($message);
+    }
+
     public function cv(Message $message)
     {
         abort_unless($message->attachment && !str_contains($message->attachment, '..') && \Storage::disk('local')->exists($message->attachment), 404);
@@ -100,6 +119,7 @@ class MessageController extends Controller
             'quotes' => (int) ($by['quote'] ?? 0),
             'careers' => (int) ($by['career'] ?? 0),
             'contacts' => (int) ($by['contact'] ?? 0),
+            'reviews' => (int) ($by['review'] ?? 0),
             'last7' => Message::where('created_at', '>=', now()->subDays(7))->count(),
             'won' => Message::where('status', 'won')->count(),
             'recent' => Message::orderByDesc('id')->limit(5)->get(['id', 'ref', 'type', 'name', 'created_at', 'read_at']),

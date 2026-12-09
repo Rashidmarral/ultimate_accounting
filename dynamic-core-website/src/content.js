@@ -1449,8 +1449,8 @@ export const legal = {
       ar: "سياسة الخصوصية"
     },
     updated: {
-      en: "Last updated: January 2026",
-      ar: "آخر تحديث: يناير 2026"
+      en: "Last updated: December 2026",
+      ar: "آخر تحديث: ديسمبر 2026"
     },
     sections: [
       {
@@ -1469,8 +1469,8 @@ export const legal = {
           ar: "ما الذي نجمعه"
         },
         p: {
-          en: "Only what you choose to give us in the contact and quote forms: your name, company, phone number, email address and the project details or message you write. We do not use advertising trackers.",
-          ar: "فقط ما تختار تقديمه في نماذج التواصل وطلب عرض السعر: الاسم والشركة ورقم الجوال والبريد الإلكتروني وتفاصيل المشروع أو الرسالة. لا نستخدم أي أدوات تتبع إعلانية."
+          en: "Only what you choose to give us in the contact and quote forms: your name, company, phone number, email address and the project details or message you write. If you accept optional analytics cookies, anonymous usage data such as pages viewed and device type is also collected (see Cookies below).",
+          ar: "فقط ما تختار تقديمه في نماذج التواصل وطلب عرض السعر: الاسم والشركة ورقم الجوال والبريد الإلكتروني وتفاصيل المشروع أو الرسالة. وإذا وافقت على ملفات التحليلات الاختيارية فسنجمع أيضاً بيانات استخدام مجهولة مثل الصفحات المعروضة ونوع الجهاز (انظر ملفات تعريف الارتباط أدناه)."
         }
       },
       {
@@ -1512,6 +1512,30 @@ export const legal = {
           en: "The site stores your language choice in your browser. If analytics is enabled, anonymous analytics cookies (for example Google Analytics) are set only after you accept them in the cookie banner. You can change your choice at any time from Cookie settings in the footer.",
           ar: "يخزّن الموقع اختيارك للغة في متصفحك. وإذا كانت التحليلات مفعّلة فلا تُضبط ملفات التحليلات المجهولة (مثل Google Analytics) إلا بعد موافقتك عليها في شريط الكوكيز، ويمكنك تغيير اختيارك في أي وقت من إعدادات الكوكيز في أسفل الصفحة."
         }
+      },
+      {
+        h: { en: "Job applications", ar: "طلبات التوظيف" },
+        p: { en: "If you apply through the Careers page we collect your name, contact details, experience and the CV you upload. We use them only to assess your application and contact you about roles. CVs are stored privately and can be opened only by authorised staff.", ar: "عند التقديم عبر صفحة الوظائف نجمع اسمك وبيانات التواصل وخبرتك والسيرة الذاتية التي ترفعها. نستخدمها فقط لتقييم طلبك والتواصل معك بشأن الوظائف. تُحفظ السير الذاتية بشكل خاص ولا يطّلع عليها إلا الموظفون المخوّلون." }
+      },
+      {
+        h: { en: "Reviews and testimonials", ar: "التقييمات وآراء العملاء" },
+        p: { en: "If you send us a review, it is shown on the website only after our team approves it and only if you agreed to its publication when you sent it. You can ask us to remove it at any time.", ar: "إذا أرسلت لنا تقييماً فلن يُعرض على الموقع إلا بعد موافقة فريقنا وبشرط موافقتك على نشره عند الإرسال. ويمكنك طلب إزالته في أي وقت." }
+      },
+      {
+        h: { en: "Retention and security", ar: "الاحتفاظ بالبيانات وأمنها" },
+        p: { en: "We keep your data only as long as needed for the purposes above and for legal, tax and accounting requirements, then delete or anonymise it. Access is limited to authorised staff through password-protected accounts, and we use reasonable technical measures to protect it. No online system can be guaranteed completely secure.", ar: "نحتفظ ببياناتك فقط للمدة اللازمة للأغراض المذكورة أعلاه وللمتطلبات النظامية والضريبية والمحاسبية، ثم نحذفها أو نجعلها مجهولة. يقتصر الوصول إليها على الموظفين المخوّلين عبر حسابات محمية بكلمة مرور، ونستخدم إجراءات تقنية معقولة لحمايتها. ولا يمكن ضمان أمان أي نظام إلكتروني بشكل مطلق." }
+      },
+      {
+        h: { en: "Transfers outside the Kingdom", ar: "النقل خارج المملكة" },
+        p: { en: "Our website system stores your enquiries on the servers used to host it. If you accept optional analytics cookies, the analytics provider (for example Google or Meta) may process anonymous usage data outside Saudi Arabia, in line with their own policies and applicable law.", ar: "يخزّن نظام موقعنا استفساراتك على الخوادم المستخدمة لاستضافته. وإذا وافقت على ملفات التحليلات الاختيارية فقد يعالج مزوّد التحليلات (مثل Google أو Meta) بيانات استخدام مجهولة خارج المملكة وفق سياساته والأنظمة المعمول بها." }
+      },
+      {
+        h: { en: "Questions and complaints", ar: "الاستفسارات والشكاوى" },
+        p: { en: "For any privacy question or request, contact us using the details on the Contact page. If you are not satisfied with our response you may contact the Saudi Data and AI Authority (SDAIA), the regulator for the Personal Data Protection Law.", ar: "لأي استفسار أو طلب يتعلق بالخصوصية تواصل معنا عبر بيانات صفحة التواصل. وإذا لم تكن راضياً عن ردنا فيمكنك التواصل مع الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) بصفتها الجهة المنظمة لنظام حماية البيانات الشخصية." }
+      },
+      {
+        h: { en: "Changes to this policy", ar: "تغييرات هذه السياسة" },
+        p: { en: "We may update this policy from time to time. The date at the top shows when it was last changed.", ar: "قد نحدّث هذه السياسة من وقت لآخر. ويبيّن التاريخ في أعلى الصفحة آخر تعديل." }
       }
     ]
   },
@@ -1521,8 +1545,8 @@ export const legal = {
       ar: "شروط الاستخدام"
     },
     updated: {
-      en: "Last updated: January 2026",
-      ar: "آخر تحديث: يناير 2026"
+      en: "Last updated: December 2026",
+      ar: "آخر تحديث: ديسمبر 2026"
     },
     sections: [
       {
@@ -1574,7 +1598,19 @@ export const legal = {
           en: "These terms are governed by the laws of the Kingdom of Saudi Arabia.",
           ar: "تخضع هذه الشروط لأنظمة المملكة العربية السعودية."
         }
-      }
+      },
+      {
+        h: { en: "Acceptable use", ar: "الاستخدام المقبول" },
+        p: { en: "You agree not to misuse the website: no attempts to gain unauthorised access, disrupt it, send harmful code, or submit false or misleading information through our forms.", ar: "توافق على عدم إساءة استخدام الموقع: لا محاولات للوصول غير المصرّح به أو تعطيله أو إرسال شيفرات ضارة أو تقديم معلومات كاذبة أو مضلّلة عبر نماذجنا." }
+      },
+      {
+        h: { en: "Third-party services", ar: "خدمات الأطراف الثالثة" },
+        p: { en: "The website may link to or use third-party services such as WhatsApp, maps or analytics. Those services have their own terms and privacy policies, and we are not responsible for them.", ar: "قد يرتبط الموقع بخدمات أطراف ثالثة أو يستخدمها مثل واتساب والخرائط والتحليلات. ولهذه الخدمات شروطها وسياسات خصوصيتها، ولسنا مسؤولين عنها." }
+      },
+      {
+        h: { en: "Changes", ar: "التعديلات" },
+        p: { en: "We may update these terms and the website at any time. Continued use after a change means you accept the updated terms.", ar: "يجوز لنا تحديث هذه الشروط والموقع في أي وقت. ويعني استمرارك في الاستخدام بعد التعديل قبولك للشروط المحدّثة." }
+      },
     ]
   },
   ui: {
@@ -1623,6 +1659,7 @@ export const seo = {
     ar: " | دايناميك كور"
   },
   pages: {
+    review: { title: { en: "Share your feedback", ar: "شاركنا رأيك" }, desc: { en: "Worked with Dynamic Core? Leave a review of our road construction work.", ar: "تعاملت مع دايناميك كور؟ اترك تقييماً لأعمالنا في إنشاء الطرق." } },
     careers: { title: { en: "Careers", ar: "الوظائف" }, desc: { en: "Join Dynamic Core – open positions and CV submission for road construction professionals in Makkah.", ar: "انضم إلى دايناميك كور – الوظائف الشاغرة وإرسال السيرة الذاتية لمحترفي إنشاء الطرق في مكة المكرمة." } },
     home: {
       title: {
@@ -1900,7 +1937,64 @@ export const careers = {
   }
 };
 
-export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d, trust, cases, legal, seo, tracking, careers };
+export const reviews = {
+  title: {
+    en: "Share your feedback",
+    ar: "شاركنا رأيك"
+  },
+  sub: {
+    en: "Worked with Dynamic Core? Tell us how we did.",
+    ar: "تعاملت مع دايناميك كور؟ أخبرنا برأيك."
+  },
+  intro: {
+    en: "Your feedback helps us improve and helps other clients choose with confidence. Reviews are checked by our team before anything is shown on the website.",
+    ar: "رأيك يساعدنا على التحسّن ويساعد العملاء الآخرين على الاختيار بثقة. تتم مراجعة التقييمات من فريقنا قبل نشر أي شيء على الموقع."
+  },
+  ui: {
+    name: {
+      en: "Your name",
+      ar: "اسمك"
+    },
+    company: {
+      en: "Company (optional)",
+      ar: "الشركة (اختياري)"
+    },
+    role: {
+      en: "Your role (optional)",
+      ar: "منصبك (اختياري)"
+    },
+    rating: {
+      en: "Your rating",
+      ar: "تقييمك"
+    },
+    msg: {
+      en: "Your feedback (at least 10 characters)",
+      ar: "رأيك (10 أحرف على الأقل)"
+    },
+    consent: {
+      en: "I agree that my feedback, name and company may be shown on the Dynamic Core website.",
+      ar: "أوافق على عرض رأيي واسمي وشركتي على موقع دايناميك كور."
+    },
+    send: {
+      en: "Send feedback",
+      ar: "إرسال الرأي"
+    },
+    okTitle: {
+      en: "Thank you for your feedback!",
+      ar: "شكراً لك على رأيك!"
+    },
+    okText: {
+      en: "Our team will review it before it appears on the website.",
+      ar: "سيراجعه فريقنا قبل ظهوره على الموقع."
+    },
+    link: {
+      en: "Worked with us? Leave a review",
+      ar: "تعاملت معنا؟ اترك تقييماً"
+    }
+  }
+};
+
+export const C = { company, site, ui, hero, home, about, safety, services, layers, faq, why: { items: why }, projects, projectsPreview, video, process, sectors, equipment, credentials, contact, quote, scenes, work3d, trust, cases, legal, seo, tracking, careers, reviews };
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);

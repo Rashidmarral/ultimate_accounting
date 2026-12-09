@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { TABS } from './tabs.js';
 import Icon from '../components/Icon.jsx';
+import { hasTracking } from '../consent.js';
 
-export default function Dashboard() {
+export default function Dashboard({ role = 'admin' }) {
+  const canEdit = role !== 'sales';
   const [s, setS] = useState(null);
   useEffect(() => { api('/admin/stats', { auth: true }).then(setS).catch(() => {}); }, []);
   return (
@@ -25,15 +27,27 @@ export default function Dashboard() {
           {s.recent.map((m) => <Link key={m.id} to="/admin/messages" className={m.read_at ? '' : 'unread'}><b>{m.name}</b><span>{m.type} · {m.ref}</span><time>{new Date(m.created_at).toLocaleDateString()}</time></Link>)}
         </div>
       )}
-      <h2 className="adm-h2">Edit your website</h2>
-      <div className="adm-tiles">
+      {canEdit && (
+        <div className={`adm-card setup ${hasTracking() ? 'good' : ''}`}>
+          <b>{hasTracking() ? '✓ Analytics is set up' : 'Analytics is not set up yet'}</b>
+          {hasTracking() ? <p>Visitors who accept cookies are counted in your analytics account.</p> : (
+            <ol>
+              <li>Create a free Google Analytics account at analytics.google.com and add a "web data stream" for your website address.</li>
+              <li>Copy the <b>Measurement ID</b> (looks like <code>G-ABC123XYZ9</code>).</li>
+              <li>Paste it in <Link to="/admin/content/seo">SEO / Google</Link> → Tracking → ga4, then Save. The cookie banner turns on automatically.</li>
+            </ol>
+          )}
+        </div>
+      )}
+      {canEdit && <h2 className="adm-h2">Edit your website</h2>}
+      {canEdit && <div className="adm-tiles">
         {TABS.map((t) => (
           <Link key={t.id} to={`/admin/content/${t.id}`} className="tile">
             <Icon name={t.icon} size={26} /><b>{t.label}</b><small>{t.hint}</small>
           </Link>
         ))}
         <Link to="/admin/gallery" className="tile"><Icon name="image" size={26} /><b>Photo Gallery</b><small>Upload, caption, reorder and hide project photos.</small></Link>
-      </div>
+      </div>}
     </>
   );
 }

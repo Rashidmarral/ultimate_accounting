@@ -17,7 +17,7 @@ class Message extends Model
     protected static function booted(): void
     {
         static::created(function (Message $m) {
-            $m->forceFill(['ref' => sprintf('DC-%s-%06d', ['quote' => 'Q', 'career' => 'J'][$m->type] ?? 'M', $m->id)])->saveQuietly();
+            $m->forceFill(['ref' => sprintf('DC-%s-%06d', ['quote' => 'Q', 'career' => 'J', 'review' => 'R'][$m->type] ?? 'M', $m->id)])->saveQuietly();
         });
     }
 

@@ -129,6 +129,31 @@ class SiteController extends Controller
         return $this->done($msg);
     }
 
+    // Client review / feedback. Never published automatically: the team approves it in the admin inbox first.
+    public function review(Request $r)
+    {
+        if ($r->filled('website')) {
+            return response()->json(['ok' => true]);
+        }
+        $d = $r->validate([
+            'name' => 'required|string|max:120',
+            'company' => 'nullable|string|max:150',
+            'role' => 'nullable|string|max:120',
+            'rating' => 'required|integer|between:1,5',
+            'message' => 'required|string|min:10|max:1200',
+            'consent' => 'accepted',
+        ]);
+        $msg = Message::create([
+            'type' => 'review',
+            'name' => $d['name'],
+            'company' => $d['company'] ?? null,
+            'message' => $d['message'],
+            'details' => array_filter(['Rating' => $d['rating'] . ' / 5', 'Role' => $d['role'] ?? null, 'Consent to publish' => 'yes']),
+            'ip' => $r->ip(),
+        ]);
+        return $this->done($msg);
+    }
+
     // Success response + a short confirmation e-mail to the visitor (only when mail is configured).
     private function done(Message $msg)
     {

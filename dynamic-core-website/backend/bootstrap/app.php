@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
-        $middleware->alias(['admin' => \App\Http\Middleware\AdminToken::class]);
+        $middleware->alias(['admin' => \App\Http\Middleware\AdminToken::class, 'role' => \App\Http\Middleware\RequireRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

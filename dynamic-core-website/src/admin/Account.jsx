@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api, getToken } from '../api.js';
 
-export default function Account() {
+export default function Account({ isAdmin = true }) {
   const [f, setF] = useState({ current: '', password: '', password_confirmation: '' });
   const [st, setSt] = useState({ s: '', m: '' });
   const submit = async (e) => {
@@ -35,12 +35,14 @@ export default function Account() {
         {st.m && <div className={st.s === 'ok' ? 'adm-info' : 'adm-err'}>{st.m}</div>}
         <button className="adm-btn primary">Update password</button>
       </form>
+      {isAdmin && <>
       <div className="adm-savebar" style={{ marginTop: 30 }}><div><h1 className="adm-h1">Backup & restore</h1><p className="adm-sub">Download all website texts and settings as one file, and restore them later. Photos and uploads are kept on the server and are not inside this file.</p></div></div>
       <div className="adm-card narrow">
         <div className="msg-act"><button className="adm-btn primary" onClick={backup}>⬇ Download content backup</button>
           <label className="adm-btn">⬆ Restore from backup<input type="file" accept=".json,application/json" hidden onChange={restore} /></label></div>
         {bk && <div className="adm-info">{bk}</div>}
       </div>
+      </>}
     </>
   );
 }

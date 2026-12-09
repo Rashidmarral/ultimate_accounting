@@ -15,10 +15,11 @@ class AdminCreate extends Command
     public function handle(): int
     {
         $password = $this->option('password') ?: Str::password(14, symbols: false);
-        User::updateOrCreate(
+        $u = User::updateOrCreate(
             ['email' => $this->argument('email')],
-            ['name' => $this->option('name'), 'password' => Hash::make($password)]
+            ['name' => $this->option('name'), 'password' => $password]
         );
+        $u->forceFill(['role' => 'admin', 'active' => true])->save();
         $this->info('Admin ready.');
         $this->line('  Email:    ' . $this->argument('email'));
         $this->line('  Password: ' . $password);

@@ -14,18 +14,18 @@ class AuthController extends Controller
     {
         $d = $r->validate(['email' => 'required|email', 'password' => 'required|string']);
         $user = User::where('email', $d['email'])->first();
-        if (!$user || !Hash::check($d['password'], $user->password)) {
+        if (!$user || !$user->active || !Hash::check($d['password'], $user->password)) {
             return response()->json(['message' => 'Invalid email or password'], 422);
         }
         $token = Str::random(60);
         $user->forceFill(['api_token' => hash('sha256', $token), 'token_expires_at' => now()->addDays(7)])->save();
-        return response()->json(['token' => $token, 'user' => ['name' => $user->name, 'email' => $user->email]]);
+        return response()->json(['token' => $token, 'user' => ['name' => $user->name, 'email' => $user->email, 'role' => $user->role]]);
     }
 
     public function me(Request $r)
     {
         $u = $r->user();
-        return response()->json(['name' => $u->name, 'email' => $u->email]);
+        return response()->json(['name' => $u->name, 'email' => $u->email, 'role' => $u->role]);
     }
 
     public function logout(Request $r)

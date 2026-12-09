@@ -8,6 +8,7 @@ import ContentEditor from './ContentEditor.jsx';
 import GalleryAdmin from './GalleryAdmin.jsx';
 import Messages from './Messages.jsx';
 import Account from './Account.jsx';
+import Users from './Users.jsx';
 import { TABS } from './tabs.js';
 import './admin.css';
 
@@ -35,6 +36,9 @@ export default function AdminApp() {
 
   if (!authed) return <Login onLogin={(t) => { setToken(t); setAuthed(true); }} />;
 
+  const role = me?.role || 'admin';
+  const isAdmin = role === 'admin';
+  const canEdit = role === 'admin' || role === 'editor';
   const logout = async () => { try { await api('/admin/logout', { method: 'POST', auth: true }); } catch {} setToken(null); setAuthed(false); };
 
   return (
@@ -43,13 +47,14 @@ export default function AdminApp() {
         <div className="adm-brand"><img src="/images/logo.webp" alt="" /><div><b>Dynamic Core</b><small>Website Admin</small></div></div>
         <nav>
           <NavLink to="/admin" end><Icon name="gear" size={18} /> Dashboard</NavLink>
-          <div className="adm-group">Content</div>
-          {TABS.map((t) => <NavLink key={t.id} to={`/admin/content/${t.id}`}><Icon name={t.icon} size={18} /> {t.label}</NavLink>)}
-          <div className="adm-group">Media & Inbox</div>
-          <NavLink to="/admin/gallery"><Icon name="image" size={18} /> Photo Gallery</NavLink>
+          {canEdit && <><div className="adm-group">Content</div>
+          {TABS.map((t) => <NavLink key={t.id} to={`/admin/content/${t.id}`}><Icon name={t.icon} size={18} /> {t.label}</NavLink>)}</>}
+          <div className="adm-group">{canEdit ? 'Media & Inbox' : 'Inbox'}</div>
+          {canEdit && <NavLink to="/admin/gallery"><Icon name="image" size={18} /> Photo Gallery</NavLink>}
           <NavLink to="/admin/messages"><Icon name="mail" size={18} /> Messages {unread > 0 && <span className="badge">{unread}</span>}</NavLink>
           <div className="adm-group">Account</div>
-          <NavLink to="/admin/account"><Icon name="shield" size={18} /> Password & Backup</NavLink>
+          {isAdmin && <NavLink to="/admin/users"><Icon name="team" size={18} /> Team & roles</NavLink>}
+          <NavLink to="/admin/account"><Icon name="shield" size={18} /> {isAdmin ? 'Password & Backup' : 'Password'}</NavLink>
         </nav>
         <div className="adm-foot">
           <Link to="/" target="_blank" className="adm-view"><Icon name="globe" size={16} /> View website</Link>
@@ -57,14 +62,15 @@ export default function AdminApp() {
         </div>
       </aside>
       <div className="adm-main">
-        <header className="adm-top"><button className="adm-burger" onClick={() => setNav(true)}><Icon name="menu" /></button><span>Dynamic Core · Admin Panel</span></header>
+        <header className="adm-top"><button className="adm-burger" onClick={() => setNav(true)}><Icon name="menu" /></button><span>Dynamic Core · Admin Panel{me ? ` · ${role}` : ''}</span></header>
         <div className="adm-body">
           <Routes>
-            <Route path="/admin" element={<Dashboard />} />
-            <Route path="/admin/content/:tab" element={<ContentEditor />} />
-            <Route path="/admin/gallery" element={<GalleryAdmin />} />
-            <Route path="/admin/messages" element={<Messages onChange={setUnread} />} />
-            <Route path="/admin/account" element={<Account />} />
+            <Route path="/admin" element={<Dashboard role={role} />} />
+            {canEdit && <Route path="/admin/content/:tab" element={<ContentEditor />} />}
+            {canEdit && <Route path="/admin/gallery" element={<GalleryAdmin />} />}
+            <Route path="/admin/messages" element={<Messages onChange={setUnread} canPublish={canEdit} />} />
+            {isAdmin && <Route path="/admin/users" element={<Users me={me} />} />}
+            <Route path="/admin/account" element={<Account isAdmin={isAdmin} />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         </div>

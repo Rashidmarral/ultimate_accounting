@@ -11,7 +11,7 @@ Route::get('/robots.txt', function () {
 
 // sitemap.xml – static pages + one URL per service (slugs follow what is saved in the admin panel).
 Route::get('/sitemap.xml', function () {
-    $pages = ['', 'about', 'services', 'projects', 'equipment', 'credentials', 'quote', 'contact', 'careers', 'privacy', 'terms'];
+    $pages = ['', 'about', 'services', 'projects', 'equipment', 'credentials', 'quote', 'contact', 'careers', 'review', 'privacy', 'terms'];
     $slugs = ['roads-highways', 'asphalt-paving', 'sidewalks-pavements', 'earthworks', 'infrastructure', 'road-supplies', 'road-maintenance', 'line-marking-safety', 'parking-yards', 'base-subbase', 'surface-treatment', 'equipment-rental'];
     $saved = Setting::getJson('content')['services']['items'] ?? null;
     if (is_array($saved) && count($saved)) {

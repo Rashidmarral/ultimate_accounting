@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang.jsx';
-import { ui, legal, tracking } from '../content.js';
+import { ui, legal, tracking, reviews } from '../content.js';
 import { company } from '../config.js';
 import { site } from '../content.js';
 const SOCIAL = { x: 'X', instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', snapchat: 'Snapchat', tiktok: 'TikTok' };
@@ -38,7 +38,7 @@ export default function Footer() {
       </div>
       <div className="container foot-bottom">
         <span>© {new Date().getFullYear()} {t(company.name)}. {t(ui.footer.rights)}</span>
-        <span className="foot-legal"><Link to="/privacy">{t(legal.ui.privacy)}</Link><Link to="/terms">{t(legal.ui.terms)}</Link>{hasTracking() && <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event('dc-cookie-settings'))}>{t(tracking.ui.settings)}</button>}</span>
+        <span className="foot-legal"><Link to="/privacy">{t(legal.ui.privacy)}</Link><Link to="/terms">{t(legal.ui.terms)}</Link><Link to="/review">{t(reviews.ui.link)}</Link>{hasTracking() && <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event('dc-cookie-settings'))}>{t(tracking.ui.settings)}</button>}</span>
       </div>
     </footer>
   );

@@ -148,3 +148,6 @@
 .recent a b { flex: 1; } .recent a.unread b::before { content: '● '; color: var(--a-red, #b3262d); } .recent time, .recent span { color: #777; font-size: .85rem; }
 .msg-filters select { width: auto !important; } .msg-filters .chk input { width: auto !important; } .msg-filters .chk { white-space: nowrap; }
 .msg-filters input[type=search] { width: auto !important; } .msg-crm select { width: auto !important; }
+.q-badge.review { background: #c9a24b; color: #1b1f27; }
+.setup { margin: 18px 0; border-left: 4px solid #c9a24b; } .setup.good { border-left-color: #1f7a4d; } .setup ol { margin: 8px 0 0; padding-inline-start: 20px; line-height: 1.7; }
+.user-table select { width: auto; padding: 5px 8px; } .user-table tr.off { opacity: .55; } .u-act { display: flex; gap: 6px; flex-wrap: wrap; }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, getToken } from '../api.js';
 
 const STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'];
-const TYPES = { '': 'All', quote: 'Quotes', career: 'Careers', contact: 'Contact' };
+const TYPES = { '': 'All', quote: 'Quotes', career: 'Careers', review: 'Reviews', contact: 'Contact' };
 const dl = async (path, name) => {
   const r = await fetch(`/api${path}`, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!r.ok) { alert('Download failed'); return; }
@@ -10,7 +10,7 @@ const dl = async (path, name) => {
   const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
 };
 
-export default function Messages({ onChange }) {
+export default function Messages({ onChange, canPublish }) {
   const [rows, setRows] = useState(null);
   const [meta, setMeta] = useState({ total: 0, last_page: 1 });
   const [f, setF] = useState({ type: '', status: '', q: '', unread: false, page: 1 });
@@ -30,6 +30,11 @@ export default function Messages({ onChange }) {
     const r = await api(`/admin/messages/${m.id}`, { method: 'PATCH', json: body, auth: true });
     setRows((l) => l.map((x) => (x.id === m.id ? { ...x, ...r } : x)));
     api('/admin/stats', { auth: true }).then((s) => onChange?.(s.unread)).catch(() => {});
+  };
+  const publish = async (m) => {
+    if (!confirm('Show this review on the website as a testimonial? You can edit or remove it later under Trust & Certificates.')) return;
+    try { const r = await api(`/admin/messages/${m.id}/testimonial`, { method: 'POST', auth: true }); setRows((l) => l.map((x) => (x.id === m.id ? { ...x, ...r } : x))); alert('Published. It now appears on the website.'); }
+    catch (e) { alert(e.message); }
   };
   const remove = async (m) => {
     if (!confirm('Delete this message?')) return;
@@ -56,7 +61,7 @@ export default function Messages({ onChange }) {
         {(rows || []).map((m) => (
           <div key={m.id} className={`msg-item ${m.read_at ? '' : 'unread'} ${open === m.id ? 'open' : ''}`}>
             <button className="msg-head" onClick={() => toggle(m)}>
-              <b>{m.type === 'quote' && <em className="q-badge">QUOTE</em>}{m.type === 'career' && <em className="q-badge career">CAREER</em>}{m.name}{m.status !== 'new' && <em className={`st-badge st-${m.status}`}>{m.status}</em>}</b>
+              <b>{m.type === 'quote' && <em className="q-badge">QUOTE</em>}{m.type === 'career' && <em className="q-badge career">CAREER</em>}{m.type === 'review' && <em className="q-badge review">REVIEW</em>}{m.name}{m.status !== 'new' && <em className={`st-badge st-${m.status}`}>{m.status}</em>}</b>
               <span>{(m.message || (m.details && Object.values(m.details).flat().join(' · ')) || '').slice(0, 90)}</span>
               <time>{new Date(m.created_at).toLocaleString()}</time>
             </button>
@@ -81,6 +86,8 @@ export default function Messages({ onChange }) {
                     <textarea rows="2" defaultValue={m.notes || ''} onBlur={(e) => e.target.value !== (m.notes || '') && patch(m, { notes: e.target.value })} /></label>
                 </div>
                 <div className="msg-act">
+                  {m.type === 'review' && canPublish && m.details?.Published !== 'yes' && <button className="adm-btn primary" onClick={() => publish(m)}>★ Publish as testimonial</button>}
+                  {m.type === 'review' && m.details?.Published === 'yes' && <span className="muted">Published on website</span>}
                   {m.has_attachment && <button className="adm-btn" onClick={() => dl(`/admin/messages/${m.id}/cv`, `CV-${m.name.replace(/[^\w]+/g, '_')}`)}>⬇ Download CV</button>}
                   <button className="adm-btn" onClick={() => patch(m, { read: !m.read_at })}>{m.read_at ? 'Mark unread' : 'Mark read'}</button>
                   <button className="adm-btn ghost danger" onClick={() => remove(m)}>Delete</button>
