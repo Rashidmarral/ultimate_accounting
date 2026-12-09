@@ -18,7 +18,7 @@ class AuthController extends Controller
             return response()->json(['message' => 'Invalid email or password'], 422);
         }
         $token = Str::random(60);
-        $user->forceFill(['api_token' => hash('sha256', $token)])->save();
+        $user->forceFill(['api_token' => hash('sha256', $token), 'token_expires_at' => now()->addDays(7)])->save();
         return response()->json(['token' => $token, 'user' => ['name' => $user->name, 'email' => $user->email]]);
     }
 
@@ -30,7 +30,7 @@ class AuthController extends Controller
 
     public function logout(Request $r)
     {
-        $r->user()->forceFill(['api_token' => null])->save();
+        $r->user()->forceFill(['api_token' => null, 'token_expires_at' => null])->save();
         return response()->json(['ok' => true]);
     }
 

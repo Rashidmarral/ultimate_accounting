@@ -51,3 +51,12 @@ see `static-hosting/` for `.htaccess` / `_redirects`.
 - **Analytics:** in admin → *SEO / Google* enter your Google Analytics 4 ID (`G-XXXXXXXXXX`) and/or Meta Pixel ID. Nothing loads until you set one. Once set, a bilingual cookie banner appears; the analytics scripts load **only after the visitor accepts**, and a "Cookie settings" link in the footer lets them change their mind. With no ID set, no banner and no tracking.
 - **Careers:** `/careers` page with an application form (CV as PDF/DOC/DOCX, max 5 MB). Edit openings and texts in admin → *Careers*; with no openings it shows a general "send your CV" invitation. Applications appear in *Messages* with a CAREER badge and a **Download CV** button. CVs are stored privately in `backend/storage/app/private/cv` (not publicly reachable), so make sure that folder is writable.
 - After pulling: `php artisan migrate --force` (adds the CV column) and `npm run build:deploy`.
+
+## Audit round: new features
+- **Inbox:** search, filter by type/status/unread, pipeline status (new → contacted → quoted → won/lost), internal notes, CSV export (opens in Excel, Arabic safe), pagination. Every enquiry gets a reference like `DC-Q-000123`, shown to the visitor and in the admin; visitors who leave an email also get a confirmation (once mail is configured).
+- **Dashboard:** counts by type, last 7 days, won jobs, latest messages.
+- **Backup / restore:** admin → *Password & Backup* downloads all website content as a JSON file and restores it. Photos/uploads are separate files on the server, so back up `backend/public/uploads` and `backend/database/database.sqlite` too.
+- **Security:** admin sessions now expire after 7 days; baseline security headers on every response. Use HTTPS in production.
+- **Site:** click-to-call button (when a phone number is set), back-to-top, friendly error screen instead of a blank page, structured data for Google built from your phone/email/social links, print-friendly pages.
+- **Tests:** `cd backend && php artisan test` (runs in memory, never touches your database).
+- After pulling: `php artisan migrate --force`, then `npm run build:deploy`.

@@ -25,8 +25,8 @@ export default function Contact() {
     e.preventDefault();
     setStatus({ s: 'sending', msg: '' });
     try {
-      await api('/contact', { method: 'POST', json: f });
-      setStatus({ s: 'ok', msg: '' });
+      const r = await api('/contact', { method: 'POST', json: f });
+      setStatus({ s: 'ok', msg: '', ref: r?.ref });
       setF({ name: '', email: '', phone: '', message: '', website: '' });
     } catch (err) {
       // Backend unreachable → fall back to e-mail / WhatsApp when configured.

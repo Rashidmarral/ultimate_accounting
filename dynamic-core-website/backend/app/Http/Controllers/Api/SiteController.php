@@ -43,7 +43,7 @@ class SiteController extends Controller
                 report($e);
             }
         }
-        return response()->json(['ok' => true]);
+        return $this->done($msg);
     }
 
     // Detailed "request a quote" form (Saudi market). Stored in the same inbox as contact messages.
@@ -82,7 +82,7 @@ class SiteController extends Controller
                 report($e);
             }
         }
-        return response()->json(['ok' => true]);
+        return $this->done($msg);
     }
 
     // Job application (careers page). The CV is stored privately (not in public/) and is only
@@ -126,6 +126,21 @@ class SiteController extends Controller
                 report($e);
             }
         }
-        return response()->json(['ok' => true]);
+        return $this->done($msg);
+    }
+
+    // Success response + a short confirmation e-mail to the visitor (only when mail is configured).
+    private function done(Message $msg)
+    {
+        if ($msg->email && config('mail.default') !== 'log') {
+            try {
+                $co = Setting::getJson('content')['company'] ?? [];
+                $name = $co['name']['en'] ?? 'Dynamic Core Contracting Company';
+                Mail::raw("Dear {$msg->name},\n\nThank you for contacting $name. We have received your request and will get back to you shortly.\n\nReference: {$msg->ref}\n\nعزيزي {$msg->name}، شكراً لتواصلك معنا. استلمنا طلبك وسنتواصل معك قريباً. رقم المرجع: {$msg->ref}\n\n$name", fn ($m) => $m->to($msg->email)->subject("We received your request – {$msg->ref}"));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+        return response()->json(['ok' => true, 'ref' => $msg->ref]);
     }
 }

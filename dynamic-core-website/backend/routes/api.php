@@ -23,6 +23,8 @@ Route::prefix('admin')->middleware('admin')->group(function () {
 
     Route::get('/content', [ContentController::class, 'show']);
     Route::put('/content', [ContentController::class, 'update']);
+    Route::get('/content/export', [ContentController::class, 'export']);
+    Route::post('/content/import', [ContentController::class, 'import']);
     Route::delete('/content', [ContentController::class, 'reset']);
 
     Route::get('/gallery', [GalleryController::class, 'index']);
@@ -34,6 +36,7 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::post('/upload', [UploadController::class, 'store']);
 
     Route::get('/stats', [MessageController::class, 'stats']);
+    Route::get('/messages/export', [MessageController::class, 'export']);
     Route::get('/messages', [MessageController::class, 'index']);
     Route::patch('/messages/{message}', [MessageController::class, 'read']);
     Route::get('/messages/{message}/cv', [MessageController::class, 'cv']);

@@ -3,26 +3,82 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\GalleryItem;
 use App\Models\Message;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class MessageController extends Controller
 {
-    public function index()
+    private function filtered(Request $r)
     {
-        return response()->json(Message::orderByDesc('id')->limit(500)->get());
+        $q = Message::query();
+        if (in_array($r->query('type'), ['contact', 'quote', 'career'], true)) {
+            $q->where('type', $r->query('type'));
+        }
+        if (in_array($r->query('status'), Message::STATUSES, true)) {
+            $q->where('status', $r->query('status'));
+        }
+        if ($r->query('unread')) {
+            $q->whereNull('read_at');
+        }
+        if ($s = trim((string) $r->query('q'))) {
+            $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $s) . '%';
+            $q->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('company', 'like', $like)->orWhere('email', 'like', $like)
+                ->orWhere('phone', 'like', $like)->orWhere('ref', 'like', $like)->orWhere('message', 'like', $like)->orWhere('details', 'like', $like));
+        }
+        return $q->orderByDesc('id');
     }
 
+    public function index(Request $r)
+    {
+        $page = $this->filtered($r)->paginate(min(100, max(10, (int) $r->query('per_page', 30))));
+        return response()->json([
+            'data' => $page->items(),
+            'total' => $page->total(),
+            'last_page' => $page->lastPage(),
+            'page' => $page->currentPage(),
+        ]);
+    }
+
+    // Excel-friendly CSV of the current filter (UTF-8 BOM so Arabic opens correctly).
+    public function export(Request $r)
+    {
+        $rows = $this->filtered($r)->limit(10000)->get();
+        $safe = fn ($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : (string) $v; // block CSV/formula injection
+        return response()->streamDownload(function () use ($rows, $safe) {
+            $o = fopen('php://output', 'w');
+            fwrite($o, "\xEF\xBB\xBF");
+            fputcsv($o, ['Ref', 'Date', 'Type', 'Status', 'Name', 'Company', 'Phone', 'Email', 'Message', 'Details', 'Notes']);
+            foreach ($rows as $m) {
+                fputcsv($o, array_map($safe, [$m->ref, $m->created_at, $m->type, $m->status, $m->name, $m->company, $m->phone, $m->email, $m->message,
+                    collect($m->details ?? [])->map(fn ($v, $k) => "$k: " . (is_array($v) ? implode(', ', $v) : $v))->implode(' | '), $m->notes]));
+            }
+            fclose($o);
+        }, 'dynamic-core-messages-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    // Mark read/unread, change pipeline status, save internal notes.
     public function read(Message $message, Request $r)
     {
-        $message->update(['read_at' => $r->boolean('read', true) ? now() : null]);
+        $d = $r->validate(['read' => 'sometimes|boolean', 'status' => 'sometimes|in:' . implode(',', Message::STATUSES), 'notes' => 'sometimes|nullable|string|max:5000']);
+        if (array_key_exists('read', $d)) {
+            $message->read_at = $d['read'] ? ($message->read_at ?? now()) : null;
+        }
+        if (isset($d['status'])) {
+            $message->status = $d['status'];
+        }
+        if (array_key_exists('notes', $d)) {
+            $message->notes = $d['notes'];
+        }
+        $message->save();
         return response()->json($message);
     }
 
     public function cv(Message $message)
     {
         abort_unless($message->attachment && !str_contains($message->attachment, '..') && \Storage::disk('local')->exists($message->attachment), 404);
-        return \Storage::disk('local')->download($message->attachment, 'CV-' . \Illuminate\Support\Str::slug($message->name) . '.' . pathinfo($message->attachment, PATHINFO_EXTENSION));
+        return \Storage::disk('local')->download($message->attachment, 'CV-' . Str::slug($message->name) . '.' . pathinfo($message->attachment, PATHINFO_EXTENSION));
     }
 
     public function destroy(Message $message)
@@ -36,10 +92,17 @@ class MessageController extends Controller
 
     public function stats()
     {
+        $by = Message::selectRaw('type, count(*) c')->groupBy('type')->pluck('c', 'type');
         return response()->json([
             'messages' => Message::count(),
             'unread' => Message::whereNull('read_at')->count(),
-            'photos' => \App\Models\GalleryItem::count(),
+            'photos' => GalleryItem::count(),
+            'quotes' => (int) ($by['quote'] ?? 0),
+            'careers' => (int) ($by['career'] ?? 0),
+            'contacts' => (int) ($by['contact'] ?? 0),
+            'last7' => Message::where('created_at', '>=', now()->subDays(7))->count(),
+            'won' => Message::where('status', 'won')->count(),
+            'recent' => Message::orderByDesc('id')->limit(5)->get(['id', 'ref', 'type', 'name', 'created_at', 'read_at']),
         ]);
     }
 }

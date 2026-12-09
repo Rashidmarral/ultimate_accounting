@@ -32,5 +32,15 @@ export default function Seo() {
     setMeta('meta[property="og:url"]', 'content', location.origin + pathname);
     trackPage(pathname);
   }, [pathname, lang, t]);
+  // Structured data for Google, built from the details saved in the admin (phone, email, social links).
+  useEffect(() => {
+    const sameAs = Object.values(company.social || {}).filter(Boolean);
+    const ld = { '@context': 'https://schema.org', '@type': 'GeneralContractor', name: company.name.en, alternateName: company.name.ar, url: location.origin + '/', logo: location.origin + '/images/logo.webp', image: location.origin + '/images/og.jpg',
+      telephone: company.phone || undefined, email: company.email || undefined, sameAs: sameAs.length ? sameAs : undefined,
+      address: { '@type': 'PostalAddress', streetAddress: company.address?.en, addressLocality: 'Makkah', postalCode: company.postalCode, addressCountry: 'SA' }, areaServed: 'SA' };
+    let el = document.getElementById('ld-company');
+    if (!el) { el = document.createElement('script'); el.id = 'ld-company'; el.type = 'application/ld+json'; document.head.appendChild(el); }
+    el.textContent = JSON.stringify(ld);
+  }, []);
   return null;
 }

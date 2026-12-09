@@ -60,8 +60,8 @@ export default function Quote() {
     const p = payload();
     setSt({ s: 'sending', msg: '' });
     try {
-      await api('/quote', { method: 'POST', json: p });
-      setSt({ s: 'ok', msg: '' });
+      const r = await api('/quote', { method: 'POST', json: p });
+      setSt({ s: 'ok', msg: '', ref: r?.ref });
       setF(EMPTY);
     } catch (err) {
       // Backend unreachable → offer WhatsApp / email so the lead is never lost.
@@ -80,6 +80,7 @@ export default function Quote() {
           <Reveal className="quote-card">
             {st.s === 'ok' ? (
               <div className="form-ok big"><Icon name="check" size={46} /><h3>{t(Q.okTitle)}</h3><p>{t(Q.okText)}</p>
+                {st.ref && <p className="ref-line">{t({ en: 'Reference', ar: 'رقم المرجع' })}: <b dir="ltr">{st.ref}</b></p>}
                 <button className="btn btn-navy" onClick={() => { setSt({ s: 'idle', msg: '' }); go(0); }}>{t({ en: 'New request', ar: 'طلب جديد' })}</button></div>
             ) : (
               <form onSubmit={submit}>

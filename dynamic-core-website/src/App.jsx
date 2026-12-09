@@ -19,6 +19,7 @@ import CompanyProfile from './pages/CompanyProfile.jsx';
 import Seo from './components/Seo.jsx';
 import Quote from './pages/Quote.jsx';
 import Careers from './pages/Careers.jsx';
+import CallFab from './components/CallFab.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
 import Contact from './pages/Contact.jsx';
 
@@ -71,6 +72,7 @@ function Shell() {
       </main>
       <Footer />
       <WhatsAppFab />
+      <CallFab />
       <ScrollBar />
     </>
   );

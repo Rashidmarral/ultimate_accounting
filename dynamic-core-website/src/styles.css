@@ -861,3 +861,14 @@ body:has(.prof) { background: #fff; margin: 0; } body:has(.prof) .wa-fab, body:h
 .file-in { display: grid; gap: 6px; font-size: .88rem; color: #5b616c; }
 .file-in input { padding: 12px !important; }
 .tc-status { margin: 6px 0 4px; color: #e7d9b8; font-weight: 600; max-width: 460px; }
+
+/* Call button, back-to-top, reference line */
+.call-fab { position: fixed; inset-inline-end: 22px; bottom: 98px; z-index: 109; display: grid; gap: 10px; justify-items: center; }
+.call-btn, .to-top { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 0; cursor: pointer; box-shadow: 0 12px 26px -8px rgba(0,0,0,.55); transition: transform .2s; }
+.call-btn { background: linear-gradient(135deg, #b3262d, #7d1218); }
+.to-top { background: #1b1f27; border: 1px solid rgba(201,162,75,.5); } .to-top svg { transform: rotate(-90deg); }
+.call-btn:hover, .to-top:hover { transform: scale(1.1); }
+.ref-line { background: rgba(201,162,75,.16); padding: 8px 16px; border-radius: 10px; }
+@media (max-width: 560px) { .call-fab { inset-inline-end: 17px; bottom: 82px; } }
+@media print { .call-fab, .wa-fab, .cookie, .scrollbar, .site-header, .site-footer { display: none !important; } }
+body:has(.render-frame) .call-fab { display: none; }

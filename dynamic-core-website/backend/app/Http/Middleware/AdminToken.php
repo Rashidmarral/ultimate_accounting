@@ -13,6 +13,10 @@ class AdminToken
     {
         $token = $request->bearerToken();
         $user = $token ? User::where('api_token', hash('sha256', $token))->first() : null;
+        if ($user && $user->token_expires_at && $user->token_expires_at->isPast()) {
+            $user->forceFill(['api_token' => null, 'token_expires_at' => null])->save();
+            $user = null;
+        }
         if (!$user) {
             return response()->json(['message' => 'Unauthenticated'], 401);
         }

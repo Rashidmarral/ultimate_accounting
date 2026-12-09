@@ -49,7 +49,7 @@ export default function AdminApp() {
           <NavLink to="/admin/gallery"><Icon name="image" size={18} /> Photo Gallery</NavLink>
           <NavLink to="/admin/messages"><Icon name="mail" size={18} /> Messages {unread > 0 && <span className="badge">{unread}</span>}</NavLink>
           <div className="adm-group">Account</div>
-          <NavLink to="/admin/account"><Icon name="shield" size={18} /> Password</NavLink>
+          <NavLink to="/admin/account"><Icon name="shield" size={18} /> Password & Backup</NavLink>
         </nav>
         <div className="adm-foot">
           <Link to="/" target="_blank" className="adm-view"><Icon name="globe" size={16} /> View website</Link>

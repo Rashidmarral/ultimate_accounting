@@ -29,9 +29,9 @@ export default function Careers() {
     Object.entries({ ...f, position: f.position || t(u.general) }).forEach(([k, v]) => fd.append(k, v));
     if (cv) fd.append('cv', cv);
     try {
-      await api('/careers', { method: 'POST', form: fd });
+      const r = await api('/careers', { method: 'POST', form: fd });
       trackEvent('generate_lead', { form: 'career' });
-      setSt({ s: 'ok', msg: '' }); setF(empty); setCv(null); if (fileRef.current) fileRef.current.value = '';
+      setSt({ s: 'ok', msg: '', ref: r?.ref }); setF(empty); setCv(null); if (fileRef.current) fileRef.current.value = '';
     } catch (err) { setSt({ s: 'err', msg: err.message }); }
   };
 
@@ -65,7 +65,7 @@ export default function Careers() {
           <div ref={formRef} className="careers-form contact-form">
             <h3>{t(u.formTitle)}</h3>
             {st.s === 'ok' ? (
-              <div className="form-ok"><Icon name="check" size={34} /><b>{t(u.okTitle)}</b><p>{t(u.okText)}</p><button className="btn btn-navy" onClick={() => setSt({ s: 'idle', msg: '' })}>{t({ en: 'Send another', ar: 'إرسال طلب آخر' })}</button></div>
+              <div className="form-ok"><Icon name="check" size={34} /><b>{t(u.okTitle)}</b><p>{t(u.okText)}</p>{st.ref && <p className="ref-line">{t({ en: 'Reference', ar: 'رقم المرجع' })}: <b dir="ltr">{st.ref}</b></p>}<button className="btn btn-navy" onClick={() => setSt({ s: 'idle', msg: '' })}>{t({ en: 'Send another', ar: 'إرسال طلب آخر' })}</button></div>
             ) : (
               <form onSubmit={submit}>
                 <div className="two">
