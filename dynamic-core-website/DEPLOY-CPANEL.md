@@ -101,6 +101,7 @@ Rebuild locally (`npm run build:deploy`), upload the changed files (`public/asse
 ## Troubleshooting
 | Problem | Fix |
 |---|---|
+| **White screen + console says "Failed to load module script … MIME type", `content.js` / `/src/main.jsx` in the errors, 404 for `manifest.webmanifest` and `/images/logo.webp`** | You uploaded the *project source* (root `index.html`, `src/`, `dist/`) instead of the contents of `backend/public`. Empty `public_html`, then upload only what is inside `backend/public` (it must contain `index.php`, `.htaccess`, `app.html`, `assets/`, `images/`, `video/`, `docs/`, `manifest.webmanifest`, `uploads/`) and make sure there is **no `index.html`** in `public_html`. Build with `npm run build:deploy` (plain `npm run build` writes to `dist/` and is not what the server needs). |
 | **500 error / blank page** | Read `dynamic-core/storage/logs/laravel.log`. Usually: missing `APP_KEY`, wrong DB details, or `storage` not writable (775). Wrong paths in `public_html/index.php`. |
 | **"Class … not found / vendor/autoload.php"** | `vendor` folder was not uploaded, or PHP is older than 8.2. |
 | **Home page works, `/about` gives 404** | `.htaccess` was not uploaded (hidden file) or the host has `mod_rewrite` off. |
