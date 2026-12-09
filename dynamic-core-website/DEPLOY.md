@@ -70,3 +70,4 @@ see `static-hosting/` for `.htaccess` / `_redirects`.
 
 ## Using MySQL instead of SQLite
 In `backend/.env` set `DB_CONNECTION=mysql` and uncomment/fill `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (put the password in quotes if it contains `#` or spaces). Create the empty database first, then run `php artisan config:clear`, `php artisan db:show` (must say MySQL) and `php artisan migrate --force`. Data already saved in the SQLite file is not copied over.
+- **Shared hosting / cPanel:** see [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md) for a step-by-step guide.
