@@ -28,11 +28,25 @@ Create a database, create a user with a strong password, **add the user to the d
 ## 3. Upload
 1. Zip the `backend` folder **without**: `.env`, `database/database.sqlite`, `storage/logs/*`, `tests`, and the `public` folder. Upload the zip to `/home/CPANELUSER/` (File Manager → Upload) and Extract; rename the extracted folder to `dynamic-core`.
 2. Upload everything **inside** `backend/public` (including the hidden `.htaccess`) to `public_html/`. In File Manager enable *Settings → Show Hidden Files*.
-3. Edit `public_html/index.php`: change the two `__DIR__.'/../` paths to `__DIR__.'/../dynamic-core/`:
+3. Replace the whole of `public_html/index.php` with this (paths point to `dynamic-core`, and the **`usePublicPath`** line tells Laravel that `public_html` is the public folder, which is needed to find `app.html` and to store uploads in the right place):
    ```php
-   if (file_exists($maintenance = __DIR__.'/../dynamic-core/storage/framework/maintenance.php')) {
-   require __DIR__.'/../dynamic-core/vendor/autoload.php';
-   (require_once __DIR__.'/../dynamic-core/bootstrap/app.php')
+   <?php
+
+   use Illuminate\Http\Request;
+
+   define('LARAVEL_START', microtime(true));
+
+   $app_dir = __DIR__.'/../dynamic-core';
+
+   if (file_exists($maintenance = $app_dir.'/storage/framework/maintenance.php')) {
+       require $maintenance;
+   }
+
+   require $app_dir.'/vendor/autoload.php';
+
+   $app = require_once $app_dir.'/bootstrap/app.php';
+   $app->usePublicPath(__DIR__);
+   $app->handleRequest(Request::capture());
    ```
 4. Folder permissions: `dynamic-core/storage` and `dynamic-core/bootstrap/cache` → **775** (recursive); `public_html/uploads` → **775**. Make sure `dynamic-core/storage/app/private`, `storage/framework/{cache,sessions,views}` and `storage/logs` exist.
 
@@ -104,6 +118,7 @@ Rebuild locally (`npm run build:deploy`), upload the changed files (`public/asse
 | **White screen + console says "Failed to load module script … MIME type", `content.js` / `/src/main.jsx` in the errors, 404 for `manifest.webmanifest` and `/images/logo.webp`** | You uploaded the *project source* (root `index.html`, `src/`, `dist/`) instead of the contents of `backend/public`. Empty `public_html`, then upload only what is inside `backend/public` (it must contain `index.php`, `.htaccess`, `app.html`, `assets/`, `images/`, `video/`, `docs/`, `manifest.webmanifest`, `uploads/`) and make sure there is **no `index.html`** in `public_html`. Build with `npm run build:deploy` (plain `npm run build` writes to `dist/` and is not what the server needs). |
 | **Site only at `yourdomain.com/public/`, white screen, or `https://yourdomain.com/.env` downloads** | The whole `backend` folder was put inside `public_html`. Move everything except `public` to `/home/USER/dynamic-core`, move the *contents* of `public` up into `public_html`, edit `index.php` paths (step 3), then change your DB password (the `.env` was exposed). |
 | `php artisan db:show` logs *"performance_schema.session_status doesn't exist"* | Harmless: your MySQL/MariaDB has no performance_schema. Use `php artisan migrate:status` instead. |
+| **404 Not Found on the home page (after moving the folders)** | `index.php` is missing the `$app->usePublicPath(__DIR__);` line (see step 3), so Laravel looks for `app.html` in `dynamic-core/public`. Also confirm `app.html` is in `public_html`. Then `php artisan config:clear`. |
 | **500 error / blank page** | Read `dynamic-core/storage/logs/laravel.log`. Usually: missing `APP_KEY`, wrong DB details, or `storage` not writable (775). Wrong paths in `public_html/index.php`. |
 | **"Class … not found / vendor/autoload.php"** | `vendor` folder was not uploaded, or PHP is older than 8.2. |
 | **Home page works, `/about` gives 404** | `.htaccess` was not uploaded (hidden file) or the host has `mod_rewrite` off. |
